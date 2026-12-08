@@ -17,7 +17,7 @@ import static java.time.temporal.ChronoUnit.MILLIS;
 import static org.hibernate.annotations.TimeZoneStorageType.NORMALIZE;
 
 @Entity
-@Table(name = "form",
+@Table(name = "Form",
 	uniqueConstraints = {
 		@UniqueConstraint(name = "uq_form_municipality_id_form_key", columnNames = {
 			"municipality_id", "form_key"
