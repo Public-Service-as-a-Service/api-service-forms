@@ -1,4 +1,4 @@
-package se.sundsvall.forms.model.enums;
+package se.sundsvall.forms.integration.db.model.enums;
 
 public enum FormVersionStatus {
 
