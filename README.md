@@ -1,6 +1,6 @@
 # API-Service-Forms
 
-_A concise description of what this Spring Boot microservice does._
+_This service provides functionality to read and create JSON-schemas and UI-schemas for Katla_
 
 ## Getting Started
 
@@ -17,8 +17,8 @@ _A concise description of what this Spring Boot microservice does._
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/Sundsvallskommun/YOUR-PROJECT-ID.git
-   cd YOUR-PROJECT-ID
+   git clone https://github.com/Public-Service-as-a-Service/api-service-forms.git
+   cd api-service-forms
    ```
 2. **Configure the application:**
 
