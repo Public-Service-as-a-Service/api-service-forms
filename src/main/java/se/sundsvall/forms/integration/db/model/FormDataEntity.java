@@ -1,0 +1,132 @@
+package se.sundsvall.forms.integration.db.model;
+
+import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.TimeZoneStorage;
+import org.hibernate.annotations.TimeZoneStorageType;
+import org.hibernate.annotations.UuidGenerator;
+import se.sundsvall.forms.integration.db.model.enums.FormDataStatus;
+
+import java.time.OffsetDateTime;
+import java.util.Objects;
+import java.util.UUID;
+
+import static java.time.ZoneId.systemDefault;
+import static java.time.temporal.ChronoUnit.MILLIS;
+import static org.hibernate.type.SqlTypes.LONG32VARCHAR;
+
+@Entity
+@Table(name = "FORM_DATA")
+public class FormDataEntity {
+    @Id
+    @UuidGenerator
+    @Column(name = "id")
+    private UUID id;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
+    private FormDataStatus status;
+
+    @JdbcTypeCode(LONG32VARCHAR)
+    @Column(name = "data", nullable = false, columnDefinition = "text")
+    private String data;
+
+    @Column(name = "submitted_by", nullable = false, length = 50)
+    private String submittedBy;
+
+    @TimeZoneStorage(TimeZoneStorageType.NORMALIZE)
+    @Column(name = "created_at", nullable = false)
+    private OffsetDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private OffsetDateTime updatedAt;
+
+    @Column(name = "submitted_at", nullable = false)
+    private OffsetDateTime submittedAt;
+
+    public FormDataEntity create(){
+        return new FormDataEntity();
+    }
+
+    @PrePersist
+    void prePersist() {
+        createdAt = OffsetDateTime.now(systemDefault()).truncatedTo(MILLIS);
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public FormDataStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(FormDataStatus status) {
+        this.status = status;
+    }
+
+    public String getData() {
+        return data;
+    }
+
+    public void setData(String data) {
+        this.data = data;
+    }
+
+    public String getSubmittedBy() {
+        return submittedBy;
+    }
+
+    public void setSubmittedBy(String submittedBy) {
+        this.submittedBy = submittedBy;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(OffsetDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public OffsetDateTime getSubmittedAt() {
+        return submittedAt;
+    }
+
+    public void setSubmittedAt(OffsetDateTime submittedAt) {
+        this.submittedAt = submittedAt;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        FormDataEntity that = (FormDataEntity) o;
+        return Objects.equals(id, that.id) && status == that.status && Objects.equals(data, that.data) && Objects.equals(submittedBy, that.submittedBy) && Objects.equals(createdAt, that.createdAt) && Objects.equals(updatedAt, that.updatedAt) && Objects.equals(submittedAt, that.submittedAt);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, status, data, submittedBy, createdAt, updatedAt, submittedAt);
+    }
+
+    @Override
+    public String toString() {
+        return "FormDataEntity{" +
+                "id=" + id +
+                ", status=" + status +
+                ", data='" + data + '\'' +
+                ", submittedBy='" + submittedBy + '\'' +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
+                ", submittedAt=" + submittedAt +
+                '}';
+    }
+}
