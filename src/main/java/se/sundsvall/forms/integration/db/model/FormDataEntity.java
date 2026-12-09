@@ -27,7 +27,7 @@ public class FormDataEntity {
 	private FormDataStatus status;
 
 	@JdbcTypeCode(LONG32VARCHAR)
-	@Column(name = "data", nullable = false, columnDefinition = "text")
+	@Column(name = "data", nullable = false, columnDefinition = "longtext")
 	private String data;
 
 	@Column(name = "submitted_by", nullable = false, length = 50)
@@ -37,13 +37,15 @@ public class FormDataEntity {
 	@Column(name = "created_at", nullable = false)
 	private OffsetDateTime createdAt;
 
+	@TimeZoneStorage(TimeZoneStorageType.NORMALIZE)
 	@Column(name = "updated_at", nullable = false)
 	private OffsetDateTime updatedAt;
 
+	@TimeZoneStorage(TimeZoneStorageType.NORMALIZE)
 	@Column(name = "submitted_at", nullable = false)
 	private OffsetDateTime submittedAt;
 
-	public static FormDataEntity create(){
+	public static FormDataEntity create() {
 		return new FormDataEntity();
 	}
 
