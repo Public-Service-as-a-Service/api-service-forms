@@ -176,15 +176,15 @@ public class FormDataEntity {
 
 	@Override
 	public String toString() {
-		return "FormDataEntity{" +
-				"id='" + id + '\'' +
-				", formVersion=" + formVersion +
-				", status=" + status +
-				", data='" + data + '\'' +
-				", submittedBy='" + submittedBy + '\'' +
-				", createdAt=" + createdAt +
-				", updatedAt=" + updatedAt +
-				", submittedAt=" + submittedAt +
-				'}';
+		final var builder = new StringBuilder();
+		builder.append("FormDataEntity [id=").append(id)
+				.append(", formVersion=").append(formVersion != null ? formVersion.getId() : null)
+				.append(", status=").append(status)
+				.append(", dataLength=").append(data != null ? data.length() : null)				.append(", submittedBy=").append(submittedBy)
+				.append(", createdAt=").append(createdAt)
+				.append(", updatedAt=").append(updatedAt)
+				.append(", submittedAt=").append(submittedAt)
+				.append("]");
+		return builder.toString();
 	}
 }
