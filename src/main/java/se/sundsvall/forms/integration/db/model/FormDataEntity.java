@@ -22,6 +22,10 @@ public class FormDataEntity {
 	@Column(name = "id")
 	private UUID id;
 
+	@ManyToOne
+	@JoinColumn(name = "form_version_id")
+	private FormVersionEntity formVersion;
+
 	@Enumerated(EnumType.STRING)
 	@Column(name = "status", nullable = false)
 	private FormDataStatus status;
@@ -44,6 +48,14 @@ public class FormDataEntity {
 	@TimeZoneStorage(TimeZoneStorageType.NORMALIZE)
 	@Column(name = "submitted_at", nullable = false)
 	private OffsetDateTime submittedAt;
+
+	public FormVersionEntity getFormVersion() {
+		return formVersion;
+	}
+
+	public void setFormVersion(FormVersionEntity formVersion) {
+		this.formVersion = formVersion;
+	}
 
 	public static FormDataEntity create() {
 		return new FormDataEntity();
