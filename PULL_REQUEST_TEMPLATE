@@ -2,40 +2,47 @@
 
 ## Description
 
+<!-- What does this PR change? Keep it short and concrete. -->
+
 ## Background & Motivation
+
+<!-- Why is the change needed? Link the issue. -->
 
 Closes #
 
 ## How it was tested
 
+<!-- Unit tests, integration tests, manual testing. Say what you ran and what you saw. -->
+
 ## General Checklist
 
 - [ ] PR follows code style and standards
-- [ ] `yarn verify` passes locally (lint, format, type check, knip, unit tests and build)
-- [ ] E2E tests (Playwright) have been executed, and new tests have been added if required
 - [ ] SonarCloud quality gate passes
+- [ ] Unit tests are added or updated, and all tests pass
 - [ ] API changes are documented (OpenAPI/README)
-- [ ] Environment variables updated if necessary (`.env` examples and README)
-- [ ] No secrets, keys or personal data in code, test data or screenshots
+- [ ] Configuration updated if necessary (`application.yml` examples and README)
+- [ ] No secrets, keys or personal data in code, test data or logs
 - [ ] The PR is small enough to review in about fifteen minutes, otherwise split it
+
+## Database Changes
+
+Remove this section if the PR does not touch entities or the database.
+
+- [ ] Migration is included for new or changed tables and columns
+- [ ] Migration matches the entities (names, types, nullability, foreign keys, unique constraints)
+- [ ] Application starts against an empty database without errors
+- [ ] Existing data is not lost or broken by the migration
 
 ## Manual Regression Testing – REQUIRED
 
 The author of the PR **must** verify that the changes do not break existing functionality.
 
-### Frontend – Next.js
+### Backend – Java / Spring Boot
 
-- [ ] All affected pages render correctly (SSR/CSR)
-- [ ] Navigation works
-- [ ] API calls from the frontend continue to work
-- [ ] Any forms/flows function correctly, including fields shown and hidden by conditions
-- [ ] Mobile/desktop tested (if relevant)
-
-### Backend – Express.js
-
+- [ ] Application starts without errors
 - [ ] Affected endpoints behave as expected
-- [ ] No changes break existing contracts
-- [ ] Error handling works correctly
+- [ ] No changes break existing contracts (request and response JSON)
+- [ ] Error handling returns the correct status codes and messages
 - [ ] Logging behaves normally
 - [ ] Protected endpoints validated (auth/session)
 
