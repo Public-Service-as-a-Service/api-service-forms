@@ -1,15 +1,26 @@
 package se.sundsvall.forms.integration.db.model;
 
 import jakarta.persistence.*;
+import org.hibernate.Length;
 import org.hibernate.annotations.UuidGenerator;
 
+import java.util.Objects;
+
 @Entity
-@Table(name = "FORM_QUESTION")
+@Table(name = "FORM_QUESTION",
+		uniqueConstraints = {
+					@UniqueConstraint(name = "uq_form_question_form_version_id_name",
+						columnNames = {"form_version_id", "name"})
+		})
 public class FormQuestionEntity {
 
 	@Id
 	@UuidGenerator
 	private String id;
+
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "form_version_id", nullable = false)
+	private FormVersionEntity formVersion;
 
 	@Column(nullable = false)
 	private String name;
@@ -23,13 +34,14 @@ public class FormQuestionEntity {
 	@Column(nullable = false)
 	private String label;
 
-	@Column(name = "help_text")
+	@Column(name = "help_text", length = Length.LONG32)
 	private String helpText;
 
 	private String placeholder;
 
 	private String widget;
 
+	@Column(length = Length.LONG32)
 	private String options;
 
 	private boolean required;
@@ -68,7 +80,20 @@ public class FormQuestionEntity {
 		return this;
 	}
 
-	public String getName() {
+    public FormVersionEntity getFormVersion() {
+        return formVersion;
+    }
+
+    public void setFormVersion(final FormVersionEntity formVersion) {
+        this.formVersion = formVersion;
+    }
+
+	public FormQuestionEntity withFormVersion(final FormVersionEntity formVersion) {
+		this.formVersion = formVersion;
+		return this;
+	}
+
+    public String getName() {
 		return name;
 	}
 
@@ -85,7 +110,7 @@ public class FormQuestionEntity {
 		return position;
 	}
 
-	public void setPosition(int position) {
+	public void setPosition(final int position) {
 		this.position = position;
 	}
 
@@ -124,7 +149,7 @@ public class FormQuestionEntity {
 		return helpText;
 	}
 
-	public void setHelpText(String helpText) {
+	public void setHelpText(final String helpText) {
 		this.helpText = helpText;
 	}
 
@@ -137,7 +162,7 @@ public class FormQuestionEntity {
 		return placeholder;
 	}
 
-	public void setPlaceholder(String placeholder) {
+	public void setPlaceholder(final String placeholder) {
 		this.placeholder = placeholder;
 	}
 
@@ -163,7 +188,7 @@ public class FormQuestionEntity {
 		return options;
 	}
 
-	public void setOptions(String options) {
+	public void setOptions(final String options) {
 		this.options = options;
 	}
 
@@ -176,7 +201,7 @@ public class FormQuestionEntity {
 		return required;
 	}
 
-	public void setRequired(boolean required) {
+	public void setRequired(final boolean required) {
 		this.required = required;
 	}
 
@@ -189,7 +214,7 @@ public class FormQuestionEntity {
 		return showIfQuestion;
 	}
 
-	public void setShowIfQuestion(FormQuestionEntity showIfQuestion) {
+	public void setShowIfQuestion(final FormQuestionEntity showIfQuestion) {
 		this.showIfQuestion = showIfQuestion;
 	}
 
@@ -202,12 +227,65 @@ public class FormQuestionEntity {
 		return showIfValue;
 	}
 
-	public void setShowIfValue(String showIfValue) {
+	public void setShowIfValue(final String showIfValue) {
 		this.showIfValue = showIfValue;
 	}
 
 	public FormQuestionEntity withShowIfValue(final String showIfValue) {
 		this.showIfValue = showIfValue;
 		return this;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id, formVersion != null ? formVersion.getId() : null, name, position, type, label,
+				helpText, placeholder, widget, options, required,
+				showIfQuestion != null ? showIfQuestion.getId() : null, showIfValue);
+	}
+
+	@Override
+	public boolean equals(final Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if ((obj == null) || (getClass() != obj.getClass())) {
+			return false;
+		}
+		final var other = (FormQuestionEntity) obj;
+		return Objects.equals(id, other.id) &&
+				Objects.equals(formVersion != null ? formVersion.getId() : null,
+						other.formVersion != null ? other.formVersion.getId() : null) &&
+				Objects.equals(name, other.name) &&
+				position == other.position &&
+				Objects.equals(type, other.type) &&
+				Objects.equals(label, other.label) &&
+				Objects.equals(helpText, other.helpText) &&
+				Objects.equals(placeholder, other.placeholder) &&
+				Objects.equals(widget, other.widget) &&
+				Objects.equals(options, other.options) &&
+				required == other.required &&
+				Objects.equals(showIfQuestion != null ? showIfQuestion.getId() : null,
+						other.showIfQuestion != null ? other.showIfQuestion.getId() : null) &&
+				Objects.equals(showIfValue, other.showIfValue);
+	}
+
+	@Override
+	public String toString() {
+		final var builder = new StringBuilder();
+		builder.append("FormQuestionEntity [id=").append(id)
+				.append(", formVersion=").append(formVersion != null ? formVersion.getId() : null)
+				.append(", name=").append(name)
+				.append(", position=").append(position)
+				.append(", type=").append(type)
+				.append(", label=").append(label)
+				.append(", helpText=").append(helpText)
+				.append(", placeholder=").append(placeholder)
+				.append(", widget=").append(widget)
+				.append(", options=").append(options)
+				.append(", required=").append(required)
+				.append(", showIfQuestion=").append(showIfQuestion != null ? showIfQuestion.getId() : null)
+				.append(", showIfValue=").append(showIfValue)
+				.append("]");
+		return builder.toString();
 	}
 }
