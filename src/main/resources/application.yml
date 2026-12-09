@@ -8,6 +8,17 @@ openapi:
   name: ${spring.application.name}
   title: ${spring.application.name}
   version: '@project.version@'
+
 spring:
   application:
     name: api-service-forms
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    username: ${ENV_DB_USERNAME}
+    password: ${ENV_DB_PASSWORD}
+    url: ${ENV_DB_URL}
+  flyway:
+    enabled: false
+springdoc:
+  swagger-ui:
+    operationsSorter: method

@@ -14,7 +14,10 @@ import static java.time.temporal.ChronoUnit.MILLIS;
 import static org.hibernate.type.SqlTypes.LONG32VARCHAR;
 
 @Entity
-@Table(name = "FORM_DATA")
+@Table(name = "form_data",
+		indexes = {
+				@Index(name = "idx_form_data_status_submitted_at", columnList = "status, submitted_at")
+		})
 public class FormDataEntity {
 	@Id
 	@UuidGenerator
