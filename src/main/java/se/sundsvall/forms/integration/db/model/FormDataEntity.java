@@ -21,7 +21,7 @@ public class FormDataEntity {
 	@Column(name = "id")
 	private String id;
 
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "form_version_id")
 	private FormVersionEntity formVersion;
 
@@ -33,11 +33,11 @@ public class FormDataEntity {
 	@Column(name = "data", nullable = false, columnDefinition = "longtext")
 	private String data;
 
-	@Column(name = "submitted_by", nullable = false, length = 50)
+	@Column(name = "submitted_by", length = 100)
 	private String submittedBy;
 
 	@TimeZoneStorage(TimeZoneStorageType.NORMALIZE)
-	@Column(name = "created_at", nullable = false)
+	@Column(name = "created_at", nullable = false, updatable = false)
 	private OffsetDateTime createdAt;
 
 	@TimeZoneStorage(TimeZoneStorageType.NORMALIZE)
@@ -45,7 +45,7 @@ public class FormDataEntity {
 	private OffsetDateTime updatedAt;
 
 	@TimeZoneStorage(TimeZoneStorageType.NORMALIZE)
-	@Column(name = "submitted_at", nullable = false)
+	@Column(name = "submitted_at")
 	private OffsetDateTime submittedAt;
 
 	public static FormDataEntity create() {
@@ -55,6 +55,12 @@ public class FormDataEntity {
 	@PrePersist
 	void prePersist() {
 		createdAt = OffsetDateTime.now(systemDefault()).truncatedTo(MILLIS);
+		updatedAt = createdAt;
+	}
+
+	@PreUpdate
+	void preUpdate(){
+		updatedAt = OffsetDateTime.now(systemDefault()).truncatedTo(MILLIS);
 	}
 
 	public void setId(String id) {
@@ -166,13 +172,19 @@ public class FormDataEntity {
 		if (o == null || getClass() != o.getClass())
 			return false;
 		FormDataEntity that = (FormDataEntity) o;
-		return Objects.equals(id, that.id) && Objects.equals(formVersion, that.formVersion) && status == that.status && Objects.equals(data, that.data) && Objects.equals(submittedBy, that.submittedBy) && Objects.equals(createdAt, that.createdAt) && Objects
-			.equals(updatedAt, that.updatedAt) && Objects.equals(submittedAt, that.submittedAt);
+		return Objects.equals(id, that.id)
+				&& Objects.equals(formVersion != null ? formVersion.getId() : null,
+				that.formVersion != null ? that.formVersion.getId() : null)
+				&& status == that.status && Objects.equals(data, that.data)
+				&& Objects.equals(submittedBy, that.submittedBy)
+				&& Objects.equals(createdAt, that.createdAt)
+				&& Objects.equals(updatedAt, that.updatedAt)
+				&& Objects.equals(submittedAt, that.submittedAt);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, formVersion, status, data, submittedBy, createdAt, updatedAt, submittedAt);
+		return Objects.hash(id, formVersion != null ? formVersion.getId() : null, status, data, submittedBy, createdAt, updatedAt, submittedAt);
 	}
 
 	@Override
