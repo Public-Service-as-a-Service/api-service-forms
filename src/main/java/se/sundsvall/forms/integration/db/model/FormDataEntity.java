@@ -3,7 +3,6 @@ package se.sundsvall.forms.integration.db.model;
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 import java.util.Objects;
-
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.TimeZoneStorage;
 import org.hibernate.annotations.TimeZoneStorageType;
@@ -79,7 +78,7 @@ public class FormDataEntity {
 		this.formVersion = formVersion;
 	}
 
-	public FormDataEntity withFormVersion(FormVersionEntity formVersion){
+	public FormDataEntity withFormVersion(FormVersionEntity formVersion) {
 		this.formVersion = formVersion;
 		return this;
 	}
@@ -162,29 +161,31 @@ public class FormDataEntity {
 		return this;
 	}
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        FormDataEntity that = (FormDataEntity) o;
-        return Objects.equals(id, that.id) && Objects.equals(formVersion, that.formVersion) && status == that.status && Objects.equals(data, that.data) && Objects.equals(submittedBy, that.submittedBy) && Objects.equals(createdAt, that.createdAt) && Objects.equals(updatedAt, that.updatedAt) && Objects.equals(submittedAt, that.submittedAt);
-    }
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass())
+			return false;
+		FormDataEntity that = (FormDataEntity) o;
+		return Objects.equals(id, that.id) && Objects.equals(formVersion, that.formVersion) && status == that.status && Objects.equals(data, that.data) && Objects.equals(submittedBy, that.submittedBy) && Objects.equals(createdAt, that.createdAt) && Objects
+			.equals(updatedAt, that.updatedAt) && Objects.equals(submittedAt, that.submittedAt);
+	}
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, formVersion, status, data, submittedBy, createdAt, updatedAt, submittedAt);
-    }
+	@Override
+	public int hashCode() {
+		return Objects.hash(id, formVersion, status, data, submittedBy, createdAt, updatedAt, submittedAt);
+	}
 
 	@Override
 	public String toString() {
 		final var builder = new StringBuilder();
 		builder.append("FormDataEntity [id=").append(id)
-				.append(", formVersion=").append(formVersion != null ? formVersion.getId() : null)
-				.append(", status=").append(status)
-				.append(", dataLength=").append(data != null ? data.length() : null)				.append(", submittedBy=").append(submittedBy)
-				.append(", createdAt=").append(createdAt)
-				.append(", updatedAt=").append(updatedAt)
-				.append(", submittedAt=").append(submittedAt)
-				.append("]");
+			.append(", formVersion=").append(formVersion != null ? formVersion.getId() : null)
+			.append(", status=").append(status)
+			.append(", dataLength=").append(data != null ? data.length() : null).append(", submittedBy=").append(submittedBy)
+			.append(", createdAt=").append(createdAt)
+			.append(", updatedAt=").append(updatedAt)
+			.append(", submittedAt=").append(submittedAt)
+			.append("]");
 		return builder.toString();
 	}
 }
