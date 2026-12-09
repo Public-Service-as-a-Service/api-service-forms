@@ -10,19 +10,18 @@ import se.sundsvall.forms.integration.db.model.enums.FormDataStatus;
 import static com.google.code.beanmatchers.BeanMatchers.*;
 import static java.time.OffsetDateTime.now;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.hamcrest.core.AllOf.allOf;
 import static org.hamcrest.MatcherAssert.assertThat;
-
+import static org.hamcrest.core.AllOf.allOf;
 
 public class FormDataEntityTest {
 	@BeforeAll
 	static void setup() {
 		registerValueGenerator(
-				() -> now().plusDays(new Random().nextInt()),
-				OffsetDateTime.class);
+			() -> now().plusDays(new Random().nextInt()),
+			OffsetDateTime.class);
 		registerValueGenerator(
-				() -> FormVersionEntity.create().withId(UUID.randomUUID().toString()),
-				FormVersionEntity.class);
+			() -> FormVersionEntity.create().withId(UUID.randomUUID().toString()),
+			FormVersionEntity.class);
 	}
 
 	@Test

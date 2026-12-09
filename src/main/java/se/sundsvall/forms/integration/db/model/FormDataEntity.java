@@ -59,7 +59,7 @@ public class FormDataEntity {
 	}
 
 	@PreUpdate
-	void preUpdate(){
+	void preUpdate() {
 		updatedAt = OffsetDateTime.now(systemDefault()).truncatedTo(MILLIS);
 	}
 
@@ -173,13 +173,13 @@ public class FormDataEntity {
 			return false;
 		FormDataEntity that = (FormDataEntity) o;
 		return Objects.equals(id, that.id)
-				&& Objects.equals(formVersion != null ? formVersion.getId() : null,
+			&& Objects.equals(formVersion != null ? formVersion.getId() : null,
 				that.formVersion != null ? that.formVersion.getId() : null)
-				&& status == that.status && Objects.equals(data, that.data)
-				&& Objects.equals(submittedBy, that.submittedBy)
-				&& Objects.equals(createdAt, that.createdAt)
-				&& Objects.equals(updatedAt, that.updatedAt)
-				&& Objects.equals(submittedAt, that.submittedAt);
+			&& status == that.status && Objects.equals(data, that.data)
+			&& Objects.equals(submittedBy, that.submittedBy)
+			&& Objects.equals(createdAt, that.createdAt)
+			&& Objects.equals(updatedAt, that.updatedAt)
+			&& Objects.equals(submittedAt, that.submittedAt);
 	}
 
 	@Override
