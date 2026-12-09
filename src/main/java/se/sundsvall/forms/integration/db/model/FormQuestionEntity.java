@@ -6,7 +6,7 @@ import org.hibernate.Length;
 import org.hibernate.annotations.UuidGenerator;
 
 @Entity
-@Table(name = "FORM_QUESTION",
+@Table(name = "form_question",
 	uniqueConstraints = {
 		@UniqueConstraint(name = "uq_form_question_form_version_id_name",
 			columnNames = {
