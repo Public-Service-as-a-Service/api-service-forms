@@ -45,6 +45,8 @@ The author of the PR **must** verify that the changes do not break existing func
 - [ ] Error handling returns the correct status codes and messages
 - [ ] Logging behaves normally
 - [ ] Protected endpoints validated (auth/session)
+- [ ] `mvn verify` passes locally (build, unit tests and integration tests)
+- [ ] Unit tests are added or updated for the changes
 
 ## Notes for the reviewer
 
