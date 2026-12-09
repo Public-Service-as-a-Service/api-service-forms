@@ -3,7 +3,7 @@ package se.sundsvall.forms.integration.db.model;
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 import java.util.Objects;
-import java.util.UUID;
+
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.TimeZoneStorage;
 import org.hibernate.annotations.TimeZoneStorageType;
@@ -20,7 +20,7 @@ public class FormDataEntity {
 	@Id
 	@UuidGenerator
 	@Column(name = "id")
-	private UUID id;
+	private String id;
 
 	@ManyToOne
 	@JoinColumn(name = "form_version_id")
@@ -49,14 +49,6 @@ public class FormDataEntity {
 	@Column(name = "submitted_at", nullable = false)
 	private OffsetDateTime submittedAt;
 
-	public FormVersionEntity getFormVersion() {
-		return formVersion;
-	}
-
-	public void setFormVersion(FormVersionEntity formVersion) {
-		this.formVersion = formVersion;
-	}
-
 	public static FormDataEntity create() {
 		return new FormDataEntity();
 	}
@@ -66,16 +58,29 @@ public class FormDataEntity {
 		createdAt = OffsetDateTime.now(systemDefault()).truncatedTo(MILLIS);
 	}
 
-	public void setId(UUID id) {
+	public void setId(String id) {
 		this.id = id;
 	}
 
-	public UUID getId() {
+	public String getId() {
 		return id;
 	}
 
-	public FormDataEntity withId(UUID id) {
+	public FormDataEntity withId(String id) {
 		this.id = id;
+		return this;
+	}
+
+	public FormVersionEntity getFormVersion() {
+		return formVersion;
+	}
+
+	public void setFormVersion(FormVersionEntity formVersion) {
+		this.formVersion = formVersion;
+	}
+
+	public FormDataEntity withFormVersion(FormVersionEntity formVersion){
+		this.formVersion = formVersion;
 		return this;
 	}
 
@@ -157,30 +162,29 @@ public class FormDataEntity {
 		return this;
 	}
 
-	@Override
-	public boolean equals(Object o) {
-		if (o == null || getClass() != o.getClass())
-			return false;
-		FormDataEntity that = (FormDataEntity) o;
-		return Objects.equals(id, that.id) && status == that.status && Objects.equals(data, that.data) && Objects.equals(submittedBy, that.submittedBy) && Objects.equals(createdAt, that.createdAt) && Objects.equals(updatedAt, that.updatedAt) && Objects
-			.equals(submittedAt, that.submittedAt);
-	}
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        FormDataEntity that = (FormDataEntity) o;
+        return Objects.equals(id, that.id) && Objects.equals(formVersion, that.formVersion) && status == that.status && Objects.equals(data, that.data) && Objects.equals(submittedBy, that.submittedBy) && Objects.equals(createdAt, that.createdAt) && Objects.equals(updatedAt, that.updatedAt) && Objects.equals(submittedAt, that.submittedAt);
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(id, status, data, submittedBy, createdAt, updatedAt, submittedAt);
-	}
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, formVersion, status, data, submittedBy, createdAt, updatedAt, submittedAt);
+    }
 
 	@Override
 	public String toString() {
 		return "FormDataEntity{" +
-			"id=" + id +
-			", status=" + status +
-			", data='" + data + '\'' +
-			", submittedBy='" + submittedBy + '\'' +
-			", createdAt=" + createdAt +
-			", updatedAt=" + updatedAt +
-			", submittedAt=" + submittedAt +
-			'}';
+				"id='" + id + '\'' +
+				", formVersion=" + formVersion +
+				", status=" + status +
+				", data='" + data + '\'' +
+				", submittedBy='" + submittedBy + '\'' +
+				", createdAt=" + createdAt +
+				", updatedAt=" + updatedAt +
+				", submittedAt=" + submittedAt +
+				'}';
 	}
 }
