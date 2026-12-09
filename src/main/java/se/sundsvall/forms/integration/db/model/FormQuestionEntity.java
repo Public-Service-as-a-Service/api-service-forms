@@ -1,17 +1,18 @@
 package se.sundsvall.forms.integration.db.model;
 
 import jakarta.persistence.*;
+import java.util.Objects;
 import org.hibernate.Length;
 import org.hibernate.annotations.UuidGenerator;
 
-import java.util.Objects;
-
 @Entity
 @Table(name = "FORM_QUESTION",
-		uniqueConstraints = {
-					@UniqueConstraint(name = "uq_form_question_form_version_id_name",
-						columnNames = {"form_version_id", "name"})
-		})
+	uniqueConstraints = {
+		@UniqueConstraint(name = "uq_form_question_form_version_id_name",
+			columnNames = {
+				"form_version_id", "name"
+			})
+	})
 public class FormQuestionEntity {
 
 	@Id
@@ -80,20 +81,20 @@ public class FormQuestionEntity {
 		return this;
 	}
 
-    public FormVersionEntity getFormVersion() {
-        return formVersion;
-    }
+	public FormVersionEntity getFormVersion() {
+		return formVersion;
+	}
 
-    public void setFormVersion(final FormVersionEntity formVersion) {
-        this.formVersion = formVersion;
-    }
+	public void setFormVersion(final FormVersionEntity formVersion) {
+		this.formVersion = formVersion;
+	}
 
 	public FormQuestionEntity withFormVersion(final FormVersionEntity formVersion) {
 		this.formVersion = formVersion;
 		return this;
 	}
 
-    public String getName() {
+	public String getName() {
 		return name;
 	}
 
@@ -239,8 +240,8 @@ public class FormQuestionEntity {
 	@Override
 	public int hashCode() {
 		return Objects.hash(id, formVersion != null ? formVersion.getId() : null, name, position, type, label,
-				helpText, placeholder, widget, options, required,
-				showIfQuestion != null ? showIfQuestion.getId() : null, showIfValue);
+			helpText, placeholder, widget, options, required,
+			showIfQuestion != null ? showIfQuestion.getId() : null, showIfValue);
 	}
 
 	@Override
@@ -253,39 +254,39 @@ public class FormQuestionEntity {
 		}
 		final var other = (FormQuestionEntity) obj;
 		return Objects.equals(id, other.id) &&
-				Objects.equals(formVersion != null ? formVersion.getId() : null,
-						other.formVersion != null ? other.formVersion.getId() : null) &&
-				Objects.equals(name, other.name) &&
-				position == other.position &&
-				Objects.equals(type, other.type) &&
-				Objects.equals(label, other.label) &&
-				Objects.equals(helpText, other.helpText) &&
-				Objects.equals(placeholder, other.placeholder) &&
-				Objects.equals(widget, other.widget) &&
-				Objects.equals(options, other.options) &&
-				required == other.required &&
-				Objects.equals(showIfQuestion != null ? showIfQuestion.getId() : null,
-						other.showIfQuestion != null ? other.showIfQuestion.getId() : null) &&
-				Objects.equals(showIfValue, other.showIfValue);
+			Objects.equals(formVersion != null ? formVersion.getId() : null,
+				other.formVersion != null ? other.formVersion.getId() : null) &&
+			Objects.equals(name, other.name) &&
+			position == other.position &&
+			Objects.equals(type, other.type) &&
+			Objects.equals(label, other.label) &&
+			Objects.equals(helpText, other.helpText) &&
+			Objects.equals(placeholder, other.placeholder) &&
+			Objects.equals(widget, other.widget) &&
+			Objects.equals(options, other.options) &&
+			required == other.required &&
+			Objects.equals(showIfQuestion != null ? showIfQuestion.getId() : null,
+				other.showIfQuestion != null ? other.showIfQuestion.getId() : null) &&
+			Objects.equals(showIfValue, other.showIfValue);
 	}
 
 	@Override
 	public String toString() {
 		final var builder = new StringBuilder();
 		builder.append("FormQuestionEntity [id=").append(id)
-				.append(", formVersion=").append(formVersion != null ? formVersion.getId() : null)
-				.append(", name=").append(name)
-				.append(", position=").append(position)
-				.append(", type=").append(type)
-				.append(", label=").append(label)
-				.append(", helpText=").append(helpText)
-				.append(", placeholder=").append(placeholder)
-				.append(", widget=").append(widget)
-				.append(", options=").append(options)
-				.append(", required=").append(required)
-				.append(", showIfQuestion=").append(showIfQuestion != null ? showIfQuestion.getId() : null)
-				.append(", showIfValue=").append(showIfValue)
-				.append("]");
+			.append(", formVersion=").append(formVersion != null ? formVersion.getId() : null)
+			.append(", name=").append(name)
+			.append(", position=").append(position)
+			.append(", type=").append(type)
+			.append(", label=").append(label)
+			.append(", helpText=").append(helpText)
+			.append(", placeholder=").append(placeholder)
+			.append(", widget=").append(widget)
+			.append(", options=").append(options)
+			.append(", required=").append(required)
+			.append(", showIfQuestion=").append(showIfQuestion != null ? showIfQuestion.getId() : null)
+			.append(", showIfValue=").append(showIfValue)
+			.append("]");
 		return builder.toString();
 	}
 }
