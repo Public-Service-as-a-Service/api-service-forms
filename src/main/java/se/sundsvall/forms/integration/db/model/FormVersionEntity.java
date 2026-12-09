@@ -27,7 +27,7 @@ import static org.hibernate.annotations.TimeZoneStorageType.NORMALIZE;
  */
 
 @Entity
-@Table(name = "FORM_VERSION",
+@Table(name = "form_version",
 	uniqueConstraints = {
 		@UniqueConstraint(name = "uq_form_version_form_id_version", columnNames = {
 			"form_id", "version"
