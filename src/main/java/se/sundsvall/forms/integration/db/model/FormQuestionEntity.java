@@ -23,28 +23,31 @@ public class FormQuestionEntity {
 	@JoinColumn(name = "form_version_id", nullable = false)
 	private FormVersionEntity formVersion;
 
-	@Column(nullable = false)
+	@Column(name = "name", nullable = false)
 	private String name;
 
-	@Column(nullable = false)
+	@Column(name = "position", nullable = false)
 	private int position;
 
-	@Column(nullable = false)
+	@Column(name = "type", nullable = false)
 	private String type;
 
-	@Column(nullable = false)
+	@Column(name = "label", nullable = false)
 	private String label;
 
 	@Column(name = "help_text", length = Length.LONG32)
 	private String helpText;
 
+	@Column(name = "placeholder")
 	private String placeholder;
 
+	@Column(name = "widget")
 	private String widget;
 
-	@Column(length = Length.LONG32)
+	@Column(name = "options", length = Length.LONG32)
 	private String options;
 
+	@Column(name = "required")
 	private boolean required;
 
 	/**
