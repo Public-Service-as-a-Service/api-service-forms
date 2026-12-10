@@ -8,6 +8,8 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.OffsetDateTime;
 import java.util.Objects;
+
+import lombok.*;
 import org.hibernate.annotations.TimeZoneStorage;
 import org.hibernate.annotations.UuidGenerator;
 
@@ -16,6 +18,11 @@ import static java.time.ZoneId.systemDefault;
 import static java.time.temporal.ChronoUnit.MILLIS;
 import static org.hibernate.annotations.TimeZoneStorageType.NORMALIZE;
 
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@Builder(setterPrefix = "with")
 @Entity
 @Table(name = "form",
 	uniqueConstraints = {
@@ -54,127 +61,6 @@ public class FormEntity {
 	@TimeZoneStorage(NORMALIZE)
 	@Column(name = "created_at")
 	private OffsetDateTime createdAt;
-
-	public static FormEntity create() {
-		return new FormEntity();
-	}
-
-	public String getId() {
-		return id;
-	}
-
-	public void setId(String id) {
-		this.id = id;
-	}
-
-	public FormEntity withId(String id) {
-		this.id = id;
-		return this;
-	}
-
-	public String getMunicipalityId() {
-		return municipalityId;
-	}
-
-	public void setMunicipalityId(String municipalityId) {
-		this.municipalityId = municipalityId;
-	}
-
-	public FormEntity withMunicipalityId(String municipalityId) {
-		this.municipalityId = municipalityId;
-		return this;
-	}
-
-	public String getFormKey() {
-		return formKey;
-	}
-
-	public void setFormKey(String formKey) {
-		this.formKey = formKey;
-	}
-
-	public FormEntity withFormKey(String formKey) {
-		this.formKey = formKey;
-		return this;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public FormEntity withName(String name) {
-		this.name = name;
-		return this;
-	}
-
-	public String getDescription() {
-		return description;
-	}
-
-	public void setDescription(String description) {
-		this.description = description;
-	}
-
-	public FormEntity withDescription(String description) {
-		this.description = description;
-		return this;
-	}
-
-	public String getOwner() {
-		return owner;
-	}
-
-	public void setOwner(String owner) {
-		this.owner = owner;
-	}
-
-	public FormEntity withOwner(String owner) {
-		this.owner = owner;
-		return this;
-	}
-
-	public String getTargetNamespace() {
-		return targetNamespace;
-	}
-
-	public void setTargetNamespace(String targetNamespace) {
-		this.targetNamespace = targetNamespace;
-	}
-
-	public FormEntity withTargetNamespace(String targetNamespace) {
-		this.targetNamespace = targetNamespace;
-		return this;
-	}
-
-	public String getTargetCaseType() {
-		return targetCaseType;
-	}
-
-	public void setTargetCaseType(String targetCaseType) {
-		this.targetCaseType = targetCaseType;
-	}
-
-	public FormEntity withTargetCaseType(String targetCaseType) {
-		this.targetCaseType = targetCaseType;
-		return this;
-	}
-
-	public OffsetDateTime getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(OffsetDateTime createdAt) {
-		this.createdAt = createdAt;
-	}
-
-	public FormEntity withCreatedAt(OffsetDateTime createdAt) {
-		this.createdAt = createdAt;
-		return this;
-	}
 
 	@PrePersist
 	void prePersist() {
