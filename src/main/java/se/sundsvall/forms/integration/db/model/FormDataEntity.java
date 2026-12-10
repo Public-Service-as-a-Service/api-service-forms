@@ -15,9 +15,9 @@ import static org.hibernate.type.SqlTypes.LONG32VARCHAR;
 
 @Entity
 @Table(name = "form_data",
-		indexes = {
-				@Index(name = "idx_form_data_status_submitted_at", columnList = "status, submitted_at")
-		})
+	indexes = {
+		@Index(name = "idx_form_data_status_submitted_at", columnList = "status, submitted_at")
+	})
 public class FormDataEntity {
 	@Id
 	@UuidGenerator
