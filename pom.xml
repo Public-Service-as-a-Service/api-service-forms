@@ -25,6 +25,10 @@
 			<scope>runtime</scope>
 			<optional>true</optional>
 		</dependency>
+		<dependency>
+			<groupId>se.sundsvall.dept44</groupId>
+			<artifactId>dept44-common-validators</artifactId>
+		</dependency>
 		<!-- Database -->
 		<dependency>
 			<groupId>se.sundsvall.dept44</groupId>
