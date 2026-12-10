@@ -111,12 +111,12 @@ class FormVersionEntityTest {
 		final var formId = UUID.randomUUID().toString();
 
 		final var entity1 = FormVersionEntity.create()
-				.withId("id")
-				.withForm(FormEntity.create().withId(formId).withName("name"));
+			.withId("id")
+			.withForm(FormEntity.create().withId(formId).withName("name"));
 
 		final var entity2 = FormVersionEntity.create()
-				.withId("id")
-				.withForm(FormEntity.create().withId(formId).withName("another name"));
+			.withId("id")
+			.withForm(FormEntity.create().withId(formId).withName("another name"));
 
 		assertThat(entity1).isEqualTo(entity2);
 		assertThat(entity1).hasSameHashCodeAs(entity2);
