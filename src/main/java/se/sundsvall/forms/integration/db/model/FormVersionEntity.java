@@ -11,6 +11,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.OffsetDateTime;
 import java.util.Objects;
+import lombok.*;
 import org.hibernate.annotations.TimeZoneStorage;
 import org.hibernate.annotations.UuidGenerator;
 import se.sundsvall.forms.integration.db.model.enums.FormVersionStatus;
@@ -25,7 +26,11 @@ import static org.hibernate.annotations.TimeZoneStorageType.NORMALIZE;
 /**
  * A version of a form, holding its schemas and status.
  */
-
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@Builder(setterPrefix = "with")
 @Entity
 @Table(name = "form_version",
 	uniqueConstraints = {
@@ -64,114 +69,6 @@ public class FormVersionEntity {
 	@TimeZoneStorage(NORMALIZE)
 	@Column(name = "published_at")
 	private OffsetDateTime publishedAt;
-
-	public static FormVersionEntity create() {
-		return new FormVersionEntity();
-	}
-
-	public String getId() {
-		return id;
-	}
-
-	public void setId(String id) {
-		this.id = id;
-	}
-
-	public FormVersionEntity withId(String id) {
-		this.id = id;
-		return this;
-	}
-
-	public FormEntity getForm() {
-		return form;
-	}
-
-	public void setForm(FormEntity form) {
-		this.form = form;
-	}
-
-	public FormVersionEntity withForm(FormEntity form) {
-		this.form = form;
-		return this;
-	}
-
-	public Integer getVersion() {
-		return version;
-	}
-
-	public void setVersion(Integer version) {
-		this.version = version;
-	}
-
-	public FormVersionEntity withVersion(Integer version) {
-		this.version = version;
-		return this;
-	}
-
-	public FormVersionStatus getStatus() {
-		return status;
-	}
-
-	public void setStatus(FormVersionStatus status) {
-		this.status = status;
-	}
-
-	public FormVersionEntity withStatus(FormVersionStatus status) {
-		this.status = status;
-		return this;
-	}
-
-	public String getJsonSchema() {
-		return jsonSchema;
-	}
-
-	public void setJsonSchema(String jsonSchema) {
-		this.jsonSchema = jsonSchema;
-	}
-
-	public FormVersionEntity withJsonSchema(String jsonSchema) {
-		this.jsonSchema = jsonSchema;
-		return this;
-	}
-
-	public String getUiSchema() {
-		return uiSchema;
-	}
-
-	public void setUiSchema(String uiSchema) {
-		this.uiSchema = uiSchema;
-	}
-
-	public FormVersionEntity withUiSchema(String uiSchema) {
-		this.uiSchema = uiSchema;
-		return this;
-	}
-
-	public OffsetDateTime getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(OffsetDateTime createdAt) {
-		this.createdAt = createdAt;
-	}
-
-	public FormVersionEntity withCreatedAt(OffsetDateTime createdAt) {
-		this.createdAt = createdAt;
-		return this;
-	}
-
-	public OffsetDateTime getPublishedAt() {
-		return publishedAt;
-	}
-
-	public void setPublishedAt(OffsetDateTime publishedAt) {
-		this.publishedAt = publishedAt;
-	}
-
-	public FormVersionEntity withPublishedAt(OffsetDateTime publishedAt) {
-		this.publishedAt = publishedAt;
-		return this;
-	}
 
 	@PrePersist
 	void prePersist() {

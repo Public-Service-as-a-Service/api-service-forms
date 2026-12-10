@@ -20,7 +20,7 @@ public class FormDataEntityTest {
 			() -> now().plusDays(new Random().nextInt()),
 			OffsetDateTime.class);
 		registerValueGenerator(
-			() -> FormVersionEntity.create().withId(UUID.randomUUID().toString()),
+			() -> FormVersionEntity.builder().withId(UUID.randomUUID().toString()).build(),
 			FormVersionEntity.class);
 	}
 
@@ -37,7 +37,7 @@ public class FormDataEntityTest {
 
 	@Test
 	void testToString() {
-		final var formVersion = FormVersionEntity.create().withId("version-id");
+		final var formVersion = FormVersionEntity.builder().withId("version-id").build();
 
 		final var entity = FormDataEntity.builder()
 			.withId("data-id")
@@ -64,8 +64,8 @@ public class FormDataEntityTest {
 	@Test
 	void testBuilderMethods() {
 		final var id = UUID.randomUUID().toString();
-		final var formVersion = FormVersionEntity.create()
-			.withId(UUID.randomUUID().toString());
+		final var formVersion = FormVersionEntity.builder()
+			.withId(UUID.randomUUID().toString()).build();
 		final var status = FormDataStatus.DRAFT;
 		final var data = "{\"name\":\"Test\"}";
 		final var submittedBy = "test-user";
