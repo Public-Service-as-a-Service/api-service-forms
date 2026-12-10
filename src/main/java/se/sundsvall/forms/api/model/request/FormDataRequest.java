@@ -1,4 +1,4 @@
-package se.sundsvall.forms.api.model;
+package se.sundsvall.forms.api.model.request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.With;
 import se.sundsvall.dept44.common.validators.annotation.ValidUuid;
-import se.sundsvall.forms.integration.db.model.enums.FormDataStatus;
 
 import static io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED;
 
@@ -23,7 +22,7 @@ public record FormDataRequest(
                 "SUBMITTED", "DRAFT"
         }, requiredMode = REQUIRED)
         @NotNull
-        FormDataStatus status,
+        FormDataRequestStatus status,
 
         @Schema(description = "Data as a JSON", examples = "{\"firstSickDay\":\"2026-12-01\"}", requiredMode = REQUIRED)
         @NotBlank

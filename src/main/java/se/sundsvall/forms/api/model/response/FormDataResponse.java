@@ -1,4 +1,4 @@
-package se.sundsvall.forms.api.model;
+package se.sundsvall.forms.api.model.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.OffsetDateTime;
