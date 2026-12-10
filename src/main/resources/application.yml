@@ -18,7 +18,7 @@ spring:
     password: ${ENV_DB_PASSWORD}
     url: ${ENV_DB_URL}
   flyway:
-    enabled: false
+    enabled: true
 springdoc:
   swagger-ui:
     operationsSorter: method
