@@ -20,7 +20,7 @@ public class FormDataEntityTest {
 			() -> now().plusDays(new Random().nextInt()),
 			OffsetDateTime.class);
 		registerValueGenerator(
-			() -> FormVersionEntity.create().withId(UUID.randomUUID().toString()),
+			() -> FormVersionEntity.builder().withId(UUID.randomUUID().toString()).build(),
 			FormVersionEntity.class);
 	}
 
@@ -37,9 +37,9 @@ public class FormDataEntityTest {
 
 	@Test
 	void testToString() {
-		final var formVersion = FormVersionEntity.create().withId("version-id");
+		final var formVersion = FormVersionEntity.builder().withId("version-id").build();
 
-		final var entity = FormDataEntity.create()
+		final var entity = FormDataEntity.builder()
 			.withId("data-id")
 			.withFormVersion(formVersion)
 			.withStatus(FormDataStatus.DRAFT)
@@ -47,7 +47,7 @@ public class FormDataEntityTest {
 			.withSubmittedBy("test-user")
 			.withCreatedAt(OffsetDateTime.now())
 			.withUpdatedAt(OffsetDateTime.now())
-			.withSubmittedAt(OffsetDateTime.now());
+			.withSubmittedAt(OffsetDateTime.now()).build();
 
 		assertThat(entity.toString())
 			.contains("FormDataEntity")
@@ -64,8 +64,8 @@ public class FormDataEntityTest {
 	@Test
 	void testBuilderMethods() {
 		final var id = UUID.randomUUID().toString();
-		final var formVersion = FormVersionEntity.create()
-			.withId(UUID.randomUUID().toString());
+		final var formVersion = FormVersionEntity.builder()
+			.withId(UUID.randomUUID().toString()).build();
 		final var status = FormDataStatus.DRAFT;
 		final var data = "{\"name\":\"Test\"}";
 		final var submittedBy = "test-user";
@@ -73,7 +73,7 @@ public class FormDataEntityTest {
 		final var updatedAt = OffsetDateTime.now().plusDays(1);
 		final var submittedAt = OffsetDateTime.now().plusDays(2);
 
-		final var entity = FormDataEntity.create()
+		final var entity = FormDataEntity.builder()
 			.withId(id)
 			.withFormVersion(formVersion)
 			.withStatus(status)
@@ -81,7 +81,7 @@ public class FormDataEntityTest {
 			.withSubmittedBy(submittedBy)
 			.withCreatedAt(createdAt)
 			.withUpdatedAt(updatedAt)
-			.withSubmittedAt(submittedAt);
+			.withSubmittedAt(submittedAt).build();
 
 		assertThat(entity)
 			.isNotNull()
@@ -99,7 +99,7 @@ public class FormDataEntityTest {
 
 	@Test
 	void testNoDirtOnCreatedBean() {
-		assertThat(FormDataEntity.create())
+		assertThat(FormDataEntity.builder())
 			.hasAllNullFieldsOrProperties();
 
 		assertThat(new FormDataEntity())
@@ -108,7 +108,7 @@ public class FormDataEntityTest {
 
 	@Test
 	void testPrePersist() {
-		final var entity = FormDataEntity.create();
+		final var entity = FormDataEntity.builder().build();
 
 		entity.prePersist();
 

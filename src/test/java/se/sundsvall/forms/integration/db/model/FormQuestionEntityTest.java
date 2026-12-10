@@ -17,8 +17,8 @@ class FormQuestionEntityTest {
 
 	@BeforeAll
 	static void setup() {
-		registerValueGenerator(() -> FormVersionEntity.create().withId(UUID.randomUUID().toString()), FormVersionEntity.class);
-		registerValueGenerator(() -> FormQuestionEntity.create().withId(UUID.randomUUID().toString()), FormQuestionEntity.class);
+		registerValueGenerator(() -> FormVersionEntity.builder().withId(UUID.randomUUID().toString()).build(), FormVersionEntity.class);
+		registerValueGenerator(() -> FormQuestionEntity.builder().withId(UUID.randomUUID().toString()).build(), FormQuestionEntity.class);
 	}
 
 	@Test
@@ -32,15 +32,15 @@ class FormQuestionEntityTest {
 
 	@Test
 	void testToString() {
-		final var formVersion = FormVersionEntity.create().withId("version-id");
-		final var showIfQuestion = FormQuestionEntity.create().withId("question-id");
+		final var formVersion = FormVersionEntity.builder().withId("version-id").build();
+		final var showIfQuestion = FormQuestionEntity.builder().withId("question-id").build();
 
-		final var entity = FormQuestionEntity.create()
+		final var entity = FormQuestionEntity.builder()
 			.withId("id")
 			.withFormVersion(formVersion)
 			.withName("firstSickDay")
 			.withShowIfQuestion(showIfQuestion)
-			.withShowIfValue("MONTHLY");
+			.withShowIfValue("MONTHLY").build();
 
 		assertThat(entity.toString())
 			.contains("FormQuestionEntity")
@@ -54,7 +54,7 @@ class FormQuestionEntityTest {
 	@Test
 	void testBuilderMethods() {
 		final var id = UUID.randomUUID().toString();
-		final var formVersion = FormVersionEntity.create().withId(UUID.randomUUID().toString());
+		final var formVersion = FormVersionEntity.builder().withId(UUID.randomUUID().toString()).build();
 		final var name = "firstSickDay";
 		final var position = 2;
 		final var type = "DATE";
@@ -64,10 +64,10 @@ class FormQuestionEntityTest {
 		final var widget = "date";
 		final var options = "MONTHLY,HOURLY";
 		final var required = true;
-		final var showIfQuestion = FormQuestionEntity.create().withId(UUID.randomUUID().toString());
+		final var showIfQuestion = FormQuestionEntity.builder().withId(UUID.randomUUID().toString()).build();
 		final var showIfValue = "MONTHLY";
 
-		final var entity = FormQuestionEntity.create()
+		final var entity = FormQuestionEntity.builder()
 			.withId(id)
 			.withFormVersion(formVersion)
 			.withName(name)
@@ -80,7 +80,7 @@ class FormQuestionEntityTest {
 			.withOptions(options)
 			.withRequired(required)
 			.withShowIfQuestion(showIfQuestion)
-			.withShowIfValue(showIfValue);
+			.withShowIfValue(showIfValue).build();
 
 		assertThat(entity).isNotNull().hasNoNullFieldsOrProperties();
 		assertThat(entity.getId()).isEqualTo(id);
@@ -100,7 +100,7 @@ class FormQuestionEntityTest {
 
 	@Test
 	void testNoDirtOnCreatedBean() {
-		assertThat(FormQuestionEntity.create())
+		assertThat(FormQuestionEntity.builder())
 			.hasAllNullFieldsOrPropertiesExcept("position", "required");
 		assertThat(new FormQuestionEntity())
 			.hasAllNullFieldsOrPropertiesExcept("position", "required");

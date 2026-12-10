@@ -26,7 +26,7 @@ class FormVersionEntityTest {
 
 	@BeforeAll
 	static void setup() {
-		registerValueGenerator(() -> FormEntity.create().withId(UUID.randomUUID().toString()), FormEntity.class);
+		registerValueGenerator(() -> FormEntity.builder().withId(UUID.randomUUID().toString()).build(), FormEntity.class);
 		registerValueGenerator(() -> now().plusDays(new Random().nextInt()), OffsetDateTime.class);
 	}
 
@@ -41,14 +41,15 @@ class FormVersionEntityTest {
 
 	@Test
 	void testToString() {
-		final var form = FormEntity.create().withId("form-id");
+		final var form = FormEntity.builder().withId("form-id").build();
 
-		final var entity = FormVersionEntity.create()
+		final var entity = FormVersionEntity.builder()
 			.withId("id")
 			.withForm(form)
 			.withVersion(1)
 			.withStatus(PUBLISHED)
-			.withJsonSchema("{}");
+			.withJsonSchema("{}")
+				.build();
 
 		assertThat(entity.toString())
 			.contains("FormVersionEntity")
@@ -62,7 +63,7 @@ class FormVersionEntityTest {
 	@Test
 	void testBuilderMethods() {
 		final var id = UUID.randomUUID().toString();
-		final var form = FormEntity.create().withId(UUID.randomUUID().toString());
+		final var form = FormEntity.builder().withId(UUID.randomUUID().toString()).build();
 		final var version = 1;
 		final var status = PUBLISHED;
 		final var jsonSchema = "{\"type\":\"object\"}";
@@ -70,7 +71,7 @@ class FormVersionEntityTest {
 		final var createdAt = now();
 		final var publishedAt = now().plusHours(1);
 
-		final var entity = FormVersionEntity.create()
+		final var entity = FormVersionEntity.builder()
 			.withId(id)
 			.withForm(form)
 			.withVersion(version)
@@ -78,7 +79,8 @@ class FormVersionEntityTest {
 			.withJsonSchema(jsonSchema)
 			.withUiSchema(uiSchema)
 			.withCreatedAt(createdAt)
-			.withPublishedAt(publishedAt);
+			.withPublishedAt(publishedAt)
+				.build();
 
 		assertThat(entity).isNotNull().hasNoNullFieldsOrProperties();
 		assertThat(entity.getId()).isEqualTo(id);
@@ -93,7 +95,7 @@ class FormVersionEntityTest {
 
 	@Test
 	void testPrePersist() {
-		final var entity = FormVersionEntity.create();
+		final var entity = FormVersionEntity.builder().build();
 
 		entity.prePersist();
 
@@ -102,7 +104,7 @@ class FormVersionEntityTest {
 
 	@Test
 	void testNoDirtOnCreatedBean() {
-		assertThat(FormVersionEntity.create()).hasAllNullFieldsOrProperties();
+		assertThat(FormVersionEntity.builder()).hasAllNullFieldsOrProperties();
 		assertThat(new FormVersionEntity()).hasAllNullFieldsOrProperties();
 	}
 
@@ -110,13 +112,13 @@ class FormVersionEntityTest {
 	void testEqualsAndHashCodeComparesFormById() {
 		final var formId = UUID.randomUUID().toString();
 
-		final var entity1 = FormVersionEntity.create()
+		final var entity1 = FormVersionEntity.builder()
 			.withId("id")
-			.withForm(FormEntity.create().withId(formId).withName("name"));
+			.withForm(FormEntity.builder().withId(formId).withName("name").build()).build();
 
-		final var entity2 = FormVersionEntity.create()
+		final var entity2 = FormVersionEntity.builder()
 			.withId("id")
-			.withForm(FormEntity.create().withId(formId).withName("another name"));
+			.withForm(FormEntity.builder().withId(formId).withName("another name").build()).build();
 
 		assertThat(entity1).isEqualTo(entity2);
 		assertThat(entity1).hasSameHashCodeAs(entity2);
