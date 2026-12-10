@@ -180,7 +180,7 @@ public class FormVersionEntity {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, form, version, status, jsonSchema, uiSchema, createdAt, publishedAt);
+		return Objects.hash(id, formId(form), version, status, jsonSchema, uiSchema, createdAt, publishedAt);
 	}
 
 	@Override
@@ -192,14 +192,18 @@ public class FormVersionEntity {
 			return false;
 		}
 		FormVersionEntity other = (FormVersionEntity) obj;
-		return Objects.equals(id, other.id) && Objects.equals(form, other.form) && Objects.equals(version, other.version)
+		return Objects.equals(id, other.id) && Objects.equals(formId(form), formId(other.form)) && Objects.equals(version, other.version)
 			&& status == other.status && Objects.equals(jsonSchema, other.jsonSchema) && Objects.equals(uiSchema, other.uiSchema)
 			&& Objects.equals(createdAt, other.createdAt) && Objects.equals(publishedAt, other.publishedAt);
 	}
 
 	@Override
 	public String toString() {
-		return "FormVersionEntity [id=" + id + ", formId=" + (form != null ? form.getId() : null) + ", version=" + version + ", status=" + status
+		return "FormVersionEntity [id=" + id + ", formId=" + formId(form) + ", version=" + version + ", status=" + status
 			+ ", jsonSchema=" + jsonSchema + ", uiSchema=" + uiSchema + ", createdAt=" + createdAt + ", publishedAt=" + publishedAt + "]";
+	}
+
+	private static String formId(FormEntity form) {
+		return form != null ? form.getId() : null;
 	}
 }
