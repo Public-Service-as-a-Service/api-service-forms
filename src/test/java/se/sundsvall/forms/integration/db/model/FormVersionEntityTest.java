@@ -49,7 +49,7 @@ class FormVersionEntityTest {
 			.withVersion(1)
 			.withStatus(PUBLISHED)
 			.withJsonSchema("{}")
-				.build();
+			.build();
 
 		assertThat(entity.toString())
 			.contains("FormVersionEntity")
@@ -80,7 +80,7 @@ class FormVersionEntityTest {
 			.withUiSchema(uiSchema)
 			.withCreatedAt(createdAt)
 			.withPublishedAt(publishedAt)
-				.build();
+			.build();
 
 		assertThat(entity).isNotNull().hasNoNullFieldsOrProperties();
 		assertThat(entity.getId()).isEqualTo(id);
