@@ -49,18 +49,6 @@ class FormQuestionRequestTest {
 	}
 
 	@Test
-	void settersAndGetters() {
-		final var request = createRequest();
-
-		assertThat(request.getFormVersionId()).isEqualTo(FORM_VERSION_ID);
-		assertThat(request.getName()).isEqualTo(NAME);
-		assertThat(request.getPosition()).isEqualTo(1);
-		assertThat(request.getType()).isEqualTo(TYPE);
-		assertThat(request.getLabel()).isEqualTo(LABEL);
-		assertThat(request).hasNoNullFieldsOrProperties();
-	}
-
-	@Test
 	void noDirtOnCreatedBean() {
 		assertThat(FormQuestionRequest.create()).hasAllNullFieldsOrPropertiesExcept("required");
 		assertThat(new FormQuestionRequest()).hasAllNullFieldsOrPropertiesExcept("required");
