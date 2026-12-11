@@ -48,8 +48,7 @@ class FormEntityTest {
 		final var targetCaseType = "targetCaseType";
 		final var targetNamespace = "targetNamespace";
 
-		final var bean = FormEntity.builder()
-			.withCreatedAt(createdAt)
+		final var bean = FormEntity.create()
 			.withDescription(description)
 			.withFormKey(formKey)
 			.withId(id)
@@ -57,7 +56,8 @@ class FormEntityTest {
 			.withName(name)
 			.withOwner(owner)
 			.withTargetCaseType(targetCaseType)
-			.withTargetNamespace(targetNamespace).build();
+			.withTargetNamespace(targetNamespace)
+			.withCreatedAt(createdAt);
 
 		assertThat(bean).isNotNull().hasNoNullFieldsOrProperties();
 		assertThat(bean.getCreatedAt()).isEqualTo(createdAt);
@@ -73,13 +73,13 @@ class FormEntityTest {
 
 	@Test
 	void testNoDirtOnCreatedBean() {
-		assertThat(FormEntity.builder()).hasAllNullFieldsOrProperties();
+		assertThat(FormEntity.create()).hasAllNullFieldsOrProperties();
 		assertThat(new FormEntity()).hasAllNullFieldsOrProperties();
 	}
 
 	@Test
 	void testPrePersist() {
-		final var bean = FormEntity.builder().build();
+		final var bean = FormEntity.create();
 
 		bean.prePersist();
 

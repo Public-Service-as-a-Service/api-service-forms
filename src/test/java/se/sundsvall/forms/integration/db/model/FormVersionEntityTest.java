@@ -26,7 +26,7 @@ class FormVersionEntityTest {
 
 	@BeforeAll
 	static void setup() {
-		registerValueGenerator(() -> FormEntity.builder().withId(UUID.randomUUID().toString()).build(), FormEntity.class);
+		registerValueGenerator(() -> FormEntity.create().withId(UUID.randomUUID().toString()), FormEntity.class);
 		registerValueGenerator(() -> now().plusDays(new Random().nextInt()), OffsetDateTime.class);
 	}
 
@@ -41,7 +41,7 @@ class FormVersionEntityTest {
 
 	@Test
 	void testToString() {
-		final var form = FormEntity.builder().withId("form-id").build();
+		final var form = FormEntity.create().withId("form-id");
 
 		final var entity = FormVersionEntity.builder()
 			.withId("id")
@@ -63,7 +63,7 @@ class FormVersionEntityTest {
 	@Test
 	void testBuilderMethods() {
 		final var id = UUID.randomUUID().toString();
-		final var form = FormEntity.builder().withId(UUID.randomUUID().toString()).build();
+		final var form = FormEntity.create().withId(UUID.randomUUID().toString());
 		final var version = 1;
 		final var status = PUBLISHED;
 		final var jsonSchema = "{\"type\":\"object\"}";
@@ -114,11 +114,11 @@ class FormVersionEntityTest {
 
 		final var entity1 = FormVersionEntity.builder()
 			.withId("id")
-			.withForm(FormEntity.builder().withId(formId).withName("name").build()).build();
+			.withForm(FormEntity.create().withId(formId).withName("name")).build();
 
 		final var entity2 = FormVersionEntity.builder()
 			.withId("id")
-			.withForm(FormEntity.builder().withId(formId).withName("another name").build()).build();
+			.withForm(FormEntity.create().withId(formId).withName("another name")).build();
 
 		assertThat(entity1).isEqualTo(entity2);
 		assertThat(entity1).hasSameHashCodeAs(entity2);
