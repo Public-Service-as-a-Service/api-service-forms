@@ -14,11 +14,6 @@ import static java.time.ZoneId.systemDefault;
 import static java.time.temporal.ChronoUnit.MILLIS;
 import static org.hibernate.type.SqlTypes.LONG32VARCHAR;
 
-@Getter
-@Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor(access = AccessLevel.PRIVATE)
-@Builder(setterPrefix = "with")
 @Entity
 @Table(name = "form_data",
 	indexes = {
@@ -56,6 +51,114 @@ public class FormDataEntity {
 	@TimeZoneStorage(TimeZoneStorageType.NORMALIZE)
 	@Column(name = "submitted_at")
 	private OffsetDateTime submittedAt;
+
+	public static FormDataEntity create() {
+		return new FormDataEntity();
+	}
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(final String id) {
+		this.id = id;
+	}
+
+	public FormDataEntity withId(final String id) {
+		this.id = id;
+		return this;
+	}
+
+	public FormVersionEntity getFormVersion() {
+		return formVersion;
+	}
+
+	public void setFormVersion(final FormVersionEntity formVersion) {
+		this.formVersion = formVersion;
+	}
+
+	public FormDataEntity withFormVersion(final FormVersionEntity formVersion) {
+		this.formVersion = formVersion;
+		return this;
+	}
+
+	public FormDataStatus getStatus() {
+		return status;
+	}
+
+	public void setStatus(final FormDataStatus status) {
+		this.status = status;
+	}
+
+	public FormDataEntity withStatus(final FormDataStatus status) {
+		this.status = status;
+		return this;
+	}
+
+	public String getData() {
+		return data;
+	}
+
+	public void setData(final String data) {
+		this.data = data;
+	}
+
+	public FormDataEntity withData(final String data) {
+		this.data = data;
+		return this;
+	}
+
+	public String getSubmittedBy() {
+		return submittedBy;
+	}
+
+	public void setSubmittedBy(final String submittedBy) {
+		this.submittedBy = submittedBy;
+	}
+
+	public FormDataEntity withSubmittedBy(final String submittedBy) {
+		this.submittedBy = submittedBy;
+		return this;
+	}
+
+	public OffsetDateTime getCreatedAt() {
+		return createdAt;
+	}
+
+	public void setCreatedAt(final OffsetDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public FormDataEntity withCreatedAt(final OffsetDateTime createdAt) {
+		this.createdAt = createdAt;
+		return this;
+	}
+
+	public OffsetDateTime getUpdatedAt() {
+		return updatedAt;
+	}
+
+	public void setUpdatedAt(final OffsetDateTime updatedAt) {
+		this.updatedAt = updatedAt;
+	}
+
+	public FormDataEntity withUpdatedAt(final OffsetDateTime updatedAt) {
+		this.updatedAt = updatedAt;
+		return this;
+	}
+
+	public OffsetDateTime getSubmittedAt() {
+		return submittedAt;
+	}
+
+	public void setSubmittedAt(final OffsetDateTime submittedAt) {
+		this.submittedAt = submittedAt;
+	}
+
+	public FormDataEntity withSubmittedAt(final OffsetDateTime submittedAt) {
+		this.submittedAt = submittedAt;
+		return this;
+	}
 
 	@PrePersist
 	void prePersist() {

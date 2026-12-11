@@ -7,11 +7,6 @@ import lombok.*;
 import org.hibernate.Length;
 import org.hibernate.annotations.UuidGenerator;
 
-@Getter
-@Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor(access = AccessLevel.PRIVATE)
-@Builder(setterPrefix = "with")
 @Entity
 @Table(name = "form_question",
 	uniqueConstraints = {
@@ -34,7 +29,7 @@ public class FormQuestionEntity {
 	private String name;
 
 	@Column(name = "position", nullable = false)
-	private int position;
+	private Integer position;
 
 	@Column(name = "type", nullable = false)
 	private String type;
@@ -73,6 +68,179 @@ public class FormQuestionEntity {
 	 */
 	@Column(name = "show_if_value")
 	private String showIfValue;
+
+	public static FormQuestionEntity create() {
+		return new FormQuestionEntity();
+	}
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(final String id) {
+		this.id = id;
+	}
+
+	public FormQuestionEntity withId(final String id) {
+		this.id = id;
+		return this;
+	}
+
+	public FormVersionEntity getFormVersion() {
+		return formVersion;
+	}
+
+	public void setFormVersion(final FormVersionEntity formVersion) {
+		this.formVersion = formVersion;
+	}
+
+	public FormQuestionEntity withFormVersion(final FormVersionEntity formVersion) {
+		this.formVersion = formVersion;
+		return this;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(final String name) {
+		this.name = name;
+	}
+
+	public FormQuestionEntity withName(final String name) {
+		this.name = name;
+		return this;
+	}
+
+	public Integer getPosition() {
+		return position;
+	}
+
+	public void setPosition(final Integer position) {
+		this.position = position;
+	}
+
+	public FormQuestionEntity withPosition(final Integer position) {
+		this.position = position;
+		return this;
+	}
+
+	public String getType() {
+		return type;
+	}
+
+	public void setType(final String type) {
+		this.type = type;
+	}
+
+	public FormQuestionEntity withType(final String type) {
+		this.type = type;
+		return this;
+	}
+
+	public String getLabel() {
+		return label;
+	}
+
+	public void setLabel(final String label) {
+		this.label = label;
+	}
+
+	public FormQuestionEntity withLabel(final String label) {
+		this.label = label;
+		return this;
+	}
+
+	public String getHelpText() {
+		return helpText;
+	}
+
+	public void setHelpText(final String helpText) {
+		this.helpText = helpText;
+	}
+
+	public FormQuestionEntity withHelpText(final String helpText) {
+		this.helpText = helpText;
+		return this;
+	}
+
+	public String getPlaceholder() {
+		return placeholder;
+	}
+
+	public void setPlaceholder(final String placeholder) {
+		this.placeholder = placeholder;
+	}
+
+	public FormQuestionEntity withPlaceholder(final String placeholder) {
+		this.placeholder = placeholder;
+		return this;
+	}
+
+	public String getWidget() {
+		return widget;
+	}
+
+	public void setWidget(final String widget) {
+		this.widget = widget;
+	}
+
+	public FormQuestionEntity withWidget(final String widget) {
+		this.widget = widget;
+		return this;
+	}
+
+	public String getOptions() {
+		return options;
+	}
+
+	public void setOptions(final String options) {
+		this.options = options;
+	}
+
+	public FormQuestionEntity withOptions(final String options) {
+		this.options = options;
+		return this;
+	}
+
+	public boolean isRequired() {
+		return required;
+	}
+
+	public void setRequired(final boolean required) {
+		this.required = required;
+	}
+
+	public FormQuestionEntity withRequired(final boolean required) {
+		this.required = required;
+		return this;
+	}
+
+	public FormQuestionEntity getShowIfQuestion() {
+		return showIfQuestion;
+	}
+
+	public void setShowIfQuestion(final FormQuestionEntity showIfQuestion) {
+		this.showIfQuestion = showIfQuestion;
+	}
+
+	public FormQuestionEntity withShowIfQuestion(final FormQuestionEntity showIfQuestion) {
+		this.showIfQuestion = showIfQuestion;
+		return this;
+	}
+
+	public String getShowIfValue() {
+		return showIfValue;
+	}
+
+	public void setShowIfValue(final String showIfValue) {
+		this.showIfValue = showIfValue;
+	}
+
+	public FormQuestionEntity withShowIfValue(final String showIfValue) {
+		this.showIfValue = showIfValue;
+		return this;
+	}
 
 	@Override
 	public int hashCode() {

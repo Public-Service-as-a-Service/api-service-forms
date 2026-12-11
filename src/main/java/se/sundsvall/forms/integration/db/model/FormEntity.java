@@ -60,52 +60,52 @@ public class FormEntity {
 		return new FormEntity();
 	}
 
-    public String getId() {
-        return id;
-    }
+	public String getId() {
+		return id;
+	}
 
-    public void setId(String id) {
-        this.id = id;
-    }
+	public void setId(final String id) {
+		this.id = id;
+	}
 
 	public FormEntity withId(final String id) {
 		this.id = id;
 		return this;
 	}
 
-    public String getMunicipalityId() {
-        return municipalityId;
-    }
+	public String getMunicipalityId() {
+		return municipalityId;
+	}
 
-    public void setMunicipalityId(String municipalityId) {
-        this.municipalityId = municipalityId;
-    }
+	public void setMunicipalityId(final String municipalityId) {
+		this.municipalityId = municipalityId;
+	}
 
 	public FormEntity withMunicipalityId(final String municipalityId) {
 		this.municipalityId = municipalityId;
 		return this;
 	}
 
-    public String getFormKey() {
-        return formKey;
-    }
+	public String getFormKey() {
+		return formKey;
+	}
 
-    public void setFormKey(String formKey) {
-        this.formKey = formKey;
-    }
+	public void setFormKey(final String formKey) {
+		this.formKey = formKey;
+	}
 
 	public FormEntity withFormKey(final String formKey) {
-		this.formKey= formKey;
+		this.formKey = formKey;
 		return this;
 	}
 
 	public String getName() {
-        return name;
-    }
+		return name;
+	}
 
-    public void setName(String name) {
-        this.name = name;
-    }
+	public void setName(final String name) {
+		this.name = name;
+	}
 
 	public FormEntity withName(final String name) {
 		this.name = name;
@@ -113,12 +113,12 @@ public class FormEntity {
 	}
 
 	public String getDescription() {
-        return description;
-    }
+		return description;
+	}
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+	public void setDescription(final String description) {
+		this.description = description;
+	}
 
 	public FormEntity withDescription(final String description) {
 		this.description = description;
@@ -126,54 +126,51 @@ public class FormEntity {
 	}
 
 	public String getOwner() {
-        return owner;
-    }
+		return owner;
+	}
 
-    public void setOwner(String owner) {
-        this.owner = owner;
-    }
+	public void setOwner(final String owner) {
+		this.owner = owner;
+	}
 
 	public FormEntity withOwner(final String owner) {
 		this.owner = owner;
 		return this;
 	}
 
-
 	public String getTargetNamespace() {
-        return targetNamespace;
-    }
+		return targetNamespace;
+	}
 
-    public void setTargetNamespace(String targetNamespace) {
-        this.targetNamespace = targetNamespace;
-    }
+	public void setTargetNamespace(final String targetNamespace) {
+		this.targetNamespace = targetNamespace;
+	}
 
 	public FormEntity withTargetNamespace(final String targetNamespace) {
 		this.targetNamespace = targetNamespace;
 		return this;
 	}
 
-
 	public String getTargetCaseType() {
-        return targetCaseType;
-    }
+		return targetCaseType;
+	}
 
-    public void setTargetCaseType(String targetCaseType) {
-        this.targetCaseType = targetCaseType;
-    }
+	public void setTargetCaseType(final String targetCaseType) {
+		this.targetCaseType = targetCaseType;
+	}
 
 	public FormEntity withTargetCaseType(final String targetCaseType) {
 		this.targetCaseType = targetCaseType;
 		return this;
 	}
 
-
 	public OffsetDateTime getCreatedAt() {
-        return createdAt;
-    }
+		return createdAt;
+	}
 
-    public void setCreatedAt(OffsetDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
+	public void setCreatedAt(final OffsetDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
 
 	public FormEntity withCreatedAt(final OffsetDateTime createdAt) {
 		this.createdAt = createdAt;
