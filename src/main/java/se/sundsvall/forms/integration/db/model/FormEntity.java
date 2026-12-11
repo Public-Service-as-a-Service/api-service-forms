@@ -8,7 +8,6 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.OffsetDateTime;
 import java.util.Objects;
-import lombok.*;
 import org.hibernate.annotations.TimeZoneStorage;
 import org.hibernate.annotations.UuidGenerator;
 
@@ -17,11 +16,6 @@ import static java.time.ZoneId.systemDefault;
 import static java.time.temporal.ChronoUnit.MILLIS;
 import static org.hibernate.annotations.TimeZoneStorageType.NORMALIZE;
 
-@Getter
-@Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor(access = AccessLevel.PRIVATE)
-@Builder(setterPrefix = "with")
 @Entity
 @Table(name = "form",
 	uniqueConstraints = {
@@ -60,6 +54,127 @@ public class FormEntity {
 	@TimeZoneStorage(NORMALIZE)
 	@Column(name = "created_at")
 	private OffsetDateTime createdAt;
+
+	public static FormEntity create() {
+		return new FormEntity();
+	}
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(final String id) {
+		this.id = id;
+	}
+
+	public FormEntity withId(final String id) {
+		this.id = id;
+		return this;
+	}
+
+	public String getMunicipalityId() {
+		return municipalityId;
+	}
+
+	public void setMunicipalityId(final String municipalityId) {
+		this.municipalityId = municipalityId;
+	}
+
+	public FormEntity withMunicipalityId(final String municipalityId) {
+		this.municipalityId = municipalityId;
+		return this;
+	}
+
+	public String getFormKey() {
+		return formKey;
+	}
+
+	public void setFormKey(final String formKey) {
+		this.formKey = formKey;
+	}
+
+	public FormEntity withFormKey(final String formKey) {
+		this.formKey = formKey;
+		return this;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(final String name) {
+		this.name = name;
+	}
+
+	public FormEntity withName(final String name) {
+		this.name = name;
+		return this;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(final String description) {
+		this.description = description;
+	}
+
+	public FormEntity withDescription(final String description) {
+		this.description = description;
+		return this;
+	}
+
+	public String getOwner() {
+		return owner;
+	}
+
+	public void setOwner(final String owner) {
+		this.owner = owner;
+	}
+
+	public FormEntity withOwner(final String owner) {
+		this.owner = owner;
+		return this;
+	}
+
+	public String getTargetNamespace() {
+		return targetNamespace;
+	}
+
+	public void setTargetNamespace(final String targetNamespace) {
+		this.targetNamespace = targetNamespace;
+	}
+
+	public FormEntity withTargetNamespace(final String targetNamespace) {
+		this.targetNamespace = targetNamespace;
+		return this;
+	}
+
+	public String getTargetCaseType() {
+		return targetCaseType;
+	}
+
+	public void setTargetCaseType(final String targetCaseType) {
+		this.targetCaseType = targetCaseType;
+	}
+
+	public FormEntity withTargetCaseType(final String targetCaseType) {
+		this.targetCaseType = targetCaseType;
+		return this;
+	}
+
+	public OffsetDateTime getCreatedAt() {
+		return createdAt;
+	}
+
+	public void setCreatedAt(final OffsetDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public FormEntity withCreatedAt(final OffsetDateTime createdAt) {
+		this.createdAt = createdAt;
+		return this;
+	}
 
 	@PrePersist
 	void prePersist() {
