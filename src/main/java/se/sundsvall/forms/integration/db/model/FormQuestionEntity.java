@@ -2,8 +2,6 @@ package se.sundsvall.forms.integration.db.model;
 
 import jakarta.persistence.*;
 import java.util.Objects;
-
-import lombok.*;
 import org.hibernate.Length;
 import org.hibernate.annotations.UuidGenerator;
 

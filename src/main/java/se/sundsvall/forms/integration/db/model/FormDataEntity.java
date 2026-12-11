@@ -3,7 +3,6 @@ package se.sundsvall.forms.integration.db.model;
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 import java.util.Objects;
-import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.TimeZoneStorage;
 import org.hibernate.annotations.TimeZoneStorageType;
