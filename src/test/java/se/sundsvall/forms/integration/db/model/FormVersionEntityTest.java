@@ -80,7 +80,6 @@ class FormVersionEntityTest {
 			.withCreatedAt(createdAt)
 			.withPublishedAt(publishedAt);
 
-
 		assertThat(entity).isNotNull().hasNoNullFieldsOrProperties();
 		assertThat(entity.getId()).isEqualTo(id);
 		assertThat(entity.getForm()).isEqualTo(form);
