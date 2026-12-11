@@ -20,7 +20,7 @@ class FormDataRequestTest {
 
 	private static final String FORM_VERSION_ID = "1c8f38a6-b492-4037-b7dc-de5bc6c629f0";
 	private static final FormDataRequestStatus STATUS = FormDataRequestStatus.DRAFT;
-	private static final String DATA = "{\"firstSickDay\":\"2026-12-01\"}";
+	private static final String DATA = "{\"firstSickDay\":\"2026-11-29\"}";
 
 	private static Validator validator;
 
@@ -84,7 +84,7 @@ class FormDataRequestTest {
 			.contains("formVersionId='" + FORM_VERSION_ID + "'")
 			.contains("status=DRAFT")
 			.contains("dataLength=" + DATA.length())
-			.doesNotContain("firstSickDay");
+			.doesNotContain("2026-11-29");
 	}
 
 	@Test
