@@ -27,18 +27,18 @@ class FormVersionRequestTest {
 	@Test
 	void testBean() {
 		org.hamcrest.MatcherAssert.assertThat(FormVersionRequest.class, allOf(
-				hasValidBeanConstructor(),
-				hasValidGettersAndSetters(),
-				hasValidBeanHashCode(),
-				hasValidBeanEquals(),
-				hasValidBeanToString()));
+			hasValidBeanConstructor(),
+			hasValidGettersAndSetters(),
+			hasValidBeanHashCode(),
+			hasValidBeanEquals(),
+			hasValidBeanToString()));
 	}
 
 	@Test
 	void builderPattern() {
 		final var request = FormVersionRequest.create()
-				.withJsonSchema(JSON_SCHEMA)
-				.withUiSchema(UI_SCHEMA);
+			.withJsonSchema(JSON_SCHEMA)
+			.withUiSchema(UI_SCHEMA);
 
 		assertThat(request.getJsonSchema()).isEqualTo(JSON_SCHEMA);
 		assertThat(request.getUiSchema()).isEqualTo(UI_SCHEMA);
@@ -65,8 +65,8 @@ class FormVersionRequestTest {
 	@Test
 	void validatePopulatedBean() {
 		final var request = FormVersionRequest.create()
-				.withJsonSchema(JSON_SCHEMA)
-				.withUiSchema(UI_SCHEMA);
+			.withJsonSchema(JSON_SCHEMA)
+			.withUiSchema(UI_SCHEMA);
 
 		assertThat(validator.validate(request)).isEmpty();
 	}
@@ -84,7 +84,7 @@ class FormVersionRequestTest {
 		final var violations = validator.validate(FormVersionRequest.create().withJsonSchema(jsonSchema));
 
 		assertThat(violations).hasSize(1)
-				.extracting(violation -> violation.getPropertyPath().toString(), ConstraintViolation::getMessage)
-				.containsExactly(tuple("jsonSchema", "must not be blank"));
+			.extracting(violation -> violation.getPropertyPath().toString(), ConstraintViolation::getMessage)
+			.containsExactly(tuple("jsonSchema", "must not be blank"));
 	}
 }

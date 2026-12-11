@@ -17,7 +17,7 @@ public class FormDataResponse {
 	private String formVersionId;
 
 	@Schema(description = "Status for form data", examples = {
-			"DRAFT", "SUBMITTED", "COMPLETED"
+		"DRAFT", "SUBMITTED", "COMPLETED"
 	}, accessMode = READ_ONLY)
 	private FormDataStatus status;
 
@@ -150,15 +150,15 @@ public class FormDataResponse {
 	@Override
 	public String toString() {
 		return "FormDataResponse{" +
-				"id='" + id + '\'' +
-				", formVersionId='" + formVersionId + '\'' +
-				", status=" + status +
-				", dataLength=" + (data != null ? data.length() : null) +
-				", submittedBy='" + submittedBy + '\'' +
-				", createdAt=" + createdAt +
-				", updatedAt=" + updatedAt +
-				", submittedAt=" + submittedAt +
-				'}';
+			"id='" + id + '\'' +
+			", formVersionId='" + formVersionId + '\'' +
+			", status=" + status +
+			", dataLength=" + (data != null ? data.length() : null) +
+			", submittedBy='" + submittedBy + '\'' +
+			", createdAt=" + createdAt +
+			", updatedAt=" + updatedAt +
+			", submittedAt=" + submittedAt +
+			'}';
 	}
 
 	@Override
@@ -167,8 +167,8 @@ public class FormDataResponse {
 			return false;
 		FormDataResponse that = (FormDataResponse) o;
 		return Objects.equals(id, that.id) && Objects.equals(formVersionId, that.formVersionId) && status == that.status && Objects.equals(data, that.data)
-				&& Objects.equals(submittedBy, that.submittedBy) && Objects.equals(createdAt, that.createdAt) && Objects.equals(updatedAt, that.updatedAt)
-				&& Objects.equals(submittedAt, that.submittedAt);
+			&& Objects.equals(submittedBy, that.submittedBy) && Objects.equals(createdAt, that.createdAt) && Objects.equals(updatedAt, that.updatedAt)
+			&& Objects.equals(submittedAt, that.submittedAt);
 	}
 
 	@Override

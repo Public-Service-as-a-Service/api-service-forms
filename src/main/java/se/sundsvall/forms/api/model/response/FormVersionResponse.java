@@ -20,7 +20,7 @@ public class FormVersionResponse {
 	private Integer version;
 
 	@Schema(description = "Status for form version", examples = {
-			"DRAFT", "PUBLISHED"
+		"DRAFT", "PUBLISHED"
 	}, accessMode = READ_ONLY)
 	private FormVersionStatus status;
 
@@ -134,14 +134,14 @@ public class FormVersionResponse {
 	@Override
 	public String toString() {
 		return "FormVersionResponse{" +
-				"id='" + id + '\'' +
-				", version=" + version +
-				", status=" + status +
-				", jsonSchema='" + jsonSchema + '\'' +
-				", uiSchema='" + uiSchema + '\'' +
-				", createdAt=" + createdAt +
-				", publishedAt=" + publishedAt +
-				'}';
+			"id='" + id + '\'' +
+			", version=" + version +
+			", status=" + status +
+			", jsonSchema='" + jsonSchema + '\'' +
+			", uiSchema='" + uiSchema + '\'' +
+			", createdAt=" + createdAt +
+			", publishedAt=" + publishedAt +
+			'}';
 	}
 
 	@Override
@@ -150,7 +150,7 @@ public class FormVersionResponse {
 			return false;
 		FormVersionResponse that = (FormVersionResponse) o;
 		return Objects.equals(id, that.id) && Objects.equals(version, that.version) && status == that.status && Objects.equals(jsonSchema, that.jsonSchema) && Objects.equals(uiSchema, that.uiSchema) && Objects.equals(createdAt, that.createdAt) && Objects
-				.equals(publishedAt, that.publishedAt);
+			.equals(publishedAt, that.publishedAt);
 	}
 
 	@Override

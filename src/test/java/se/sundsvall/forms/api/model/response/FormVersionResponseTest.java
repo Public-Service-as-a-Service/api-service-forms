@@ -35,23 +35,23 @@ class FormVersionResponseTest {
 	@Test
 	void testBean() {
 		org.hamcrest.MatcherAssert.assertThat(FormVersionResponse.class, allOf(
-				hasValidBeanConstructor(),
-				hasValidGettersAndSetters(),
-				hasValidBeanHashCode(),
-				hasValidBeanEquals(),
-				hasValidBeanToString()));
+			hasValidBeanConstructor(),
+			hasValidGettersAndSetters(),
+			hasValidBeanHashCode(),
+			hasValidBeanEquals(),
+			hasValidBeanToString()));
 	}
 
 	@Test
 	void builderPattern() {
 		final var response = FormVersionResponse.create()
-				.withId(ID)
-				.withVersion(VERSION)
-				.withStatus(STATUS)
-				.withJsonSchema(JSON_SCHEMA)
-				.withUiSchema(UI_SCHEMA)
-				.withCreatedAt(CREATED_AT)
-				.withPublishedAt(PUBLISHED_AT);
+			.withId(ID)
+			.withVersion(VERSION)
+			.withStatus(STATUS)
+			.withJsonSchema(JSON_SCHEMA)
+			.withUiSchema(UI_SCHEMA)
+			.withCreatedAt(CREATED_AT)
+			.withPublishedAt(PUBLISHED_AT);
 
 		assertFormVersionResponse(response);
 	}

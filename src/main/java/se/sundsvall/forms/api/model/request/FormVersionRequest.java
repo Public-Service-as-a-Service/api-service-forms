@@ -52,9 +52,9 @@ public class FormVersionRequest {
 	@Override
 	public String toString() {
 		return "FormVersionRequest{" +
-				"jsonSchema='" + jsonSchema + '\'' +
-				", uiSchema='" + uiSchema + '\'' +
-				'}';
+			"jsonSchema='" + jsonSchema + '\'' +
+			", uiSchema='" + uiSchema + '\'' +
+			'}';
 	}
 
 	@Override
