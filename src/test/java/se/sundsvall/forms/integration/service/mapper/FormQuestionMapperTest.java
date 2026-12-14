@@ -81,7 +81,7 @@ public class FormQuestionMapperTest {
 	@Test
 	void toFormQuestionResponseList_whenNullOrEmpty() {
 		assertThat(mapper.toFormQuestionResponseList(null)).isEmpty();
-		assertThat(mapper.toFormQuestionResponseList(Collections.emptyList()));
+		assertThat(mapper.toFormQuestionResponseList(Collections.emptyList())).isEmpty();
 	}
 
 	@Test
