@@ -4,6 +4,7 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import se.sundsvall.forms.api.model.request.FormRequest;
 import se.sundsvall.forms.integration.db.model.FormEntity;
 
 import static java.time.ZoneOffset.UTC;
@@ -65,6 +66,35 @@ class FormMapperTest {
 		final var result = FORM_MAPPER.toFormResponseList(formEntities);
 
 		assertThat(result).hasSize(1);
+	}
+
+	@Test
+	void toFormEntity() {
+		final var request = FormRequest.create()
+			.withFormKey("sjukfranvaro")
+			.withName("Anmälan om sjukfrånvaro")
+			.withDescription("description")
+			.withOwner("Lön och pension")
+			.withTargetNamespace("LOP")
+			.withTargetCaseType("SICK_LEAVE");
+
+		final var result = FORM_MAPPER.toFormEntity(request, "2281");
+
+		assertThat(result).isNotNull();
+		assertThat(result.getId()).isNull();
+		assertThat(result.getMunicipalityId()).isEqualTo("2281");
+		assertThat(result.getFormKey()).isEqualTo("sjukfranvaro");
+		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
+		assertThat(result.getDescription()).isEqualTo("description");
+		assertThat(result.getOwner()).isEqualTo("Lön och pension");
+		assertThat(result.getTargetNamespace()).isEqualTo("LOP");
+		assertThat(result.getTargetCaseType()).isEqualTo("SICK_LEAVE");
+		assertThat(result.getCreatedAt()).isNull();
+	}
+
+	@Test
+	void toFormEntityWhenNull() {
+		assertThat(FORM_MAPPER.toFormEntity(null, "2281")).isNull();
 	}
 
 	private static FormEntity createFormEntity(final String id) {

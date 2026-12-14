@@ -3,6 +3,7 @@ package se.sundsvall.forms.service.mapper;
 import java.util.List;
 import java.util.Objects;
 import org.springframework.stereotype.Component;
+import se.sundsvall.forms.api.model.request.FormRequest;
 import se.sundsvall.forms.api.model.response.FormResponse;
 import se.sundsvall.forms.integration.db.model.FormEntity;
 
@@ -30,6 +31,19 @@ public class FormMapper {
 				.withTargetNamespace(formEntity.getTargetNamespace())
 				.withTargetCaseType(formEntity.getTargetCaseType())
 				.withCreatedAt(formEntity.getCreatedAt()))
+			.orElse(null);
+	}
+
+	public FormEntity toFormEntity(final FormRequest formRequest, final String municipalityId) {
+		return ofNullable(formRequest)
+			.map(request -> FormEntity.create()
+				.withMunicipalityId(municipalityId)
+				.withFormKey(request.getFormKey())
+				.withName(request.getName())
+				.withDescription(request.getDescription())
+				.withOwner(request.getOwner())
+				.withTargetNamespace(request.getTargetNamespace())
+				.withTargetCaseType(request.getTargetCaseType()))
 			.orElse(null);
 	}
 }
