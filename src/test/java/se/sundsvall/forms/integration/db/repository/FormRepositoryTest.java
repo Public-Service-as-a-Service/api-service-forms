@@ -43,21 +43,17 @@ class FormRepositoryTest {
 	@Test
 	void testCreate() {
 
-		// Arrange
-		final var entity = FormEntity.builder()
+		final var entity = FormEntity.create()
 			.withMunicipalityId(MUNICIPALITY_ID)
 			.withFormKey("tjanstledighet")
 			.withName("Ansökan om tjänstledighet")
 			.withDescription("description")
 			.withOwner("Lön och pension")
 			.withTargetNamespace("LOP")
-			.withTargetCaseType("LEAVE_OF_ABSENCE")
-			.build();
+			.withTargetCaseType("LEAVE_OF_ABSENCE");
 
-		// Act
 		final var persistedEntity = repository.save(entity);
 
-		// Assert
 		assertThat(persistedEntity.getId()).isNotNull();
 		assertThat(repository.findById(persistedEntity.getId())).isPresent();
 		assertThat(persistedEntity).usingRecursiveComparison().ignoringFields("id", "createdAt").isEqualTo(entity);
@@ -67,10 +63,8 @@ class FormRepositoryTest {
 	@Test
 	void findById() {
 
-		// Act
 		final var persistedEntity = repository.findById(ID_OF_FORM);
 
-		// Assert
 		assertThat(persistedEntity).isPresent();
 		assertThat(persistedEntity.get().getFormKey()).isEqualTo(FORM_KEY);
 	}
@@ -78,37 +72,29 @@ class FormRepositoryTest {
 	@Test
 	void update() {
 
-		// Arrange
 		final var persistedEntity = repository.findById(ID_OF_FORM).orElseThrow();
 		persistedEntity.setDescription("new description");
 
-		// Act
 		repository.save(persistedEntity);
 
-		// Assert
 		assertThat(repository.findById(ID_OF_FORM).orElseThrow().getDescription()).isEqualTo("new description");
 	}
 
 	@Test
 	void deleteById() {
 
-		// Arrange
 		assertThat(repository.findById(ID_OF_FORM)).isPresent();
 
-		// Act
 		repository.deleteById(ID_OF_FORM);
 
-		// Assert
 		assertThat(repository.findById(ID_OF_FORM)).isEmpty();
 	}
 
 	@Test
 	void findByMunicipalityIdAndFormKey() {
 
-		// Act
 		final var result = repository.findByMunicipalityIdAndFormKey(MUNICIPALITY_ID, FORM_KEY);
 
-		// Assert
 		assertThat(result).isPresent();
 		assertThat(result.get().getId()).isEqualTo(ID_OF_FORM);
 		assertThat(result.get().getMunicipalityId()).isEqualTo(MUNICIPALITY_ID);
@@ -118,34 +104,27 @@ class FormRepositoryTest {
 	@Test
 	void findByMunicipalityIdAndFormKeyNotFound() {
 
-		// Act
 		final var result = repository.findByMunicipalityIdAndFormKey(MUNICIPALITY_ID, "does-not-exist");
 
-		// Assert
 		assertThat(result).isNotPresent();
 	}
 
 	@Test
 	void findByMunicipalityIdAndFormKeyWrongMunicipality() {
 
-		// Act
 		final var result = repository.findByMunicipalityIdAndFormKey("9999", FORM_KEY);
 
-		// Assert
 		assertThat(result).isNotPresent();
 	}
 
 	@Test
 	void createWithDuplicateMunicipalityIdAndFormKey() {
 
-		// Arrange
-		final var duplicate = FormEntity.builder()
+		final var duplicate = FormEntity.create()
 			.withMunicipalityId(MUNICIPALITY_ID)
 			.withFormKey(FORM_KEY)
-			.withName("Duplicate")
-			.build();
+			.withName("Duplicate");
 
-		// Act and assert
 		assertThatThrownBy(() -> repository.saveAndFlush(duplicate))
 			.isInstanceOf(DataIntegrityViolationException.class);
 	}
