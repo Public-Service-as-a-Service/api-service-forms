@@ -65,11 +65,11 @@ Configuration is crucial for the application to run successfully. Ensure all nec
 
   The database connection is read from environment variables:
 
-  | Variable          | Description                       |
-  |-------------------|-----------------------------------|
-  | `ENV_DB_URL`      | JDBC URL to the MariaDB database  |
-  | `ENV_DB_USERNAME` | Database user                     |
-  | `ENV_DB_PASSWORD` | Database password                 |
+  |     Variable      |           Description            |
+  |-------------------|----------------------------------|
+  | `ENV_DB_URL`      | JDBC URL to the MariaDB database |
+  | `ENV_DB_USERNAME` | Database user                    |
+  | `ENV_DB_PASSWORD` | Database password                |
 
   Put them in a `.env` file in the project root (it is ignored by git) or in the run configuration of your IDE. Never commit them.
 
@@ -123,7 +123,7 @@ mvn dept44-formatting:apply
 
 The database schema is created by Flyway from `src/main/resources/db/migration`.
 
-| Table           | Description                                                                                         |
+|      Table      |                                             Description                                             |
 |-----------------|-----------------------------------------------------------------------------------------------------|
 | `form`          | A form. Unique per municipality and form key. Holds the target namespace and case type for errands. |
 | `form_version`  | A version of a form with status `DRAFT` or `PUBLISHED`, its JSON schema and its UI schema.          |
