@@ -1,0 +1,82 @@
+package se.sundsvall.forms.service.mapper;
+
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import se.sundsvall.forms.integration.db.model.FormEntity;
+
+import static java.time.ZoneOffset.UTC;
+import static org.assertj.core.api.Assertions.assertThat;
+
+class FormMapperTest {
+
+	private static final FormMapper FORM_MAPPER = new FormMapper();
+	private static final OffsetDateTime FIXED_CREATED = OffsetDateTime.of(2026, 12, 1, 10, 0, 0, 0, UTC);
+
+	@Test
+	void toFormResponse() {
+
+		final var formEntity = createFormEntity("id");
+
+		final var result = FORM_MAPPER.toFormResponse(formEntity);
+
+		assertThat(result).isNotNull();
+		assertThat(result.getId()).isEqualTo("id");
+		assertThat(result.getFormKey()).isEqualTo("sjukfranvaro");
+		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
+		assertThat(result.getDescription()).isEqualTo("description");
+		assertThat(result.getOwner()).isEqualTo("Lön och pension");
+		assertThat(result.getTargetNamespace()).isEqualTo("LOP");
+		assertThat(result.getTargetCaseType()).isEqualTo("SICK_LEAVE");
+		assertThat(result.getCreatedAt()).isEqualTo(FIXED_CREATED);
+	}
+
+	@Test
+	void toFormResponseWhenNull() {
+		assertThat(FORM_MAPPER.toFormResponse(null)).isNull();
+	}
+
+	@Test
+	void toFormResponseList() {
+
+		final var formEntities = List.of(createFormEntity("id1"), createFormEntity("id2"));
+
+		final var result = FORM_MAPPER.toFormResponseList(formEntities);
+
+		assertThat(result).hasSize(2);
+		assertThat(result.getFirst().getId()).isEqualTo("id1");
+		assertThat(result.getLast().getId()).isEqualTo("id2");
+	}
+
+	@Test
+	void toFormResponseListWhenNullOrEmpty() {
+		assertThat(FORM_MAPPER.toFormResponseList(null)).isEmpty();
+		assertThat(FORM_MAPPER.toFormResponseList(List.of())).isEmpty();
+	}
+
+	@Test
+	void toFormResponseListFiltersNullElements() {
+
+		final var formEntities = new ArrayList<FormEntity>();
+		formEntities.add(createFormEntity("id"));
+		formEntities.add(null);
+
+		final var result = FORM_MAPPER.toFormResponseList(formEntities);
+
+		assertThat(result).hasSize(1);
+	}
+
+	private static FormEntity createFormEntity(final String id) {
+		return FormEntity.create()
+			.withId(id)
+			.withMunicipalityId("2281")
+			.withFormKey("sjukfranvaro")
+			.withName("Anmälan om sjukfrånvaro")
+			.withDescription("description")
+			.withOwner("Lön och pension")
+			.withTargetNamespace("LOP")
+			.withTargetCaseType("SICK_LEAVE")
+			.withCreatedAt(FIXED_CREATED);
+	}
+}
