@@ -28,6 +28,7 @@ public class FormQuestionRequest {
 	private String type;
 
 	@Schema(description = "Label displayed for the question", examples = "When was your first sick day?", requiredMode = REQUIRED)
+	@NotBlank
 	private String label;
 
 	@Schema(description = "Additional help text for the question", examples = "Enter the date of your first sick day")

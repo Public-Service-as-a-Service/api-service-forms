@@ -17,6 +17,7 @@
 		<generated-sources-java-path>src/main/java</generated-sources-java-path>
 		<org.testcontainers.mariadb-version>1.19.1</org.testcontainers.mariadb-version>
 		<org.junit.jupiter-version>5.10.2</org.junit.jupiter-version>
+		<sonar.cpd.exclusions>**/api/model/**</sonar.cpd.exclusions>
 	</properties>
 	<dependencies>
 		<dependency>
