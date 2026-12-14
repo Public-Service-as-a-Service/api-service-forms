@@ -130,14 +130,9 @@ The database schema is created by Flyway from `src/main/resources/db/migration`.
 | `form_question` | A question in a form version. A question can be shown only when another question has a given value. |
 | `form_data`     | Answers to a form version, stored as JSON, with status `DRAFT`, `SUBMITTED` or `COMPLETED`.         |
 
-```
-form 1 ── n form_version 1 ── n form_question
-                         1 ── n form_data
-```
-
 ## Contributing
 
-Contributions are welcome! Please see CONTRIBUTING.md in the organization's `.github` repository for guidelines.
+Contributions are welcome! Please see [CONTRIBUTING.md](https://github.com/Sundsvallskommun/.github/blob/main/.github/CONTRIBUTING.md) for guidelines.
 
 ## License
 
