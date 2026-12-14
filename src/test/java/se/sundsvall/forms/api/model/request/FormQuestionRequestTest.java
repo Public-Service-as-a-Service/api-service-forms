@@ -49,6 +49,38 @@ class FormQuestionRequestTest {
 	}
 
 	@Test
+	void settersAndGetters() {
+		final var request = new FormQuestionRequest();
+
+		request.setFormVersionId(FORM_VERSION_ID);
+		request.setName(NAME);
+		request.setPosition(1);
+		request.setType(TYPE);
+		request.setLabel(LABEL);
+		request.setHelpText("Help text");
+		request.setPlaceholder("YYYY-MM-DD");
+		request.setWidget("DATE_PICKER");
+		request.setOptions("MONTHLY,HOURLY");
+		request.setRequired(true);
+		request.setShowIfQuestionId("2c8f38a6-b492-4037-b7dc-de5bc6c629f0");
+		request.setShowIfValue("MONTHLY");
+
+		assertThat(request.getFormVersionId()).isEqualTo(FORM_VERSION_ID);
+		assertThat(request.getName()).isEqualTo(NAME);
+		assertThat(request.getPosition()).isEqualTo(1);
+		assertThat(request.getType()).isEqualTo(TYPE);
+		assertThat(request.getLabel()).isEqualTo(LABEL);
+		assertThat(request.getHelpText()).isEqualTo("Help text");
+		assertThat(request.getPlaceholder()).isEqualTo("YYYY-MM-DD");
+		assertThat(request.getWidget()).isEqualTo("DATE_PICKER");
+		assertThat(request.getOptions()).isEqualTo("MONTHLY,HOURLY");
+		assertThat(request.isRequired()).isTrue();
+		assertThat(request.getShowIfQuestionId()).isEqualTo("2c8f38a6-b492-4037-b7dc-de5bc6c629f0");
+		assertThat(request.getShowIfValue()).isEqualTo("MONTHLY");
+		assertThat(request).hasNoNullFieldsOrProperties();
+	}
+
+	@Test
 	void noDirtOnCreatedBean() {
 		assertThat(FormQuestionRequest.create()).hasAllNullFieldsOrPropertiesExcept("required");
 		assertThat(new FormQuestionRequest()).hasAllNullFieldsOrPropertiesExcept("required");

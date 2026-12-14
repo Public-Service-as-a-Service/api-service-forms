@@ -1,7 +1,6 @@
 package se.sundsvall.forms.api.model.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.NotBlank;
 import java.util.Objects;
 
 import static io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED;
@@ -23,7 +22,6 @@ public class FormQuestionResponse {
 	private Integer position;
 
 	@Schema(description = "Type of the question", examples = "DATE", requiredMode = REQUIRED)
-	@NotBlank
 	private String type;
 
 	@Schema(description = "Label displayed for the question",
