@@ -1,79 +1,59 @@
-# API-Service-Forms
+# Forms
 
-_This service provides functionality to read and create JSON-schemas and UI-schemas for Katla_
+_Service that stores forms for Katla: the forms, their versions with JSON schema and UI schema, the questions in each version, and the answers (form data) that employees submit._
 
 ## Getting Started
 
 ### Prerequisites
 
-- **Java 21 or higher**
+- **Java 25 or higher**
 - **Maven**
-- **MariaDB**(if applicable)
+- **MariaDB**
+- **Docker** (for the local database and for the tests)
 - **Git**
-- **[Dependent Microservices](#dependencies)** (if applicable)
 
 ### Installation
 
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/Public-Service-as-a-Service/api-service-forms.git
+   git clone <repository>
    cd api-service-forms
    ```
 2. **Configure the application:**
 
    Before running the application, you need to set up configuration settings.
-   See [Configuration](#Configuration)
+   See [Configuration](#configuration)
 
    **Note:** Ensure all required configurations are set; otherwise, the application may fail to start.
 
-3. **Ensure dependent services are running:**
+3. **Start the database:**
 
-   If this microservice depends on other services, make sure they are up and accessible. See [Dependencies](#dependencies) for more details.
+   See [Local Database](#local-database).
 
 4. **Build and run the application:**
 
-   - Using Maven:
-
-     ```bash
-     mvn spring-boot:run
-     ```
-   - Using Gradle:
-
-     ```bash
-     gradle bootRun
-     ```
+   ```bash
+   mvn spring-boot:run
+   ```
 
 ## Dependencies
 
-This microservice depends on the following services:
-
-- **Service Name**
-  - **Purpose:** Brief description of what the dependent service does.
-  - **Repository:** [Link to the repository](https://github.com/Sundsvallskommun/service_name)
-  - **Setup Instructions:** Refer to its documentation for installation and configuration steps.
-
-Ensure that these services are running and properly configured before starting this microservice.
+This microservice does not depend on any other service.
 
 ## API Documentation
 
-Access the API documentation via Swagger UI:
-
-- **Swagger UI:** [http://localhost:8080/api-docs](http://localhost:8080/api-docs)
-
-Alternatively, refer to the `openapi.yml` file located in the project's root directory for the OpenAPI specification.
+When the application is running, the API documentation is available through Swagger UI at the path `/api-docs`.
 
 ## Usage
 
 ### API Endpoints
 
-Refer to the [API Documentation](#api-documentation) for detailed information on available endpoints.
+No endpoints are available yet. The API is under development.
 
 ### Example Request
 
-```bash
-curl -X GET http://localhost:8080/api/resource
-```
+Examples will be added when the first endpoints are in place.
 
 ## Configuration
 
@@ -81,39 +61,31 @@ Configuration is crucial for the application to run successfully. Ensure all nec
 
 ### Key Configuration Parameters
 
-- **Server Port:**
-
-  ```yaml
-  server:
-    port: 8080
-  ```
 - **Database Settings:**
 
-  ```yaml
-  spring:
-    datasource:
-      url: jdbc:mysql://localhost:3306/your_database
-      username: your_db_username
-      password: your_db_password
-  ```
-- **External Service URLs:**
+  The database connection is read from environment variables:
 
-  ```yaml
-  integration:
-    service:
-      url: http://dependency_service_url
-      oauth2:
-        client-id: some-client-id
-        client-secret: some-client-secret
+  | Variable          | Description                       |
+  |-------------------|-----------------------------------|
+  | `ENV_DB_URL`      | JDBC URL to the MariaDB database  |
+  | `ENV_DB_USERNAME` | Database user                     |
+  | `ENV_DB_PASSWORD` | Database password                 |
 
-  service:
-    oauth2:
-      token-url: http://dependecy_service_token_url
-  ```
+  Put them in a `.env` file in the project root (it is ignored by git) or in the run configuration of your IDE. Never commit them.
+
+### Local Database
+
+Run MariaDB locally in Docker, for example with a `docker-compose.yml` in the project root (it is ignored by git):
+
+```bash
+docker compose up -d     # start
+docker compose down      # stop
+docker compose down -v   # stop and remove all data
+```
 
 ### Database Initialization
 
-The project is set up with [Flyway](https://github.com/flyway/flyway) for database migrations. Flyway is disabled by default so you will have to enable it to automatically populate the database schema upon application startup.
+The project is set up with Flyway for database migrations. Flyway is enabled in `application.yml`, so the schema is created when the application starts.
 
 ```yaml
 spring:
@@ -123,33 +95,54 @@ spring:
 
 - **No additional setup is required** for database initialization, as long as the database connection settings are correctly configured.
 
+### Running Tests
+
+Docker must be running, since the tests start MariaDB with Testcontainers.
+
+```bash
+mvn clean verify
+```
+
+Format the code before you commit:
+
+```bash
+mvn dept44-formatting:apply
+```
+
 ### Additional Notes
 
 - **Application Profiles:**
 
-  Use Spring profiles (`dev`, `prod`, etc.) to manage different configurations for different environments.
+  The profile `junit` is used by the unit tests and `it` by the integration tests.
 
 - **Logging Configuration:**
 
   Adjust logging levels if necessary.
 
+## Data Model
+
+The database schema is created by Flyway from `src/main/resources/db/migration`.
+
+| Table           | Description                                                                                         |
+|-----------------|-----------------------------------------------------------------------------------------------------|
+| `form`          | A form. Unique per municipality and form key. Holds the target namespace and case type for errands. |
+| `form_version`  | A version of a form with status `DRAFT` or `PUBLISHED`, its JSON schema and its UI schema.          |
+| `form_question` | A question in a form version. A question can be shown only when another question has a given value. |
+| `form_data`     | Answers to a form version, stored as JSON, with status `DRAFT`, `SUBMITTED` or `COMPLETED`.         |
+
+```
+form 1 ── n form_version 1 ── n form_question
+                         1 ── n form_data
+```
+
 ## Contributing
 
-Contributions are welcome! Please see [CONTRIBUTING.md](https://github.com/Sundsvallskommun/.github/blob/main/.github/CONTRIBUTING.md) for guidelines.
+Contributions are welcome! Please see CONTRIBUTING.md in the organization's `.github` repository for guidelines.
 
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
 
-## Code status
-
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Sundsvallskommun_YOUR-PROJECT-ID&metric=alert_status)](https://sonarcloud.io/summary/overall?id=Sundsvallskommun_YOUR-PROJECT-ID)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=Sundsvallskommun_YOUR-PROJECT-ID&metric=reliability_rating)](https://sonarcloud.io/summary/overall?id=Sundsvallskommun_YOUR-PROJECT-ID)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=Sundsvallskommun_YOUR-PROJECT-ID&metric=security_rating)](https://sonarcloud.io/summary/overall?id=Sundsvallskommun_YOUR-PROJECT-ID)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Sundsvallskommun_YOUR-PROJECT-ID&metric=sqale_rating)](https://sonarcloud.io/summary/overall?id=Sundsvallskommun_YOUR-PROJECT-ID)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=Sundsvallskommun_YOUR-PROJECT-ID&metric=vulnerabilities)](https://sonarcloud.io/summary/overall?id=Sundsvallskommun_YOUR-PROJECT-ID)
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=Sundsvallskommun_YOUR-PROJECT-ID&metric=bugs)](https://sonarcloud.io/summary/overall?id=Sundsvallskommun_YOUR-PROJECT-ID)
-
 ---
 
-© 2024 Sundsvalls kommun
+© 2026 Sundsvalls kommun
