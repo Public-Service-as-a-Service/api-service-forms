@@ -6,7 +6,7 @@ spring:
     driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
     url: jdbc:tc:mariadb:10.6.4:///junit-db
   flyway:
-    enabled: false
+    enabled: true
 logging:
   level:
     root: DEBUG
