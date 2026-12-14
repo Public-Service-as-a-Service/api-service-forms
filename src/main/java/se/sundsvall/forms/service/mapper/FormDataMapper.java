@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Objects;
 import org.springframework.stereotype.Component;
 import se.sundsvall.forms.api.model.request.FormDataRequest;
-import se.sundsvall.forms.api.model.request.FormDataRequestStatus;
 import se.sundsvall.forms.api.model.response.FormDataResponse;
 import se.sundsvall.forms.integration.db.model.FormDataEntity;
 import se.sundsvall.forms.integration.db.model.FormVersionEntity;
@@ -27,8 +26,8 @@ public class FormDataMapper {
 			.map(_ -> FormDataResponse.create()
 				.withId(formDataEntity.getId())
 				.withFormVersionId(formDataEntity.getFormVersion() != null
-                        ? formDataEntity.getFormVersion().getId()
-                        : null)
+					? formDataEntity.getFormVersion().getId()
+					: null)
 				.withStatus(formDataEntity.getStatus())
 				.withData(formDataEntity.getData())
 				.withSubmittedBy(formDataEntity.getSubmittedBy())
