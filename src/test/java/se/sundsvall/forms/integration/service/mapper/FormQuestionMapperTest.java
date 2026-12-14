@@ -8,6 +8,7 @@ import se.sundsvall.forms.api.model.request.FormQuestionRequest;
 import se.sundsvall.forms.api.model.response.FormQuestionResponse;
 import se.sundsvall.forms.integration.db.model.FormQuestionEntity;
 import se.sundsvall.forms.integration.db.model.FormVersionEntity;
+import se.sundsvall.forms.service.mapper.FormQuestionMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
