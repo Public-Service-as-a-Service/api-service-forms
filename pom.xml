@@ -17,6 +17,7 @@
 		<generated-sources-java-path>src/main/java</generated-sources-java-path>
 		<org.testcontainers.mariadb-version>1.19.1</org.testcontainers.mariadb-version>
 		<org.junit.jupiter-version>5.10.2</org.junit.jupiter-version>
+		<com.networknt.json-schema-validator-version>3.0.2</com.networknt.json-schema-validator-version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -33,6 +34,11 @@
 		<dependency>
 			<groupId>se.sundsvall.dept44</groupId>
 			<artifactId>dept44-starter-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.networknt</groupId>
+			<artifactId>json-schema-validator</artifactId>
+			<version>${com.networknt.json-schema-validator-version}</version>
 		</dependency>
 		<!-- Test -->
 		<dependency>
