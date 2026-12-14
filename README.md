@@ -17,7 +17,7 @@ _Service that stores forms for Katla: the forms, their versions with JSON schema
 1. **Clone the repository:**
 
    ```bash
-   git clone <repository>
+   git clone https://github.com/Public-Service-as-a-Service/api-service-forms.git
    cd api-service-forms
    ```
 2. **Configure the application:**
