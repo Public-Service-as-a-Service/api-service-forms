@@ -91,7 +91,7 @@ public class FormDataMapperTest {
 		final var result = FORM_DATA_MAPPER.toFormDataEntity(request, formVersion);
 
 		assertThat(result.getFormVersion()).isSameAs(formVersion);
-		assertThat(result.getStatus()).isNull();
+		assertThat(result.getStatus()).isEqualTo(ENTITY_STATUS);
 		assertThat(result.getData()).isEqualTo(DATA);
 		// Should never come from the request
 		assertThat(result.getId()).isNull();
