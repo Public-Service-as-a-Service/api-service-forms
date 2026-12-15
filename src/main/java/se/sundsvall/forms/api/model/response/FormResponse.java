@@ -33,6 +33,9 @@ public class FormResponse {
 	@Schema(description = "Created timestamp", examples = "2026-12-01T10:15:30+01:00", accessMode = READ_ONLY)
 	private OffsetDateTime createdAt;
 
+	@Schema(description = "The published version of the form, with JSON schema and UI schema. Only set when a single form is fetched", accessMode = READ_ONLY)
+	private FormVersionResponse version;
+
 	public static FormResponse create() {
 		return new FormResponse();
 	}
@@ -141,6 +144,19 @@ public class FormResponse {
 		return this;
 	}
 
+	public FormVersionResponse getVersion() {
+		return version;
+	}
+
+	public void setVersion(FormVersionResponse version) {
+		this.version = version;
+	}
+
+	public FormResponse withVersion(FormVersionResponse version) {
+		this.version = version;
+		return this;
+	}
+
 	@Override
 	public String toString() {
 		return "FormResponse{" +
@@ -152,6 +168,7 @@ public class FormResponse {
 			", targetNamespace='" + targetNamespace + '\'' +
 			", targetCaseType='" + targetCaseType + '\'' +
 			", createdAt=" + createdAt +
+			", version=" + version +
 			'}';
 	}
 
@@ -161,12 +178,12 @@ public class FormResponse {
 			return false;
 		FormResponse that = (FormResponse) o;
 		return Objects.equals(id, that.id) && Objects.equals(formKey, that.formKey) && Objects.equals(name, that.name) && Objects.equals(description, that.description) && Objects.equals(owner, that.owner) && Objects.equals(targetNamespace,
-			that.targetNamespace) && Objects.equals(targetCaseType, that.targetCaseType) && Objects.equals(createdAt, that.createdAt);
+			that.targetNamespace) && Objects.equals(targetCaseType, that.targetCaseType) && Objects.equals(createdAt, that.createdAt) && Objects.equals(version, that.version);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, formKey, name, description, owner, targetNamespace, targetCaseType, createdAt);
+		return Objects.hash(id, formKey, name, description, owner, targetNamespace, targetCaseType, createdAt, version);
 	}
 
 }
