@@ -1,0 +1,154 @@
+package se.sundsvall.forms.service;
+
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Answers;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import se.sundsvall.dept44.problem.Problem;
+import se.sundsvall.forms.api.model.response.FormVersionResponse;
+import se.sundsvall.forms.integration.db.model.FormEntity;
+import se.sundsvall.forms.integration.db.repository.FormRepository;
+import se.sundsvall.forms.service.mapper.FormMapper;
+
+import static java.time.ZoneOffset.UTC;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
+import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.NOT_FOUND;
+import static se.sundsvall.forms.integration.db.model.enums.FormVersionStatus.PUBLISHED;
+
+@ExtendWith(MockitoExtension.class)
+class FormServiceTest {
+
+	private static final String MUNICIPALITY_ID = "2281";
+	private static final OffsetDateTime FIXED_TIMESTAMP = OffsetDateTime.of(2026, 6, 15, 12, 0, 0, 0, UTC);
+
+	@Mock
+	private FormRepository repositoryMock;
+
+	@Mock(answer = Answers.CALLS_REAL_METHODS)
+	private FormMapper mapperMock;
+
+	@Mock
+	private FormVersionService formVersionServiceMock;
+
+	@InjectMocks
+	private FormService service;
+
+	@AfterEach
+	void ensureNoUnexpectedMockInteractions() {
+		verifyNoMoreInteractions(repositoryMock, mapperMock, formVersionServiceMock);
+	}
+
+	@Test
+	void getForms() {
+		final var entities = List.of(createFormEntity(UUID.randomUUID().toString()), createFormEntity(UUID.randomUUID().toString()));
+
+		when(repositoryMock.findAllByMunicipalityId(MUNICIPALITY_ID)).thenReturn(entities);
+
+		final var result = service.getForms(MUNICIPALITY_ID);
+
+		assertThat(result).hasSize(2);
+		assertThat(result.getFirst().getId()).isEqualTo(entities.getFirst().getId());
+
+		verify(repositoryMock).findAllByMunicipalityId(MUNICIPALITY_ID);
+		verify(mapperMock).toFormResponseList(entities);
+		verify(mapperMock).toFormResponse(entities.getFirst());
+		verify(mapperMock).toFormResponse(entities.getLast());
+		verifyNoInteractions(formVersionServiceMock);
+	}
+
+	@Test
+	void getFormsWhenNoneExist() {
+		when(repositoryMock.findAllByMunicipalityId(MUNICIPALITY_ID)).thenReturn(List.of());
+
+		final var result = service.getForms(MUNICIPALITY_ID);
+
+		assertThat(result).isEmpty();
+
+		verify(repositoryMock).findAllByMunicipalityId(MUNICIPALITY_ID);
+		verify(mapperMock).toFormResponseList(List.of());
+		verifyNoInteractions(formVersionServiceMock);
+	}
+
+	@Test
+	void getForm() {
+		final var formId = UUID.randomUUID().toString();
+		final var entity = createFormEntity(formId);
+		final var version = FormVersionResponse.create()
+			.withId(UUID.randomUUID().toString())
+			.withVersion(1)
+			.withStatus(PUBLISHED)
+			.withJsonSchema("{\"type\":\"object\"}")
+			.withUiSchema("{\"ui:order\":[]}");
+
+		when(repositoryMock.findByIdAndMunicipalityId(formId, MUNICIPALITY_ID)).thenReturn(Optional.of(entity));
+		when(formVersionServiceMock.getPublishedFormVersion(MUNICIPALITY_ID, formId)).thenReturn(version);
+
+		final var result = service.getForm(MUNICIPALITY_ID, formId);
+
+		assertThat(result).isNotNull();
+		assertThat(result.getId()).isEqualTo(formId);
+		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
+		assertThat(result.getVersion()).isEqualTo(version);
+
+		verify(repositoryMock).findByIdAndMunicipalityId(formId, MUNICIPALITY_ID);
+		verify(formVersionServiceMock).getPublishedFormVersion(MUNICIPALITY_ID, formId);
+		verify(mapperMock).toFormWithVersionResponse(entity, version);
+	}
+
+	@Test
+	void getFormWhenFormNotFound() {
+		final var formId = UUID.randomUUID().toString();
+
+		when(repositoryMock.findByIdAndMunicipalityId(formId, MUNICIPALITY_ID)).thenReturn(Optional.empty());
+
+		assertThatThrownBy(() -> service.getForm(MUNICIPALITY_ID, formId))
+			.isInstanceOf(Problem.class)
+			.hasFieldOrPropertyWithValue("status", NOT_FOUND)
+			.hasMessageContaining("Not Found: No form found with id '%s' and municipalityId '%s'".formatted(formId, MUNICIPALITY_ID));
+
+		verify(repositoryMock).findByIdAndMunicipalityId(formId, MUNICIPALITY_ID);
+		verifyNoInteractions(mapperMock, formVersionServiceMock);
+	}
+
+	@Test
+	void getFormWhenNoPublishedVersion() {
+		final var formId = UUID.randomUUID().toString();
+		final var entity = createFormEntity(formId);
+		final var problem = Problem.valueOf(NOT_FOUND, "No published version found");
+
+		when(repositoryMock.findByIdAndMunicipalityId(formId, MUNICIPALITY_ID)).thenReturn(Optional.of(entity));
+		when(formVersionServiceMock.getPublishedFormVersion(MUNICIPALITY_ID, formId)).thenThrow(problem);
+
+		assertThatThrownBy(() -> service.getForm(MUNICIPALITY_ID, formId))
+			.isSameAs(problem);
+
+		verify(repositoryMock).findByIdAndMunicipalityId(formId, MUNICIPALITY_ID);
+		verify(formVersionServiceMock).getPublishedFormVersion(MUNICIPALITY_ID, formId);
+		verifyNoInteractions(mapperMock);
+	}
+
+	private static FormEntity createFormEntity(final String id) {
+		return FormEntity.create()
+			.withId(id)
+			.withMunicipalityId(MUNICIPALITY_ID)
+			.withFormKey("sjukfranvaro")
+			.withName("Anmälan om sjukfrånvaro")
+			.withDescription("description")
+			.withOwner("Lön och pension")
+			.withTargetNamespace("LOP")
+			.withTargetCaseType("SICK_LEAVE")
+			.withCreatedAt(FIXED_TIMESTAMP);
+	}
+}

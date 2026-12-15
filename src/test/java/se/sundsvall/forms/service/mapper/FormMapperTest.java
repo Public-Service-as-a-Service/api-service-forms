@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import se.sundsvall.forms.api.model.request.FormRequest;
+import se.sundsvall.forms.api.model.response.FormVersionResponse;
 import se.sundsvall.forms.integration.db.model.FormEntity;
 
 import static java.time.ZoneOffset.UTC;
@@ -90,6 +91,30 @@ class FormMapperTest {
 		assertThat(result.getTargetNamespace()).isEqualTo("LOP");
 		assertThat(result.getTargetCaseType()).isEqualTo("SICK_LEAVE");
 		assertThat(result.getCreatedAt()).isNull();
+	}
+
+	@Test
+	void toFormWithVersionResponse() {
+		final var formEntity = createFormEntity("id");
+		final var version = FormVersionResponse.create().withId("versionId");
+
+		final var result = FORM_MAPPER.toFormWithVersionResponse(formEntity, version);
+
+		assertThat(result).isNotNull();
+		assertThat(result.getId()).isEqualTo("id");
+		assertThat(result.getFormKey()).isEqualTo("sjukfranvaro");
+		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
+		assertThat(result.getDescription()).isEqualTo("description");
+		assertThat(result.getOwner()).isEqualTo("Lön och pension");
+		assertThat(result.getTargetNamespace()).isEqualTo("LOP");
+		assertThat(result.getTargetCaseType()).isEqualTo("SICK_LEAVE");
+		assertThat(result.getCreatedAt()).isEqualTo(FIXED_CREATED);
+		assertThat(result.getVersion()).isEqualTo(version);
+	}
+
+	@Test
+	void toFormWithVersionResponseWhenNull() {
+		assertThat(FORM_MAPPER.toFormWithVersionResponse(null, FormVersionResponse.create())).isNull();
 	}
 
 	@Test
