@@ -8,15 +8,13 @@
 		<relativePath />
 		<!-- lookup parent from repository -->
 	</parent>
-	<groupId>se.sundsvall</groupId>
-	<artifactId>template-spring-boot</artifactId>
+	<groupId>se.sundsvall.forms</groupId>
+	<artifactId>api-service-forms</artifactId>
 	<version>1.0</version>
-	<name>template</name>
+	<name>api-service-forms</name>
 	<properties>
 		<generated-sources-path>${project.build.directory}/generated-sources</generated-sources-path>
 		<generated-sources-java-path>src/main/java</generated-sources-java-path>
-		<org.testcontainers.mariadb-version>1.19.1</org.testcontainers.mariadb-version>
-		<org.junit.jupiter-version>5.10.2</org.junit.jupiter-version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -36,16 +34,6 @@
 		</dependency>
 		<!-- Test -->
 		<dependency>
-			<groupId>org.testcontainers</groupId>
-			<artifactId>mariadb</artifactId>
-			<version>${org.testcontainers.mariadb-version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.testcontainers</groupId>
-			<artifactId>jdbc</artifactId>
-			<version>1.19.1</version>
-		</dependency>
-		<dependency>
 			<groupId>se.sundsvall.dept44</groupId>
 			<artifactId>dept44-starter-test</artifactId>
 			<scope>test</scope>
@@ -55,9 +43,18 @@
 			<artifactId>dept44-starter-jpa-test</artifactId>
 			<scope>test</scope>
 		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa</artifactId>
-		</dependency>
 	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>**/se/sundsvall/forms/Application*</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 </project>
