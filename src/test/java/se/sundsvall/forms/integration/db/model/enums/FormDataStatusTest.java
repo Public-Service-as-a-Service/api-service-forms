@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static se.sundsvall.forms.integration.db.model.enums.FormDataStatus.COMPLETED;
-import static se.sundsvall.forms.integration.db.model.enums.FormDataStatus.DRAFT;
+import static se.sundsvall.forms.integration.db.model.enums.FormDataStatus.IN_PROGRESS;
 import static se.sundsvall.forms.integration.db.model.enums.FormDataStatus.SUBMITTED;
 
 /**
@@ -14,12 +14,12 @@ class FormDataStatusTest {
 
 	@Test
 	void enums() {
-		assertThat(FormDataStatus.values()).containsExactlyInAnyOrder(DRAFT, SUBMITTED, COMPLETED);
+		assertThat(FormDataStatus.values()).containsExactlyInAnyOrder(IN_PROGRESS, SUBMITTED, COMPLETED);
 	}
 
 	@Test
 	void enumValues() {
-		assertThat(DRAFT).hasToString("DRAFT");
+		assertThat(IN_PROGRESS).hasToString("IN_PROGRESS");
 		assertThat(SUBMITTED).hasToString("SUBMITTED");
 		assertThat(COMPLETED).hasToString("COMPLETED");
 	}

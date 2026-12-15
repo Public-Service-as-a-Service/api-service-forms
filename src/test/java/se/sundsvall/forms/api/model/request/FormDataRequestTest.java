@@ -19,7 +19,7 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
 class FormDataRequestTest {
 
 	private static final String FORM_VERSION_ID = "1c8f38a6-b492-4037-b7dc-de5bc6c629f0";
-	private static final FormDataRequestStatus STATUS = FormDataRequestStatus.DRAFT;
+	private static final FormDataRequestStatus STATUS = FormDataRequestStatus.IN_PROGRESS;
 	private static final String DATA = "{\"firstSickDay\":\"2026-11-29\"}";
 
 	private static Validator validator;
@@ -41,7 +41,7 @@ class FormDataRequestTest {
 	private static FormDataRequest validRequest() {
 		return FormDataRequest.create()
 			.withFormVersionId(FORM_VERSION_ID)
-			.withStatus(FormDataRequestStatus.DRAFT)
+			.withStatus(FormDataRequestStatus.IN_PROGRESS)
 			.withData(DATA);
 	}
 
@@ -68,7 +68,7 @@ class FormDataRequestTest {
 	private static void assertFormDataRequest(FormDataRequest request) {
 		assertThat(request).hasNoNullFieldsOrProperties();
 		assertThat(request.getFormVersionId()).isEqualTo(FORM_VERSION_ID);
-		assertThat(request.getStatus()).isEqualTo(FormDataRequestStatus.DRAFT);
+		assertThat(request.getStatus()).isEqualTo(FormDataRequestStatus.IN_PROGRESS);
 		assertThat(request.getData()).isEqualTo(DATA);
 	}
 
@@ -82,7 +82,7 @@ class FormDataRequestTest {
 	void toStringHidesData() {
 		assertThat(validRequest().toString())
 			.contains("formVersionId='" + FORM_VERSION_ID + "'")
-			.contains("status=DRAFT")
+			.contains("status=" + STATUS)
 			.contains("dataLength=" + DATA.length())
 			.doesNotContain("2026-11-29");
 	}

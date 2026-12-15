@@ -42,7 +42,7 @@ public class FormDataEntityTest {
 		final var entity = FormDataEntity.create()
 			.withId("data-id")
 			.withFormVersion(formVersion)
-			.withStatus(FormDataStatus.DRAFT)
+			.withStatus(FormDataStatus.IN_PROGRESS)
 			.withData("{\"name\":\"Test\"}")
 			.withSubmittedBy("test-user")
 			.withCreatedAt(OffsetDateTime.now())
@@ -53,7 +53,7 @@ public class FormDataEntityTest {
 			.contains("FormDataEntity")
 			.contains("id=data-id")
 			.contains("formVersion=version-id")
-			.contains("status=" + FormDataStatus.DRAFT)
+			.contains("status=" + FormDataStatus.IN_PROGRESS)
 			.contains("dataLength=15")
 			.contains("submittedBy=test-user")
 			.contains("createdAt=" + entity.getCreatedAt())
@@ -66,7 +66,7 @@ public class FormDataEntityTest {
 		final var id = UUID.randomUUID().toString();
 		final var formVersion = FormVersionEntity.create()
 			.withId(UUID.randomUUID().toString());
-		final var status = FormDataStatus.DRAFT;
+		final var status = FormDataStatus.IN_PROGRESS;
 		final var data = "{\"name\":\"Test\"}";
 		final var submittedBy = "test-user";
 		final var createdAt = OffsetDateTime.now();
