@@ -2,7 +2,7 @@ package se.sundsvall.forms.integration.db.model.enums;
 
 public enum FormDataStatus {
 
-	DRAFT,
+	IN_PROGRESS,
 	SUBMITTED,
 	COMPLETED
 }

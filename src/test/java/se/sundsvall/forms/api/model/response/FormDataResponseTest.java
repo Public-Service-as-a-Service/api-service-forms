@@ -42,7 +42,7 @@ class FormDataResponseTest {
 		assertThat(validResponse().toString())
 			.contains("id='" + ID + "'")
 			.contains("formVersionId='" + FORM_VERSION_ID + "'")
-			.contains("status=SUBMITTED")
+			.contains("status=" + STATUS)
 			.contains("dataLength=" + DATA.length())
 			.contains("submittedBy='" + SUBMITTED_BY + "'")
 			.contains("createdAt=" + CREATED_AT)

@@ -20,7 +20,7 @@ public class FormVersionResponse {
 	private Integer version;
 
 	@Schema(description = "Status for form version", examples = {
-		"DRAFT", "PUBLISHED"
+		"DRAFT", "PUBLISHED", "ARCHIVED"
 	}, accessMode = READ_ONLY)
 	private FormVersionStatus status;
 

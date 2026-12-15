@@ -17,7 +17,7 @@ public class FormDataResponse {
 	private String formVersionId;
 
 	@Schema(description = "Status for form data", examples = {
-		"DRAFT", "SUBMITTED", "COMPLETED"
+		"IN_PROGRESS", "SUBMITTED", "COMPLETED"
 	}, accessMode = READ_ONLY)
 	private FormDataStatus status;
 

@@ -55,7 +55,7 @@ class FormVersionEntityTest {
 			.contains("id=id")
 			.contains("formId=form-id")
 			.contains("version=1")
-			.contains("status=PUBLISHED")
+			.contains("status=" + PUBLISHED)
 			.contains("jsonSchema={}");
 	}
 
