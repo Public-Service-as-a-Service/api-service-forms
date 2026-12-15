@@ -8,7 +8,6 @@ import se.sundsvall.forms.integration.db.model.FormEntity;
 import se.sundsvall.forms.integration.db.model.FormVersionEntity;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static se.sundsvall.forms.integration.db.model.enums.FormVersionStatus.DRAFT;
 import static se.sundsvall.forms.integration.db.model.enums.FormVersionStatus.PUBLISHED;
 
 /**
@@ -81,7 +80,7 @@ class FormVersionMapperTest {
 		assertThat(result.getId()).isNull();
 		assertThat(result.getForm()).isEqualTo(form);
 		assertThat(result.getVersion()).isEqualTo(2);
-		assertThat(result.getStatus()).isEqualTo(DRAFT);
+		assertThat(result.getStatus()).isNull();
 		assertThat(result.getJsonSchema()).isEqualTo("{\"type\":\"object\"}");
 		assertThat(result.getUiSchema()).isEqualTo("{\"ui:order\":[]}");
 		assertThat(result.getCreatedAt()).isNull();
