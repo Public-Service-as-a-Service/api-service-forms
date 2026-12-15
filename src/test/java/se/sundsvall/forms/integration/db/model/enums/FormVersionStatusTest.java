@@ -12,7 +12,7 @@ class FormVersionStatusTest {
 
 	@Test
 	void enums() {
-		assertThat(FormVersionStatus.values()).containsExactlyInAnyOrder(DRAFT, PUBLISHED);
+		assertThat(FormVersionStatus.values()).containsExactlyInAnyOrder(DRAFT, PUBLISHED, ARCHIVED);
 	}
 
 	@Test
