@@ -5,6 +5,8 @@ import java.util.Objects;
 import org.springframework.stereotype.Component;
 import se.sundsvall.forms.api.model.request.FormRequest;
 import se.sundsvall.forms.api.model.response.FormResponse;
+import se.sundsvall.forms.api.model.response.FormVersionResponse;
+import se.sundsvall.forms.api.model.response.FormWithVersionResponse;
 import se.sundsvall.forms.integration.db.model.FormEntity;
 
 import static java.util.Collections.emptyList;
@@ -31,6 +33,21 @@ public class FormMapper {
 				.withTargetNamespace(formEntity.getTargetNamespace())
 				.withTargetCaseType(formEntity.getTargetCaseType())
 				.withCreatedAt(formEntity.getCreatedAt()))
+			.orElse(null);
+	}
+
+	public FormWithVersionResponse toFormWithVersionResponse(final FormEntity formEntity, final FormVersionResponse formVersionResponse) {
+		return ofNullable(formEntity)
+			.map(_ -> FormWithVersionResponse.create()
+				.withId(formEntity.getId())
+				.withFormKey(formEntity.getFormKey())
+				.withName(formEntity.getName())
+				.withDescription(formEntity.getDescription())
+				.withOwner(formEntity.getOwner())
+				.withTargetNamespace(formEntity.getTargetNamespace())
+				.withTargetCaseType(formEntity.getTargetCaseType())
+				.withCreatedAt(formEntity.getCreatedAt())
+				.withVersion(formVersionResponse))
 			.orElse(null);
 	}
 

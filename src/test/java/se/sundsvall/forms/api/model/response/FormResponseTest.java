@@ -25,7 +25,6 @@ class FormResponseTest {
 	private static final String TARGET_NAMESPACE = "LOP";
 	private static final String TARGET_CASE_TYPE = "SICK_LEAVE";
 	private static final OffsetDateTime CREATED_AT = OffsetDateTime.of(2026, 12, 1, 10, 0, 0, 0, UTC);
-	private static final FormVersionResponse VERSION = FormVersionResponse.create().withId("versionId");
 	private static final AtomicInteger SEQUENCE = new AtomicInteger();
 
 	@BeforeAll
@@ -53,8 +52,7 @@ class FormResponseTest {
 			.withOwner(OWNER)
 			.withTargetNamespace(TARGET_NAMESPACE)
 			.withTargetCaseType(TARGET_CASE_TYPE)
-			.withCreatedAt(CREATED_AT)
-			.withVersion(VERSION);
+			.withCreatedAt(CREATED_AT);
 
 		assertFormResponse(response);
 	}
@@ -70,7 +68,6 @@ class FormResponseTest {
 		response.setTargetNamespace(TARGET_NAMESPACE);
 		response.setTargetCaseType(TARGET_CASE_TYPE);
 		response.setCreatedAt(CREATED_AT);
-		response.setVersion(VERSION);
 
 		assertFormResponse(response);
 	}
@@ -84,7 +81,6 @@ class FormResponseTest {
 		assertThat(response.getTargetNamespace()).isEqualTo(TARGET_NAMESPACE);
 		assertThat(response.getTargetCaseType()).isEqualTo(TARGET_CASE_TYPE);
 		assertThat(response.getCreatedAt()).isEqualTo(CREATED_AT);
-		assertThat(response.getVersion()).isEqualTo(VERSION);
 		assertThat(response).hasNoNullFieldsOrProperties();
 	}
 

@@ -60,7 +60,6 @@ class FormServiceTest {
 
 		assertThat(result).hasSize(2);
 		assertThat(result.getFirst().getId()).isEqualTo(entities.getFirst().getId());
-		assertThat(result.getFirst().getVersion()).isNull();
 
 		verify(repositoryMock).findAllByMunicipalityId(MUNICIPALITY_ID);
 		verify(mapperMock).toFormResponseList(entities);
@@ -104,8 +103,8 @@ class FormServiceTest {
 		assertThat(result.getVersion()).isEqualTo(version);
 
 		verify(repositoryMock).findByIdAndMunicipalityId(formId, MUNICIPALITY_ID);
-		verify(mapperMock).toFormResponse(entity);
 		verify(formVersionServiceMock).getPublishedFormVersion(MUNICIPALITY_ID, formId);
+		verify(mapperMock).toFormWithVersionResponse(entity, version);
 	}
 
 	@Test
@@ -136,8 +135,8 @@ class FormServiceTest {
 			.isSameAs(problem);
 
 		verify(repositoryMock).findByIdAndMunicipalityId(formId, MUNICIPALITY_ID);
-		verify(mapperMock).toFormResponse(entity);
 		verify(formVersionServiceMock).getPublishedFormVersion(MUNICIPALITY_ID, formId);
+		verifyNoInteractions(mapperMock);
 	}
 
 	private static FormEntity createFormEntity(final String id) {
