@@ -10,7 +10,7 @@ import se.sundsvall.forms.integration.db.model.FormVersionEntity;
 
 import static java.util.Collections.emptyList;
 import static java.util.Optional.ofNullable;
-import static se.sundsvall.forms.integration.db.model.enums.FormVersionStatus.DRAFT;
+
 
 /**
  * Maps form versions between entities and the API models.
@@ -43,7 +43,6 @@ public class FormVersionMapper {
 			.map(request -> FormVersionEntity.create()
 				.withForm(formEntity)
 				.withVersion(version)
-				.withStatus(DRAFT)
 				.withJsonSchema(request.getJsonSchema())
 				.withUiSchema(request.getUiSchema()))
 			.orElse(null);

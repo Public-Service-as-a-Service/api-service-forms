@@ -41,7 +41,6 @@ public class FormDataMapper {
 		return ofNullable(formDataRequest)
 			.map(_ -> FormDataEntity.create()
 				.withFormVersion(formVersionEntity)
-				.withStatus(FormDataStatus.valueOf(formDataRequest.getStatus().name()))
 				.withData(formDataRequest.getData()))
 			.orElse(null);
 	}
