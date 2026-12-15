@@ -89,6 +89,8 @@ Use profile `local` to load database with test data. Data is loaded from `src/re
 
 In IntelliJ, set *Active profiles* to `local` in the run configuration.
 
+**Note:** Once the database has the test data, always start with `local`. Without it Flyway will try to find the seed data migration, and complain. Run `docker compose down -v` to start over.
+
 ### Database Initialization
 
 The project is set up with Flyway for database migrations. Flyway is enabled in `application.yml`, so the schema is created when the application starts.
