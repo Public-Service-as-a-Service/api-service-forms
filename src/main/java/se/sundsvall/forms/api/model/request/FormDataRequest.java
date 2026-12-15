@@ -15,8 +15,8 @@ public class FormDataRequest {
 	@ValidUuid
 	private String formVersionId;
 
-	@Schema(description = "Status for form data. DRAFT for save and SUBMITTED for send in", examples = {
-		"SUBMITTED", "DRAFT"
+	@Schema(description = "Status for form data. IN_PROGRESS for save and SUBMITTED for send in", examples = {
+		"IN_PROGRESS", "SUBMITTED"
 	}, requiredMode = REQUIRED)
 	@NotNull
 	private FormDataRequestStatus status;
