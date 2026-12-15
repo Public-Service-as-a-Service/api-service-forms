@@ -11,7 +11,6 @@ import se.sundsvall.forms.integration.db.model.FormVersionEntity;
 import static java.util.Collections.emptyList;
 import static java.util.Optional.ofNullable;
 
-
 /**
  * Maps form versions between entities and the API models.
  */

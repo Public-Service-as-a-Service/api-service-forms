@@ -7,7 +7,6 @@ import se.sundsvall.forms.api.model.request.FormDataRequest;
 import se.sundsvall.forms.api.model.response.FormDataResponse;
 import se.sundsvall.forms.integration.db.model.FormDataEntity;
 import se.sundsvall.forms.integration.db.model.FormVersionEntity;
-import se.sundsvall.forms.integration.db.model.enums.FormDataStatus;
 
 import static java.util.Collections.emptyList;
 import static java.util.Optional.ofNullable;
