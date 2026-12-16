@@ -83,6 +83,14 @@ docker compose down      # stop
 docker compose down -v   # stop and remove all data
 ```
 
+### Seed data during development
+
+Use profile `local` to load database with test data. Data is loaded from `src/resources/db/testdata/R__seed_test_form.sql`.
+
+In IntelliJ, set *Active profiles* to `local` in the run configuration.
+
+**Note:** Once the database has the test data, always start with `local`. Without it Flyway will try to find the seed data migration, and complain. Run `docker compose down -v` to start over.
+
 ### Database Initialization
 
 The project is set up with Flyway for database migrations. Flyway is enabled in `application.yml`, so the schema is created when the application starts.
@@ -113,6 +121,7 @@ mvn dept44-formatting:apply
 
 - **Application Profiles:**
 
+  The profile `local` is used for development, loads seed data to local database.
   The profile `junit` is used by the unit tests and `it` by the integration tests.
 
 - **Logging Configuration:**
