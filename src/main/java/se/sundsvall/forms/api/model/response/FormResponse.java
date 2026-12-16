@@ -1,6 +1,8 @@
 package se.sundsvall.forms.api.model.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
+
 import java.time.OffsetDateTime;
 import java.util.Objects;
 
@@ -23,6 +25,9 @@ public class FormResponse {
 
 	@Schema(description = "Owner of the form", examples = "Lön och pension", accessMode = READ_ONLY)
 	private String owner;
+
+	@Schema(description = "User role the form belongs to", examples = "MANAGER", accessMode = READ_ONLY)
+	private FormTargetRole targetRole;
 
 	@Schema(description = "Namespace where errands from this form are created", examples = "LOP", accessMode = READ_ONLY)
 	private String targetNamespace;
@@ -102,7 +107,20 @@ public class FormResponse {
 		return this;
 	}
 
-	public String getTargetNamespace() {
+    public FormTargetRole getTargetRole() {
+        return targetRole;
+    }
+
+    public void setTargetRole(final FormTargetRole targetRole) {
+        this.targetRole = targetRole;
+    }
+
+	public FormResponse withTargetRole(final FormTargetRole targetRole) {
+		this.targetRole = targetRole;
+		return this;
+	}
+
+    public String getTargetNamespace() {
 		return targetNamespace;
 	}
 

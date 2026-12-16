@@ -30,6 +30,7 @@ public class FormMapper {
 				.withName(formEntity.getName())
 				.withDescription(formEntity.getDescription())
 				.withOwner(formEntity.getOwner())
+				.withTargetRole(formEntity.getTargetRole())
 				.withTargetNamespace(formEntity.getTargetNamespace())
 				.withTargetCaseType(formEntity.getTargetCaseType())
 				.withCreatedAt(formEntity.getCreatedAt()))

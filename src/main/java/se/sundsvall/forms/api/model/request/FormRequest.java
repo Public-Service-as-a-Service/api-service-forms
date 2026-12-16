@@ -2,8 +2,12 @@ package se.sundsvall.forms.api.model.request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
+import se.sundsvall.forms.api.model.response.FormResponse;
+import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
+
 import java.util.Objects;
 
+import static io.swagger.v3.oas.annotations.media.Schema.AccessMode.READ_ONLY;
 import static io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED;
 
 @Schema(description = "Request for creating a form")
@@ -22,6 +26,9 @@ public class FormRequest {
 
 	@Schema(description = "Owner of the form", examples = "Lön och pension")
 	private String owner;
+
+	@Schema(description = "User role the form belongs to", examples = "MANAGER", accessMode = READ_ONLY)
+	private FormTargetRole targetRole;
 
 	@Schema(description = "Namespace where errands from this form are created", examples = "LOP")
 	private String targetNamespace;
@@ -85,7 +92,20 @@ public class FormRequest {
 		return this;
 	}
 
-	public String getTargetNamespace() {
+    public FormTargetRole getTargetRole() {
+        return targetRole;
+    }
+
+    public void setTargetRole(final FormTargetRole targetRole) {
+        this.targetRole = targetRole;
+    }
+
+	public FormRequest withTargetRole(final FormTargetRole targetRole) {
+		this.targetRole = targetRole;
+		return this;
+	}
+
+    public String getTargetNamespace() {
 		return targetNamespace;
 	}
 

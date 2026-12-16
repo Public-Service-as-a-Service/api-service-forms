@@ -47,6 +47,7 @@ INSERT
             name,
             description,
             owner,
+            target_role,
             target_namespace,
             target_case_type,
             created_at
@@ -58,6 +59,7 @@ INSERT
         'LoP testformulär',
         'Fall 1: en publicerad version',
         'testdata',
+        'EMPLOYEE',
         'LOP',
         'TEST',
         NOW(6)
@@ -69,6 +71,7 @@ INSERT
         'LoP testformulär med utkast',
         'Fall 2: publicerad version + utkast',
         'testdata',
+        'MANAGER',
         'LOP',
         'TEST',
         NOW(6)
@@ -80,6 +83,7 @@ INSERT
         'LoP testformulär bara utkast',
         'Fall 3: bara utkast, ska ge 404',
         'testdata',
+        'EMPLOYEE',
         'LOP',
         'TEST',
         NOW(6)
@@ -88,7 +92,9 @@ INSERT
         name =
     VALUES(name),
     description =
-VALUES(description);
+VALUES(description),
+target_role =
+VALUE(target_role);
 
 -- ------------------
 -- FORM VERSIONS ---

@@ -1,15 +1,11 @@
 package se.sundsvall.forms.integration.db.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 import java.util.Objects;
 import org.hibernate.annotations.TimeZoneStorage;
 import org.hibernate.annotations.UuidGenerator;
+import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
 
 import static java.time.OffsetDateTime.now;
 import static java.time.ZoneId.systemDefault;
@@ -44,6 +40,10 @@ public class FormEntity {
 
 	@Column(name = "owner")
 	private String owner;
+
+	@Column(name = "target_role", nullable = false)
+	@Enumerated(EnumType.STRING)
+	private FormTargetRole targetRole;
 
 	@Column(name = "target_namespace")
 	private String targetNamespace;
@@ -134,6 +134,19 @@ public class FormEntity {
 
 	public FormEntity withOwner(final String owner) {
 		this.owner = owner;
+		return this;
+	}
+
+	public FormTargetRole getTargetRole() {
+		return targetRole;
+	}
+
+	public void setTargetRole(final FormTargetRole targetRole) {
+		this.targetRole = targetRole;
+	}
+
+	public FormEntity withTargetRole(final FormTargetRole targetRole) {
+		this.targetRole = targetRole;
 		return this;
 	}
 
