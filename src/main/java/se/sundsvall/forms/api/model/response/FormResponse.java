@@ -1,10 +1,9 @@
 package se.sundsvall.forms.api.model.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
-
 import java.time.OffsetDateTime;
 import java.util.Objects;
+import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
 
 import static io.swagger.v3.oas.annotations.media.Schema.AccessMode.READ_ONLY;
 
@@ -107,20 +106,20 @@ public class FormResponse {
 		return this;
 	}
 
-    public FormTargetRole getTargetRole() {
-        return targetRole;
-    }
+	public FormTargetRole getTargetRole() {
+		return targetRole;
+	}
 
-    public void setTargetRole(final FormTargetRole targetRole) {
-        this.targetRole = targetRole;
-    }
+	public void setTargetRole(final FormTargetRole targetRole) {
+		this.targetRole = targetRole;
+	}
 
 	public FormResponse withTargetRole(final FormTargetRole targetRole) {
 		this.targetRole = targetRole;
 		return this;
 	}
 
-    public String getTargetNamespace() {
+	public String getTargetNamespace() {
 		return targetNamespace;
 	}
 

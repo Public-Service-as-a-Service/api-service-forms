@@ -93,8 +93,7 @@ INSERT
     VALUES(name),
     description =
 VALUES(description),
-target_role =
-VALUE(target_role);
+target_role = VALUE(target_role);
 
 -- ------------------
 -- FORM VERSIONS ---

@@ -2,10 +2,8 @@ package se.sundsvall.forms.api.model.request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
-import se.sundsvall.forms.api.model.response.FormResponse;
-import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
-
 import java.util.Objects;
+import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
 
 import static io.swagger.v3.oas.annotations.media.Schema.AccessMode.READ_ONLY;
 import static io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED;
@@ -92,20 +90,20 @@ public class FormRequest {
 		return this;
 	}
 
-    public FormTargetRole getTargetRole() {
-        return targetRole;
-    }
+	public FormTargetRole getTargetRole() {
+		return targetRole;
+	}
 
-    public void setTargetRole(final FormTargetRole targetRole) {
-        this.targetRole = targetRole;
-    }
+	public void setTargetRole(final FormTargetRole targetRole) {
+		this.targetRole = targetRole;
+	}
 
 	public FormRequest withTargetRole(final FormTargetRole targetRole) {
 		this.targetRole = targetRole;
 		return this;
 	}
 
-    public String getTargetNamespace() {
+	public String getTargetNamespace() {
 		return targetNamespace;
 	}
 

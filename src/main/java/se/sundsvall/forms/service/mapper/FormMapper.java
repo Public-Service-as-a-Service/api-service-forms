@@ -60,6 +60,7 @@ public class FormMapper {
 				.withName(request.getName())
 				.withDescription(request.getDescription())
 				.withOwner(request.getOwner())
+				.withTargetRole(formRequest.getTargetRole())
 				.withTargetNamespace(request.getTargetNamespace())
 				.withTargetCaseType(request.getTargetCaseType()))
 			.orElse(null);
