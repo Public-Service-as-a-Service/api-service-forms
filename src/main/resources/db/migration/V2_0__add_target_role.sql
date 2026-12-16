@@ -1,0 +1,5 @@
+ALTER TABLE form
+    ADD target_role VARCHAR(255) NULL;
+
+ALTER TABLE form
+    MODIFY target_role VARCHAR(255) NOT NULL;
