@@ -21,20 +21,19 @@ import static org.hamcrest.core.AllOf.allOf;
 import static org.mockito.Mockito.mock;
 
 /**
- * Tests for FormAttachmentEntity.
+ * Tests for AttachmentEntity.
  */
-class FormAttachmentEntityTest {
+class AttachmentEntityTest {
 
 	@BeforeAll
 	static void setup() {
-		registerValueGenerator(() -> FormDataEntity.create().withId(UUID.randomUUID().toString()), FormDataEntity.class);
 		registerValueGenerator(() -> now().plusDays(new Random().nextInt()), OffsetDateTime.class);
 		registerValueGenerator(() -> mock(Blob.class), Blob.class);
 	}
 
 	@Test
 	void testBean() {
-		assertThat(FormAttachmentEntity.class, allOf(
+		assertThat(AttachmentEntity.class, allOf(
 			hasValidBeanConstructor(),
 			hasValidGettersAndSetters(),
 			hasValidBeanHashCodeExcluding("content"),
@@ -44,7 +43,6 @@ class FormAttachmentEntityTest {
 	@Test
 	void testBuilderMethods() {
 		final var id = UUID.randomUUID().toString();
-		final var formData = FormDataEntity.create().withId(UUID.randomUUID().toString());
 		final var attachmentType = "doctorsCertificate";
 		final var fileName = "intyg.pdf";
 		final var contentType = "application/pdf";
@@ -52,9 +50,8 @@ class FormAttachmentEntityTest {
 		final var content = mock(Blob.class);
 		final var createdAt = now();
 
-		final var entity = FormAttachmentEntity.create()
+		final var entity = AttachmentEntity.create()
 			.withId(id)
-			.withFormData(formData)
 			.withAttachmentType(attachmentType)
 			.withFileName(fileName)
 			.withContentType(contentType)
@@ -64,7 +61,6 @@ class FormAttachmentEntityTest {
 
 		assertThat(entity).isNotNull().hasNoNullFieldsOrProperties();
 		assertThat(entity.getId()).isEqualTo(id);
-		assertThat(entity.getFormData()).isEqualTo(formData);
 		assertThat(entity.getAttachmentType()).isEqualTo(attachmentType);
 		assertThat(entity.getFileName()).isEqualTo(fileName);
 		assertThat(entity.getContentType()).isEqualTo(contentType);
@@ -75,9 +71,8 @@ class FormAttachmentEntityTest {
 
 	@Test
 	void testToString() {
-		final var entity = FormAttachmentEntity.create()
+		final var entity = AttachmentEntity.create()
 			.withId("id")
-			.withFormData(FormDataEntity.create().withId("form-data-id"))
 			.withAttachmentType("doctorsCertificate")
 			.withFileName("intyg.pdf")
 			.withContentType("application/pdf")
@@ -85,9 +80,8 @@ class FormAttachmentEntityTest {
 			.withContent(mock(Blob.class));
 
 		assertThat(entity.toString())
-			.contains("FormAttachmentEntity")
+			.contains("AttachmentEntity")
 			.contains("id=id")
-			.contains("formDataId=form-data-id")
 			.contains("attachmentType=doctorsCertificate")
 			.contains("fileName=intyg.pdf")
 			.contains("contentType=application/pdf")
@@ -97,29 +91,13 @@ class FormAttachmentEntityTest {
 
 	@Test
 	void testEqualsAndHashCodeIgnoresContent() {
-		final var entity1 = FormAttachmentEntity.create()
+		final var entity1 = AttachmentEntity.create()
 			.withId("id")
 			.withContent(mock(Blob.class));
 
-		final var entity2 = FormAttachmentEntity.create()
+		final var entity2 = AttachmentEntity.create()
 			.withId("id")
 			.withContent(mock(Blob.class));
-
-		assertThat(entity1).isEqualTo(entity2);
-		assertThat(entity1).hasSameHashCodeAs(entity2);
-	}
-
-	@Test
-	void testEqualsAndHashCodeComparesFormDataById() {
-		final var formDataId = UUID.randomUUID().toString();
-
-		final var entity1 = FormAttachmentEntity.create()
-			.withId("id")
-			.withFormData(FormDataEntity.create().withId(formDataId).withData("{}"));
-
-		final var entity2 = FormAttachmentEntity.create()
-			.withId("id")
-			.withFormData(FormDataEntity.create().withId(formDataId).withData("{\"a\":1}"));
 
 		assertThat(entity1).isEqualTo(entity2);
 		assertThat(entity1).hasSameHashCodeAs(entity2);
@@ -127,7 +105,7 @@ class FormAttachmentEntityTest {
 
 	@Test
 	void testPrePersist() {
-		final var entity = FormAttachmentEntity.create();
+		final var entity = AttachmentEntity.create();
 
 		entity.prePersist();
 
@@ -136,7 +114,7 @@ class FormAttachmentEntityTest {
 
 	@Test
 	void testNoDirtOnCreatedBean() {
-		assertThat(FormAttachmentEntity.create()).hasAllNullFieldsOrProperties();
-		assertThat(new FormAttachmentEntity()).hasAllNullFieldsOrProperties();
+		assertThat(AttachmentEntity.create()).hasAllNullFieldsOrProperties();
+		assertThat(new AttachmentEntity()).hasAllNullFieldsOrProperties();
 	}
 }

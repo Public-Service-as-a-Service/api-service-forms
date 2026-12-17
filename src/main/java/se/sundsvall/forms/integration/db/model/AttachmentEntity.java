@@ -4,10 +4,7 @@ import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.Index;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Lob;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import java.sql.Blob;
@@ -23,23 +20,17 @@ import static java.time.temporal.ChronoUnit.MILLIS;
 import static org.hibernate.annotations.TimeZoneStorageType.NORMALIZE;
 
 /**
- * A file that belongs to a form data (draft), for example a doctor's certificate.
+ * A file, for example a doctor's certificate. Owned by the entity that has the attachments (for example
+ * FormDataEntity).
  */
 @Entity
-@Table(name = "form_attachment",
-	indexes = {
-		@Index(name = "idx_form_attachment_form_data_id", columnList = "form_data_id")
-	})
-public class FormAttachmentEntity {
+@Table(name = "attachment")
+public class AttachmentEntity {
 
 	@Id
 	@UuidGenerator
 	@Column(name = "id")
 	private String id;
-
-	@ManyToOne(fetch = LAZY)
-	@JoinColumn(name = "form_data_id", nullable = false)
-	private FormDataEntity formData;
 
 	@Column(name = "attachment_type", nullable = false)
 	private String attachmentType;
@@ -62,8 +53,8 @@ public class FormAttachmentEntity {
 	@Column(name = "created_at")
 	private OffsetDateTime createdAt;
 
-	public static FormAttachmentEntity create() {
-		return new FormAttachmentEntity();
+	public static AttachmentEntity create() {
+		return new AttachmentEntity();
 	}
 
 	public String getId() {
@@ -74,21 +65,8 @@ public class FormAttachmentEntity {
 		this.id = id;
 	}
 
-	public FormAttachmentEntity withId(final String id) {
+	public AttachmentEntity withId(final String id) {
 		this.id = id;
-		return this;
-	}
-
-	public FormDataEntity getFormData() {
-		return formData;
-	}
-
-	public void setFormData(final FormDataEntity formData) {
-		this.formData = formData;
-	}
-
-	public FormAttachmentEntity withFormData(final FormDataEntity formData) {
-		this.formData = formData;
 		return this;
 	}
 
@@ -100,7 +78,7 @@ public class FormAttachmentEntity {
 		this.attachmentType = attachmentType;
 	}
 
-	public FormAttachmentEntity withAttachmentType(final String attachmentType) {
+	public AttachmentEntity withAttachmentType(final String attachmentType) {
 		this.attachmentType = attachmentType;
 		return this;
 	}
@@ -113,7 +91,7 @@ public class FormAttachmentEntity {
 		this.fileName = fileName;
 	}
 
-	public FormAttachmentEntity withFileName(final String fileName) {
+	public AttachmentEntity withFileName(final String fileName) {
 		this.fileName = fileName;
 		return this;
 	}
@@ -126,7 +104,7 @@ public class FormAttachmentEntity {
 		this.contentType = contentType;
 	}
 
-	public FormAttachmentEntity withContentType(final String contentType) {
+	public AttachmentEntity withContentType(final String contentType) {
 		this.contentType = contentType;
 		return this;
 	}
@@ -139,7 +117,7 @@ public class FormAttachmentEntity {
 		this.sizeBytes = sizeBytes;
 	}
 
-	public FormAttachmentEntity withSizeBytes(final Long sizeBytes) {
+	public AttachmentEntity withSizeBytes(final Long sizeBytes) {
 		this.sizeBytes = sizeBytes;
 		return this;
 	}
@@ -152,7 +130,7 @@ public class FormAttachmentEntity {
 		this.content = content;
 	}
 
-	public FormAttachmentEntity withContent(final Blob content) {
+	public AttachmentEntity withContent(final Blob content) {
 		this.content = content;
 		return this;
 	}
@@ -165,7 +143,7 @@ public class FormAttachmentEntity {
 		this.createdAt = createdAt;
 	}
 
-	public FormAttachmentEntity withCreatedAt(final OffsetDateTime createdAt) {
+	public AttachmentEntity withCreatedAt(final OffsetDateTime createdAt) {
 		this.createdAt = createdAt;
 		return this;
 	}
@@ -177,7 +155,7 @@ public class FormAttachmentEntity {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, formDataId(formData), attachmentType, fileName, contentType, sizeBytes, createdAt);
+		return Objects.hash(id, attachmentType, fileName, contentType, sizeBytes, createdAt);
 	}
 
 	@Override
@@ -188,19 +166,15 @@ public class FormAttachmentEntity {
 		if (obj == null || getClass() != obj.getClass()) {
 			return false;
 		}
-		FormAttachmentEntity other = (FormAttachmentEntity) obj;
-		return Objects.equals(id, other.id) && Objects.equals(formDataId(formData), formDataId(other.formData)) && Objects.equals(attachmentType, other.attachmentType)
+		AttachmentEntity other = (AttachmentEntity) obj;
+		return Objects.equals(id, other.id) && Objects.equals(attachmentType, other.attachmentType)
 			&& Objects.equals(fileName, other.fileName) && Objects.equals(contentType, other.contentType) && Objects.equals(sizeBytes, other.sizeBytes)
 			&& Objects.equals(createdAt, other.createdAt);
 	}
 
 	@Override
 	public String toString() {
-		return "FormAttachmentEntity [id=" + id + ", formDataId=" + formDataId(formData) + ", attachmentType=" + attachmentType + ", fileName=" + fileName
+		return "AttachmentEntity [id=" + id + ", attachmentType=" + attachmentType + ", fileName=" + fileName
 			+ ", contentType=" + contentType + ", sizeBytes=" + sizeBytes + ", createdAt=" + createdAt + "]";
-	}
-
-	private static String formDataId(FormDataEntity formData) {
-		return formData != null ? formData.getId() : null;
 	}
 }

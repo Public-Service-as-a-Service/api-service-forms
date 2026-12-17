@@ -2,6 +2,8 @@ package se.sundsvall.forms.integration.db.model;
 
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.TimeZoneStorage;
@@ -9,6 +11,7 @@ import org.hibernate.annotations.TimeZoneStorageType;
 import org.hibernate.annotations.UuidGenerator;
 import se.sundsvall.forms.integration.db.model.enums.FormDataStatus;
 
+import static jakarta.persistence.CascadeType.ALL;
 import static java.time.ZoneId.systemDefault;
 import static java.time.temporal.ChronoUnit.MILLIS;
 import static org.hibernate.type.SqlTypes.LONG32VARCHAR;
@@ -50,6 +53,10 @@ public class FormDataEntity {
 	@TimeZoneStorage(TimeZoneStorageType.NORMALIZE)
 	@Column(name = "submitted_at")
 	private OffsetDateTime submittedAt;
+
+	@OneToMany(cascade = ALL, orphanRemoval = true)
+	@JoinColumn(name = "form_data_id", nullable = false, foreignKey = @ForeignKey(name = "fk_attachment_form_data_id"))
+	private List<AttachmentEntity> attachments = new ArrayList<>();
 
 	public static FormDataEntity create() {
 		return new FormDataEntity();
@@ -156,6 +163,19 @@ public class FormDataEntity {
 
 	public FormDataEntity withSubmittedAt(final OffsetDateTime submittedAt) {
 		this.submittedAt = submittedAt;
+		return this;
+	}
+
+	public List<AttachmentEntity> getAttachments() {
+		return attachments;
+	}
+
+	public void setAttachments(final List<AttachmentEntity> attachments) {
+		this.attachments = attachments;
+	}
+
+	public FormDataEntity withAttachments(final List<AttachmentEntity> attachments) {
+		this.attachments = attachments;
 		return this;
 	}
 
