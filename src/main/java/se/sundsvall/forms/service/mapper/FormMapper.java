@@ -7,6 +7,7 @@ import se.sundsvall.forms.api.model.request.FormRequest;
 import se.sundsvall.forms.api.model.response.FormResponse;
 import se.sundsvall.forms.api.model.response.FormVersionResponse;
 import se.sundsvall.forms.api.model.response.FormWithVersionResponse;
+import se.sundsvall.forms.api.model.response.ListFormsResponse;
 import se.sundsvall.forms.integration.db.model.FormEntity;
 
 import static java.util.Collections.emptyList;
@@ -34,6 +35,11 @@ public class FormMapper {
 				.withTargetCaseType(formEntity.getTargetCaseType())
 				.withCreatedAt(formEntity.getCreatedAt()))
 			.orElse(null);
+	}
+
+	public ListFormsResponse toListFormsResponse(final List<FormEntity> formEntities) {
+		return ListFormsResponse.create()
+			.withForms(toFormResponseList(formEntities));
 	}
 
 	public FormWithVersionResponse toFormWithVersionResponse(final FormEntity formEntity, final FormVersionResponse formVersionResponse) {

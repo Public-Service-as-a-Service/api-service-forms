@@ -51,17 +51,15 @@ class FormServiceTest {
 	}
 
 	@Test
-	void getForms() {
-		final var entities = List.of(createFormEntity(UUID.randomUUID().toString()), createFormEntity(UUID.randomUUID().toString()));
+	void getListForms() {
+		final var entities = List.of(FormEntity.create().withId("1"), FormEntity.create().withId("2"));
+		when(repositoryMock.findAllByMunicipalityIdAndVersionStatus(MUNICIPALITY_ID, PUBLISHED)).thenReturn(entities);
 
-		when(repositoryMock.findAllByMunicipalityId(MUNICIPALITY_ID)).thenReturn(entities);
+		final var result = service.getListForms(MUNICIPALITY_ID);
 
-		final var result = service.getForms(MUNICIPALITY_ID);
-
-		assertThat(result).hasSize(2);
-		assertThat(result.getFirst().getId()).isEqualTo(entities.getFirst().getId());
-
-		verify(repositoryMock).findAllByMunicipalityId(MUNICIPALITY_ID);
+		assertThat(result.getForms()).hasSize(2);
+		verify(repositoryMock).findAllByMunicipalityIdAndVersionStatus(MUNICIPALITY_ID, PUBLISHED);
+		verify(mapperMock).toListFormsResponse(entities);
 		verify(mapperMock).toFormResponseList(entities);
 		verify(mapperMock).toFormResponse(entities.getFirst());
 		verify(mapperMock).toFormResponse(entities.getLast());
@@ -69,14 +67,14 @@ class FormServiceTest {
 	}
 
 	@Test
-	void getFormsWhenNoneExist() {
-		when(repositoryMock.findAllByMunicipalityId(MUNICIPALITY_ID)).thenReturn(List.of());
+	void getListFormsWhenNoneExist() {
+		when(repositoryMock.findAllByMunicipalityIdAndVersionStatus(MUNICIPALITY_ID, PUBLISHED)).thenReturn(List.of());
 
-		final var result = service.getForms(MUNICIPALITY_ID);
+		final var result = service.getListForms(MUNICIPALITY_ID);
 
-		assertThat(result).isEmpty();
-
-		verify(repositoryMock).findAllByMunicipalityId(MUNICIPALITY_ID);
+		assertThat(result.getForms()).isEmpty();
+		verify(repositoryMock).findAllByMunicipalityIdAndVersionStatus(MUNICIPALITY_ID, PUBLISHED);
+		verify(mapperMock).toListFormsResponse(List.of());
 		verify(mapperMock).toFormResponseList(List.of());
 		verifyNoInteractions(formVersionServiceMock);
 	}
@@ -95,7 +93,7 @@ class FormServiceTest {
 		when(repositoryMock.findByIdAndMunicipalityId(formId, MUNICIPALITY_ID)).thenReturn(Optional.of(entity));
 		when(formVersionServiceMock.getPublishedFormVersion(MUNICIPALITY_ID, formId)).thenReturn(version);
 
-		final var result = service.getForm(MUNICIPALITY_ID, formId);
+		final var result = service.getPublishedForm(MUNICIPALITY_ID, formId);
 
 		assertThat(result).isNotNull();
 		assertThat(result.getId()).isEqualTo(formId);
@@ -113,7 +111,7 @@ class FormServiceTest {
 
 		when(repositoryMock.findByIdAndMunicipalityId(formId, MUNICIPALITY_ID)).thenReturn(Optional.empty());
 
-		assertThatThrownBy(() -> service.getForm(MUNICIPALITY_ID, formId))
+		assertThatThrownBy(() -> service.getPublishedForm(MUNICIPALITY_ID, formId))
 			.isInstanceOf(Problem.class)
 			.hasFieldOrPropertyWithValue("status", NOT_FOUND)
 			.hasMessageContaining("Not Found: No form found with id '%s' and municipalityId '%s'".formatted(formId, MUNICIPALITY_ID));
@@ -131,7 +129,7 @@ class FormServiceTest {
 		when(repositoryMock.findByIdAndMunicipalityId(formId, MUNICIPALITY_ID)).thenReturn(Optional.of(entity));
 		when(formVersionServiceMock.getPublishedFormVersion(MUNICIPALITY_ID, formId)).thenThrow(problem);
 
-		assertThatThrownBy(() -> service.getForm(MUNICIPALITY_ID, formId))
+		assertThatThrownBy(() -> service.getPublishedForm(MUNICIPALITY_ID, formId))
 			.isSameAs(problem);
 
 		verify(repositoryMock).findByIdAndMunicipalityId(formId, MUNICIPALITY_ID);
@@ -151,4 +149,5 @@ class FormServiceTest {
 			.withTargetCaseType("SICK_LEAVE")
 			.withCreatedAt(FIXED_TIMESTAMP);
 	}
+
 }
