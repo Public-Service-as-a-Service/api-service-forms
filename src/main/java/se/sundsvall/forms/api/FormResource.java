@@ -31,6 +31,7 @@ import static org.springframework.http.ResponseEntity.ok;
 @RestController
 @Tag(name = "Forms")
 @RequestMapping("/{municipalityId}/forms")
+@ApiResponse(responseCode = "200", description = "OK", useReturnTypeSchema = true)
 @ApiResponse(responseCode = "400", description = "Bad Request", content = @Content(mediaType = APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(oneOf = {
 	Problem.class, ConstraintViolationProblem.class
 })))
@@ -43,18 +44,15 @@ class FormResource {
 		this.formService = formService;
 	}
 
-	@Operation(summary = "Get forms", description = "Returns the forms in the municipality that have a published version, without schemas", responses = {
-		@ApiResponse(responseCode = "200", description = "OK", useReturnTypeSchema = true)
-	})
+	@Operation(summary = "Get forms", description = "Returns the forms in the municipality that have a published version, without schemas")
 	@GetMapping(value = "/published", produces = APPLICATION_JSON_VALUE)
 	ResponseEntity<ListFormsResponse> getListForms(
 		@Parameter(name = "municipalityId", description = "Municipality ID", example = "2281") @ValidMunicipalityId @PathVariable final String municipalityId) {
 
-		return ok(formService.getListForms(municipalityId));
+		return ok(formService.getPublishedListForms(municipalityId));
 	}
 
 	@Operation(summary = "Get published form", description = "Returns a form with its published version, including JSON schema and UI schema", responses = {
-		@ApiResponse(responseCode = "200", description = "OK", useReturnTypeSchema = true),
 		@ApiResponse(responseCode = "404", description = "Form not found, or form has no published version", content = @Content(mediaType = APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = Problem.class)))
 	})
 	@GetMapping(value = "/published/{formId}", produces = APPLICATION_JSON_VALUE)
