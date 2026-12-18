@@ -3,7 +3,6 @@ package se.sundsvall.forms.api.model.response;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.OffsetDateTime;
 import java.util.Objects;
-import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
 
 import static io.swagger.v3.oas.annotations.media.Schema.AccessMode.READ_ONLY;
 
@@ -26,7 +25,7 @@ public class FormResponse {
 	private String owner;
 
 	@Schema(description = "User role the form belongs to", examples = "MANAGER", accessMode = READ_ONLY)
-	private FormTargetRole targetRole;
+	private String targetRole;
 
 	@Schema(description = "Namespace where errands from this form are created", examples = "LOP", accessMode = READ_ONLY)
 	private String targetNamespace;
@@ -106,15 +105,15 @@ public class FormResponse {
 		return this;
 	}
 
-	public FormTargetRole getTargetRole() {
+	public String getTargetRole() {
 		return targetRole;
 	}
 
-	public void setTargetRole(final FormTargetRole targetRole) {
+	public void setTargetRole(final String targetRole) {
 		this.targetRole = targetRole;
 	}
 
-	public FormResponse withTargetRole(final FormTargetRole targetRole) {
+	public FormResponse withTargetRole(final String targetRole) {
 		this.targetRole = targetRole;
 		return this;
 	}
@@ -167,6 +166,7 @@ public class FormResponse {
 			", description='" + description + '\'' +
 			", owner='" + owner + '\'' +
 			", targetNamespace='" + targetNamespace + '\'' +
+			", targetRole='" + targetRole + '\'' +
 			", targetCaseType='" + targetCaseType + '\'' +
 			", createdAt=" + createdAt +
 			'}';
@@ -177,13 +177,14 @@ public class FormResponse {
 		if (o == null || getClass() != o.getClass())
 			return false;
 		FormResponse that = (FormResponse) o;
-		return Objects.equals(id, that.id) && Objects.equals(formKey, that.formKey) && Objects.equals(name, that.name) && Objects.equals(description, that.description) && Objects.equals(owner, that.owner) && Objects.equals(targetNamespace,
-			that.targetNamespace) && Objects.equals(targetCaseType, that.targetCaseType) && Objects.equals(createdAt, that.createdAt);
+		return Objects.equals(id, that.id) && Objects.equals(formKey, that.formKey) && Objects.equals(name, that.name) && Objects.equals(description, that.description) && Objects.equals(owner, that.owner)
+			&& Objects.equals(targetRole, that.targetRole) && Objects.equals(targetNamespace,
+				that.targetNamespace) && Objects.equals(targetCaseType, that.targetCaseType) && Objects.equals(createdAt, that.createdAt);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, formKey, name, description, owner, targetNamespace, targetCaseType, createdAt);
+		return Objects.hash(id, formKey, name, description, owner, targetRole, targetNamespace, targetCaseType, createdAt);
 	}
 
 }

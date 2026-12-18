@@ -196,7 +196,7 @@ public class FormEntity {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, municipalityId, formKey, name, description, owner, targetNamespace, targetCaseType, createdAt);
+		return Objects.hash(id, municipalityId, formKey, name, description, owner, targetRole, targetNamespace, targetCaseType, createdAt);
 	}
 
 	@Override
@@ -210,13 +210,13 @@ public class FormEntity {
 		FormEntity other = (FormEntity) obj;
 		return Objects.equals(id, other.id) && Objects.equals(municipalityId, other.municipalityId) && Objects.equals(formKey, other.formKey)
 			&& Objects.equals(name, other.name) && Objects.equals(description, other.description) && Objects.equals(owner, other.owner)
-			&& Objects.equals(targetNamespace, other.targetNamespace) && Objects.equals(targetCaseType, other.targetCaseType)
-			&& Objects.equals(createdAt, other.createdAt);
+			&& Objects.equals(targetRole, other.targetRole) && Objects.equals(targetNamespace, other.targetNamespace)
+			&& Objects.equals(targetCaseType, other.targetCaseType) && Objects.equals(createdAt, other.createdAt);
 	}
 
 	@Override
 	public String toString() {
 		return "FormEntity [id=" + id + ", municipalityId=" + municipalityId + ", formKey=" + formKey + ", name=" + name + ", description=" + description
-			+ ", owner=" + owner + ", targetNamespace=" + targetNamespace + ", targetCaseType=" + targetCaseType + ", createdAt=" + createdAt + "]";
+			+ ", owner=" + owner + ", targetNamespace=" + targetNamespace + ", targetRole=" + targetRole + ", targetCaseType=" + targetCaseType + ", createdAt=" + createdAt + "]";
 	}
 }

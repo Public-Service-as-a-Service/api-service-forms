@@ -3,9 +3,8 @@ package se.sundsvall.forms.api.model.request;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import java.util.Objects;
-import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
+import se.sundsvall.forms.api.validation.ValidFormTargetRole;
 
-import static io.swagger.v3.oas.annotations.media.Schema.AccessMode.READ_ONLY;
 import static io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED;
 
 @Schema(description = "Request for creating a form")
@@ -25,8 +24,9 @@ public class FormRequest {
 	@Schema(description = "Owner of the form", examples = "Lön och pension")
 	private String owner;
 
-	@Schema(description = "User role the form belongs to", examples = "MANAGER", accessMode = READ_ONLY)
-	private FormTargetRole targetRole;
+	@Schema(description = "User role the form belongs to", examples = "MANAGER")
+	@ValidFormTargetRole
+	private String targetRole;
 
 	@Schema(description = "Namespace where errands from this form are created", examples = "LOP")
 	private String targetNamespace;
@@ -90,15 +90,15 @@ public class FormRequest {
 		return this;
 	}
 
-	public FormTargetRole getTargetRole() {
+	public String getTargetRole() {
 		return targetRole;
 	}
 
-	public void setTargetRole(final FormTargetRole targetRole) {
+	public void setTargetRole(final String targetRole) {
 		this.targetRole = targetRole;
 	}
 
-	public FormRequest withTargetRole(final FormTargetRole targetRole) {
+	public FormRequest withTargetRole(final String targetRole) {
 		this.targetRole = targetRole;
 		return this;
 	}
@@ -136,6 +136,7 @@ public class FormRequest {
 			", name='" + name + '\'' +
 			", description='" + description + '\'' +
 			", owner='" + owner + '\'' +
+			", targetRole='" + targetRole + '\'' +
 			", targetNamespace='" + targetNamespace + '\'' +
 			", targetCaseType='" + targetCaseType + '\'' +
 			'}';
@@ -146,12 +147,13 @@ public class FormRequest {
 		if (o == null || getClass() != o.getClass())
 			return false;
 		FormRequest that = (FormRequest) o;
-		return Objects.equals(formKey, that.formKey) && Objects.equals(name, that.name) && Objects.equals(description, that.description) && Objects.equals(owner, that.owner) && Objects.equals(targetNamespace, that.targetNamespace) && Objects.equals(
-			targetCaseType, that.targetCaseType);
+		return Objects.equals(formKey, that.formKey) && Objects.equals(name, that.name) && Objects.equals(description, that.description) && Objects.equals(owner, that.owner) && Objects.equals(targetRole, that.targetRole) && Objects.equals(targetNamespace,
+			that.targetNamespace) && Objects.equals(
+				targetCaseType, that.targetCaseType);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(formKey, name, description, owner, targetNamespace, targetCaseType);
+		return Objects.hash(formKey, name, description, owner, targetRole, targetNamespace, targetCaseType);
 	}
 }
