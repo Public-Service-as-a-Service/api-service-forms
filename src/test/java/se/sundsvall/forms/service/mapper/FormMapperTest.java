@@ -4,9 +4,12 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import se.sundsvall.forms.api.model.request.FormRequest;
 import se.sundsvall.forms.api.model.response.FormVersionResponse;
 import se.sundsvall.forms.integration.db.model.FormEntity;
+import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
 
 import static java.time.ZoneOffset.UTC;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -29,6 +32,7 @@ class FormMapperTest {
 		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		assertThat(result.getDescription()).isEqualTo("description");
 		assertThat(result.getOwner()).isEqualTo("Lön och pension");
+		assertThat(result.getTargetRole()).isEqualTo(FormTargetRole.MANAGER.name());
 		assertThat(result.getTargetNamespace()).isEqualTo("LOP");
 		assertThat(result.getTargetCaseType()).isEqualTo("SICK_LEAVE");
 		assertThat(result.getCreatedAt()).isEqualTo(FIXED_CREATED);
@@ -76,6 +80,7 @@ class FormMapperTest {
 			.withName("Anmälan om sjukfrånvaro")
 			.withDescription("description")
 			.withOwner("Lön och pension")
+			.withTargetRole(FormTargetRole.MANAGER.name())
 			.withTargetNamespace("LOP")
 			.withTargetCaseType("SICK_LEAVE");
 
@@ -88,6 +93,7 @@ class FormMapperTest {
 		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		assertThat(result.getDescription()).isEqualTo("description");
 		assertThat(result.getOwner()).isEqualTo("Lön och pension");
+		assertThat(result.getTargetRole()).isEqualTo(FormTargetRole.MANAGER);
 		assertThat(result.getTargetNamespace()).isEqualTo("LOP");
 		assertThat(result.getTargetCaseType()).isEqualTo("SICK_LEAVE");
 		assertThat(result.getCreatedAt()).isNull();
@@ -106,10 +112,30 @@ class FormMapperTest {
 		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		assertThat(result.getDescription()).isEqualTo("description");
 		assertThat(result.getOwner()).isEqualTo("Lön och pension");
+		assertThat(result.getTargetRole()).isEqualTo(FormTargetRole.MANAGER.name());
 		assertThat(result.getTargetNamespace()).isEqualTo("LOP");
 		assertThat(result.getTargetCaseType()).isEqualTo("SICK_LEAVE");
 		assertThat(result.getCreatedAt()).isEqualTo(FIXED_CREATED);
 		assertThat(result.getVersion()).isEqualTo(version);
+	}
+
+	@ParameterizedTest
+	@EnumSource(FormTargetRole.class)
+	void toFormEntityMapsTargetRole(final FormTargetRole targetRole) {
+		final var request = FormRequest.create().withTargetRole(targetRole.name());
+
+		final var result = FORM_MAPPER.toFormEntity(request, "2281");
+
+		assertThat(result.getTargetRole()).isEqualTo(targetRole);
+	}
+
+	@Test
+	void toFormEntityWhenTargetRoleIsNull() {
+		final var request = FormRequest.create().withTargetRole(null);
+
+		final var result = FORM_MAPPER.toFormEntity(request, "2281");
+
+		assertThat(result.getTargetRole()).isNull();
 	}
 
 	@Test
@@ -122,6 +148,25 @@ class FormMapperTest {
 		assertThat(FORM_MAPPER.toFormEntity(null, "2281")).isNull();
 	}
 
+	@ParameterizedTest
+	@EnumSource(FormTargetRole.class)
+	void toFormResponseMapsTargetRole(final FormTargetRole targetRole) {
+		final var formEntity = FormEntity.create().withTargetRole(targetRole);
+
+		final var result = FORM_MAPPER.toFormResponse(formEntity);
+
+		assertThat(result.getTargetRole()).isEqualTo(targetRole.toString());
+	}
+
+	@Test
+	void toFormResponseWhenTargetRoleIsNull() {
+		final var formEntity = FormEntity.create().withTargetRole(null);
+
+		final var result = FORM_MAPPER.toFormResponse(formEntity);
+
+		assertThat(result.getTargetRole()).isNull();
+	}
+
 	private static FormEntity createFormEntity(final String id) {
 		return FormEntity.create()
 			.withId(id)
@@ -130,6 +175,7 @@ class FormMapperTest {
 			.withName("Anmälan om sjukfrånvaro")
 			.withDescription("description")
 			.withOwner("Lön och pension")
+			.withTargetRole(FormTargetRole.MANAGER)
 			.withTargetNamespace("LOP")
 			.withTargetCaseType("SICK_LEAVE")
 			.withCreatedAt(FIXED_CREATED);

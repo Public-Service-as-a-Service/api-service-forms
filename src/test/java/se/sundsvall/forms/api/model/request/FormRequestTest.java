@@ -23,6 +23,7 @@ class FormRequestTest {
 	private static final String NAME = "Anmälan om sjukfrånvaro";
 	private static final String DESCRIPTION = "Form for reporting sick leave";
 	private static final String OWNER = "Lön och pension";
+	private static final String TARGET_ROLE = "EMPLOYEE";
 	private static final String TARGET_NAMESPACE = "LOP";
 	private static final String TARGET_CASE_TYPE = "SICK_LEAVE";
 
@@ -53,6 +54,7 @@ class FormRequestTest {
 		request.setName(NAME);
 		request.setDescription(DESCRIPTION);
 		request.setOwner(OWNER);
+		request.setTargetRole(TARGET_ROLE);
 		request.setTargetNamespace(TARGET_NAMESPACE);
 		request.setTargetCaseType(TARGET_CASE_TYPE);
 
@@ -105,6 +107,7 @@ class FormRequestTest {
 			.withName(NAME)
 			.withDescription(DESCRIPTION)
 			.withOwner(OWNER)
+			.withTargetRole(TARGET_ROLE)
 			.withTargetNamespace(TARGET_NAMESPACE)
 			.withTargetCaseType(TARGET_CASE_TYPE);
 	}
@@ -114,6 +117,7 @@ class FormRequestTest {
 		assertThat(request.getName()).isEqualTo(NAME);
 		assertThat(request.getDescription()).isEqualTo(DESCRIPTION);
 		assertThat(request.getOwner()).isEqualTo(OWNER);
+		assertThat(request.getTargetRole()).isEqualTo(TARGET_ROLE);
 		assertThat(request.getTargetNamespace()).isEqualTo(TARGET_NAMESPACE);
 		assertThat(request.getTargetCaseType()).isEqualTo(TARGET_CASE_TYPE);
 	}

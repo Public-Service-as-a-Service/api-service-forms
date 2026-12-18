@@ -4,6 +4,7 @@ import java.time.OffsetDateTime;
 import java.util.Random;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
 
 import static com.google.code.beanmatchers.BeanMatchers.hasValidBeanConstructor;
 import static com.google.code.beanmatchers.BeanMatchers.hasValidBeanEquals;
@@ -45,6 +46,7 @@ class FormEntityTest {
 		final var municipalityId = "municipalityId";
 		final var name = "name";
 		final var owner = "owner";
+		final var targetRole = FormTargetRole.MANAGER;
 		final var targetCaseType = "targetCaseType";
 		final var targetNamespace = "targetNamespace";
 
@@ -55,6 +57,7 @@ class FormEntityTest {
 			.withMunicipalityId(municipalityId)
 			.withName(name)
 			.withOwner(owner)
+			.withTargetRole(targetRole)
 			.withTargetCaseType(targetCaseType)
 			.withTargetNamespace(targetNamespace)
 			.withCreatedAt(createdAt);
@@ -67,6 +70,7 @@ class FormEntityTest {
 		assertThat(bean.getMunicipalityId()).isEqualTo(municipalityId);
 		assertThat(bean.getName()).isEqualTo(name);
 		assertThat(bean.getOwner()).isEqualTo(owner);
+		assertThat(bean.getTargetRole()).isEqualTo(targetRole);
 		assertThat(bean.getTargetCaseType()).isEqualTo(targetCaseType);
 		assertThat(bean.getTargetNamespace()).isEqualTo(targetNamespace);
 	}
