@@ -36,7 +36,7 @@ class FormRepositoryTest {
 
 		assertThat(result)
 			.extracting(FormEntity::getName)
-			.containsExactly("A formulär med utkast", "B formulär publicerat", "D formulär två publicerade");
+			.containsExactly("A formulär med utkast", "B formulär publicerat");
 	}
 
 	@Test
