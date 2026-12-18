@@ -10,10 +10,11 @@ import static io.swagger.v3.oas.annotations.media.Schema.AccessMode.READ_ONLY;
 /**
  * Response with a list of forms. The list is wrapped so that new fields can be added without breaking the API.
  */
-@Schema(description = "List of forms", accessMode = READ_ONLY)
+@Schema(description = "Response with a list of forms", accessMode = READ_ONLY)
 public class ListFormsResponse {
 
-	@ArraySchema(schema = @Schema(implementation = FormResponse.class, accessMode = READ_ONLY))
+	@ArraySchema(arraySchema = @Schema(description = "List of forms", accessMode = READ_ONLY),
+		schema = @Schema(implementation = FormResponse.class, accessMode = READ_ONLY))
 	private List<FormResponse> forms;
 
 	public static ListFormsResponse create() {
