@@ -1,6 +1,7 @@
 package se.sundsvall.forms.integration.db.model;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeAll;
@@ -31,8 +32,8 @@ public class FormDataEntityTest {
 			allOf(
 				hasValidBeanConstructor(),
 				hasValidGettersAndSetters(),
-				hasValidBeanHashCode(),
-				hasValidBeanEquals()));
+				hasValidBeanHashCodeExcluding("attachments"),
+				hasValidBeanEqualsExcluding("attachments")));
 	}
 
 	@Test
@@ -72,6 +73,7 @@ public class FormDataEntityTest {
 		final var createdAt = OffsetDateTime.now();
 		final var updatedAt = OffsetDateTime.now().plusDays(1);
 		final var submittedAt = OffsetDateTime.now().plusDays(2);
+		final var attachments = List.of(AttachmentEntity.create().withId("attachment-id"));
 
 		final var entity = FormDataEntity.create()
 			.withId(id)
@@ -81,7 +83,8 @@ public class FormDataEntityTest {
 			.withSubmittedBy(submittedBy)
 			.withCreatedAt(createdAt)
 			.withUpdatedAt(updatedAt)
-			.withSubmittedAt(submittedAt);
+			.withSubmittedAt(submittedAt)
+			.withAttachments(attachments);
 
 		assertThat(entity)
 			.isNotNull()
@@ -95,15 +98,18 @@ public class FormDataEntityTest {
 		assertThat(entity.getCreatedAt()).isEqualTo(createdAt);
 		assertThat(entity.getUpdatedAt()).isEqualTo(updatedAt);
 		assertThat(entity.getSubmittedAt()).isEqualTo(submittedAt);
+		assertThat(entity.getAttachments()).isEqualTo(attachments);
 	}
 
 	@Test
 	void testNoDirtOnCreatedBean() {
 		assertThat(FormDataEntity.create())
-			.hasAllNullFieldsOrProperties();
+			.hasAllNullFieldsOrPropertiesExcept("attachments");
 
 		assertThat(new FormDataEntity())
-			.hasAllNullFieldsOrProperties();
+			.hasAllNullFieldsOrPropertiesExcept("attachments");
+
+		assertThat(FormDataEntity.create().getAttachments()).isEmpty();
 	}
 
 	@Test
