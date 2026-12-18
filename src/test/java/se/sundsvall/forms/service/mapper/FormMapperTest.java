@@ -134,4 +134,21 @@ class FormMapperTest {
 			.withTargetCaseType("SICK_LEAVE")
 			.withCreatedAt(FIXED_CREATED);
 	}
+
+	@Test
+	void toListFormsResponse() {
+		final var entity = FormEntity.create().withId("id").withName("Anmälan om sjukfrånvaro");
+
+		final var result = FORM_MAPPER.toListFormsResponse(List.of(entity));
+
+		assertThat(result.getForms()).hasSize(1).first().satisfies(form -> {
+			assertThat(form.getId()).isEqualTo("id");
+			assertThat(form.getName()).isEqualTo("Anmälan om sjukfrånvaro");
+		});
+	}
+
+	@Test
+	void toListFormsResponseWhenNull() {
+		assertThat(FORM_MAPPER.toListFormsResponse(null).getForms()).isEmpty();
+	}
 }
