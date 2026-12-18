@@ -49,11 +49,11 @@ class FormResourceTest {
 	}
 
 	@Test
-	void getPublishedForms() {
+	void getPublishedListForms() {
 		final var form = FormResponse.create()
 			.withId(FORM_ID)
 			.withName("Anmälan om sjukfrånvaro");
-		when(formServiceMock.getListForms(MUNICIPALITY_ID)).thenReturn(ListFormsResponse.create().withForms(List.of(form)));
+		when(formServiceMock.getPublishedListForms(MUNICIPALITY_ID)).thenReturn(ListFormsResponse.create().withForms(List.of(form)));
 
 		final var response = webTestClient.get()
 			.uri(PATH, MUNICIPALITY_ID)
@@ -68,12 +68,12 @@ class FormResourceTest {
 			assertThat(result.getId()).isEqualTo(FORM_ID);
 			assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		});
-		verify(formServiceMock).getListForms(MUNICIPALITY_ID);
+		verify(formServiceMock).getPublishedListForms(MUNICIPALITY_ID);
 	}
 
 	@Test
-	void getPublishedFormsWhenNoneExist() {
-		when(formServiceMock.getListForms(MUNICIPALITY_ID)).thenReturn(ListFormsResponse.create().withForms(List.of()));
+	void getPublishedListFormsWhenNoneExist() {
+		when(formServiceMock.getPublishedListForms(MUNICIPALITY_ID)).thenReturn(ListFormsResponse.create().withForms(List.of()));
 
 		final var response = webTestClient.get()
 			.uri(PATH, MUNICIPALITY_ID)
@@ -85,7 +85,7 @@ class FormResourceTest {
 
 		assertThat(response).isNotNull();
 		assertThat(response.getForms()).isEmpty();
-		verify(formServiceMock).getListForms(MUNICIPALITY_ID);
+		verify(formServiceMock).getPublishedListForms(MUNICIPALITY_ID);
 	}
 
 	@Test

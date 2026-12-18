@@ -42,7 +42,7 @@ class FormResourceFailureTest {
 	}
 
 	@Test
-	void getListFormsWithInvalidMunicipalityId() {
+	void getPublishedListFormsWithInvalidMunicipalityId() {
 		final var response = webTestClient.get()
 			.uri(PATH, INVALID_MUNICIPALITY_ID)
 			.exchange()
@@ -53,7 +53,7 @@ class FormResourceFailureTest {
 
 		assertThat(response).isNotNull();
 		assertThat(response.getViolations()).hasSize(1).satisfiesExactly(violation -> {
-			assertThat(violation.field()).isEqualTo("getListForms.municipalityId");
+			assertThat(violation.field()).isEqualTo("getPublishedListForms.municipalityId");
 			assertThat(violation.message()).isEqualTo("not a valid municipality ID");
 		});
 	}

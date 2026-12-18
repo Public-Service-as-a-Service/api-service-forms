@@ -25,7 +25,7 @@ public class FormService {
 	}
 
 	@Transactional(readOnly = true)
-	public ListFormsResponse getListForms(final String municipalityId) {
+	public ListFormsResponse getPublishedListForms(final String municipalityId) {
 		return mapper.toListFormsResponse(repository.findAllByMunicipalityIdAndVersionStatus(municipalityId, PUBLISHED));
 	}
 

@@ -46,7 +46,7 @@ class FormResource {
 
 	@Operation(summary = "Get forms", description = "Returns the forms in the municipality that have a published version, without schemas")
 	@GetMapping(value = "/published", produces = APPLICATION_JSON_VALUE)
-	ResponseEntity<ListFormsResponse> getListForms(
+	ResponseEntity<ListFormsResponse> getPublishedListForms(
 		@Parameter(name = "municipalityId", description = "Municipality ID", example = "2281") @ValidMunicipalityId @PathVariable final String municipalityId) {
 
 		return ok(formService.getPublishedListForms(municipalityId));

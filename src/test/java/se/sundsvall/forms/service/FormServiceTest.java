@@ -51,11 +51,11 @@ class FormServiceTest {
 	}
 
 	@Test
-	void getListForms() {
+	void getPublishedListForms() {
 		final var entities = List.of(FormEntity.create().withId("1"), FormEntity.create().withId("2"));
 		when(repositoryMock.findAllByMunicipalityIdAndVersionStatus(MUNICIPALITY_ID, PUBLISHED)).thenReturn(entities);
 
-		final var result = service.getListForms(MUNICIPALITY_ID);
+		final var result = service.getPublishedListForms(MUNICIPALITY_ID);
 
 		assertThat(result.getForms()).hasSize(2);
 		verify(repositoryMock).findAllByMunicipalityIdAndVersionStatus(MUNICIPALITY_ID, PUBLISHED);
@@ -67,10 +67,10 @@ class FormServiceTest {
 	}
 
 	@Test
-	void getListFormsWhenNoneExist() {
+	void getPublishedListFormsWhenNoneExist() {
 		when(repositoryMock.findAllByMunicipalityIdAndVersionStatus(MUNICIPALITY_ID, PUBLISHED)).thenReturn(List.of());
 
-		final var result = service.getListForms(MUNICIPALITY_ID);
+		final var result = service.getPublishedListForms(MUNICIPALITY_ID);
 
 		assertThat(result.getForms()).isEmpty();
 		verify(repositoryMock).findAllByMunicipalityIdAndVersionStatus(MUNICIPALITY_ID, PUBLISHED);
