@@ -1,9 +1,18 @@
 package se.sundsvall.forms.service.rule;
 
 import java.util.List;
+import java.util.Map;
+
 import se.sundsvall.dept44.problem.violations.Violation;
 import se.sundsvall.forms.integration.db.model.FormVersionEntity;
 
+/**
+ * Rule for FormData. FormData gets validated when it is submitted based on the rules set in the connected FormVersion
+ */
 public interface FormDataRule {
-	List<Violation> validate(FormVersionEntity formVersion, String data);
+	String getName();
+
+	String getDescription();
+
+	List<Violation> validate(FormVersionEntity formVersion, String data, Map<String, List<String>> parameters);
 }
