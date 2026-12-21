@@ -1,15 +1,11 @@
 package se.sundsvall.forms.integration.db.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 import java.util.Objects;
 import org.hibernate.annotations.TimeZoneStorage;
 import org.hibernate.annotations.UuidGenerator;
+import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
 
 import static java.time.OffsetDateTime.now;
 import static java.time.ZoneId.systemDefault;
@@ -44,6 +40,10 @@ public class FormEntity {
 
 	@Column(name = "owner")
 	private String owner;
+
+	@Column(name = "target_role", nullable = false)
+	@Enumerated(EnumType.STRING)
+	private FormTargetRole targetRole;
 
 	@Column(name = "target_namespace")
 	private String targetNamespace;
@@ -137,6 +137,19 @@ public class FormEntity {
 		return this;
 	}
 
+	public FormTargetRole getTargetRole() {
+		return targetRole;
+	}
+
+	public void setTargetRole(final FormTargetRole targetRole) {
+		this.targetRole = targetRole;
+	}
+
+	public FormEntity withTargetRole(final FormTargetRole targetRole) {
+		this.targetRole = targetRole;
+		return this;
+	}
+
 	public String getTargetNamespace() {
 		return targetNamespace;
 	}
@@ -183,7 +196,7 @@ public class FormEntity {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, municipalityId, formKey, name, description, owner, targetNamespace, targetCaseType, createdAt);
+		return Objects.hash(id, municipalityId, formKey, name, description, owner, targetRole, targetNamespace, targetCaseType, createdAt);
 	}
 
 	@Override
@@ -197,13 +210,13 @@ public class FormEntity {
 		FormEntity other = (FormEntity) obj;
 		return Objects.equals(id, other.id) && Objects.equals(municipalityId, other.municipalityId) && Objects.equals(formKey, other.formKey)
 			&& Objects.equals(name, other.name) && Objects.equals(description, other.description) && Objects.equals(owner, other.owner)
-			&& Objects.equals(targetNamespace, other.targetNamespace) && Objects.equals(targetCaseType, other.targetCaseType)
-			&& Objects.equals(createdAt, other.createdAt);
+			&& Objects.equals(targetRole, other.targetRole) && Objects.equals(targetNamespace, other.targetNamespace)
+			&& Objects.equals(targetCaseType, other.targetCaseType) && Objects.equals(createdAt, other.createdAt);
 	}
 
 	@Override
 	public String toString() {
 		return "FormEntity [id=" + id + ", municipalityId=" + municipalityId + ", formKey=" + formKey + ", name=" + name + ", description=" + description
-			+ ", owner=" + owner + ", targetNamespace=" + targetNamespace + ", targetCaseType=" + targetCaseType + ", createdAt=" + createdAt + "]";
+			+ ", owner=" + owner + ", targetNamespace=" + targetNamespace + ", targetRole=" + targetRole + ", targetCaseType=" + targetCaseType + ", createdAt=" + createdAt + "]";
 	}
 }
