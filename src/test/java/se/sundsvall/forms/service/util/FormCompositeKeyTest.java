@@ -67,11 +67,11 @@ public class FormCompositeKeyTest {
 
 	@ParameterizedTest
 	@ValueSource(strings = {
-		"2281_Lo P_sjukanmalan",   // mellanslag i owner
-		"2281_Lön_sjukanmalan",    // ogiltigt tecken (ö) i owner
-		"2281_LoP_sjuk!anmalan",   // specialtecken i formKey
-		"2281_LoP_sjuk/anmalan",   // snedstreck i formKey
-		"2281!_LoP_sjukanmalan"    // specialtecken i municipalityId
+		"2281_Lo P_sjukanmalan",
+		"2281_Lön_sjukanmalan",
+		"2281_LoP_sjuk!anmalan",
+		"2281_LoP_sjuk/anmalan",
+		"2281!_LoP_sjukanmalan"
 	})
 	void parseInvalidCharacters_throwsBadRequest(final String rawId) {
 		assertThatThrownBy(() -> FormCompositeKey.parse(rawId))
