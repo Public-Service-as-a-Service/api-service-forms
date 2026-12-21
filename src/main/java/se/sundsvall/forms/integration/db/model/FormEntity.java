@@ -38,7 +38,7 @@ public class FormEntity {
 	@Column(name = "description", columnDefinition = "text")
 	private String description;
 
-	@Column(name = "owner")
+	@Column(name = "owner", nullable = false)
 	private String owner;
 
 	@Column(name = "target_role", nullable = false)
