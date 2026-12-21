@@ -81,6 +81,13 @@ class JsonFieldsTest {
 			.isEqualTo(Optional.ofNullable(expected));
 	}
 
+    @Test
+    void readNode() {
+        assertThat(JsonFields.readNode(JSON, "/address")).hasValueSatisfying(node -> assertThat(node.isObject()).isTrue());
+        assertThat(JsonFields.readNode(JSON, "/nothing")).isEmpty();
+        assertThat(JsonFields.readNode(JSON, "/missing")).isEmpty();
+    }
+
 	@Test
 	void readText_nullJson() {
 		assertThat(JsonFields.readText(null, "/firstname")).isEmpty();

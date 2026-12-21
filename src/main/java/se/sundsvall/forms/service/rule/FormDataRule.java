@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import se.sundsvall.dept44.problem.violations.Violation;
+import se.sundsvall.forms.integration.db.model.FormDataEntity;
 import se.sundsvall.forms.integration.db.model.FormVersionEntity;
 
 /**
@@ -14,5 +15,5 @@ public interface FormDataRule {
 
 	String getDescription();
 
-	List<Violation> validate(FormVersionEntity formVersion, String data, Map<String, List<String>> parameters);
+	List<Violation> validate(FormDataEntity formData, Map<String, List<String>> parameters);
 }
