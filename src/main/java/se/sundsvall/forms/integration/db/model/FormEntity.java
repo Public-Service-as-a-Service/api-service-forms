@@ -15,8 +15,8 @@ import static org.hibernate.annotations.TimeZoneStorageType.NORMALIZE;
 @Entity
 @Table(name = "form",
 	uniqueConstraints = {
-		@UniqueConstraint(name = "uq_form_municipality_id_form_key", columnNames = {
-			"municipality_id", "form_key"
+		@UniqueConstraint(name = "uq_form_municipality_id_owner_form_key", columnNames = {
+			"municipality_id", "owner", "form_key"
 		})
 	})
 public class FormEntity {
@@ -38,7 +38,7 @@ public class FormEntity {
 	@Column(name = "description", columnDefinition = "text")
 	private String description;
 
-	@Column(name = "owner")
+	@Column(name = "owner", nullable = false)
 	private String owner;
 
 	@Column(name = "target_role", nullable = false)
