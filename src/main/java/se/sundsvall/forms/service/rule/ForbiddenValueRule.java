@@ -29,7 +29,7 @@ public class ForbiddenValueRule implements FormDataRule {
 		final var field = parameters.get(FIELD).getFirst();
 		final var forbiddenValues = parameters.get(VALUE);
 
-		return JsonFields.findTextField(data, field)
+		return JsonFields.readValueAsText(data, field)
 			.filter(fieldValue -> forbiddenValues.stream()
 				.anyMatch(fieldValue::equalsIgnoreCase))
 			.map(forbiddenFieldValue -> List.of(new Violation(field, "The value'%s' is not allowed".formatted(forbiddenFieldValue))))

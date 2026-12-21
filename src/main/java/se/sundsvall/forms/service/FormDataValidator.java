@@ -23,8 +23,8 @@ public class FormDataValidator {
 
 	public FormDataValidator(final SchemaValidator schemaValidator, final List<FormDataRule> rules) {
 		this.schemaValidator = schemaValidator;
-		rules.forEach(rule ->{
-			if (rulesByName.putIfAbsent(rule.getName(), rule) != null){
+		rules.forEach(rule -> {
+			if (rulesByName.putIfAbsent(rule.getName(), rule) != null) {
 				throw new IllegalStateException("Duplicate rule name '%s' not allowed.".formatted(rule.getName()));
 			}
 		});
@@ -37,7 +37,7 @@ public class FormDataValidator {
 			.map(error -> new Violation(error.field(), error.message()))
 			.forEach(violations::add);
 
-		//rules.forEach(rule -> violations.addAll(rule.validate(formVersion, data)));
+		// rules.forEach(rule -> violations.addAll(rule.validate(formVersion, data)));
 
 		if (!violations.isEmpty()) {
 			throw ConstraintViolationProblem.builder()
