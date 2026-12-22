@@ -49,7 +49,8 @@ When the application is running, the API documentation is available through Swag
 
 ### API Endpoints
 
-No endpoints are available yet. The API is under development.
+- `/{municipalityId}/forms/published` <-- Fetch all published forms.
+- `/{municipalityId}/forms/published/{formId}` <-- Fetch a specific published form.
 
 ### Example Request
 
@@ -134,7 +135,7 @@ The database schema is created by Flyway from `src/main/resources/db/migration`.
 
 |      Table      |                                              Description                                               |
 |-----------------|--------------------------------------------------------------------------------------------------------|
-| `form`          | A form. Unique per municipality and form key. Holds the target namespace and case type for errands.    |
+| `form`          | A form. Unique per municipality, owner and form key. Holds the target namespace and case type for errands.    |
 | `form_version`  | A version of a form with status `DRAFT`, `PUBLISHED` or `ARCHIVED`, its JSON schema and its UI schema. |
 | `form_question` | A question in a form version. A question can be shown only when another question has a given value.    |
 | `form_data`     | Answers to a form version, stored as JSON, with status `IN_PROGRESS`, `SUBMITTED` or `COMPLETED`.      |
