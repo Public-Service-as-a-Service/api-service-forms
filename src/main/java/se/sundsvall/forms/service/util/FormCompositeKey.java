@@ -25,7 +25,7 @@ public record FormCompositeKey(String municipalityId, String owner, String formK
 
 	private static final Pattern MUNICIPALITY_ID_PATTERN = Pattern.compile("^\\d+$");
 	private static final Pattern OWNER_PATTERN = Pattern.compile("^[a-zA-Z0-9-]+$");
-	private static final Pattern FORM_KEY_PATTERN = Pattern.compile("^[a-zA-Z0-9_-]+$");
+	private static final Pattern FORM_KEY_PATTERN = Pattern.compile("^[a-zA-Z0-9-]++(?:_[a-zA-Z0-9-]++)*+$");
 
 	public FormCompositeKey {
 		municipalityId = validate("municipalityId", municipalityId, MUNICIPALITY_ID_PATTERN);
