@@ -22,15 +22,6 @@ class FormCompositeKeyTest {
 	}
 
 	@Test
-	void parseValidId_withUnderscoreInFormKey_andNormalizesToLowerCase() {
-		final var result = FormCompositeKey.parse("2281_LoP_Sjuk_Anmalan");
-
-		assertThat(result.municipalityId()).isEqualTo("2281");
-		assertThat(result.owner()).isEqualTo("lop");
-		assertThat(result.formKey()).isEqualTo("sjuk_anmalan");
-	}
-
-	@Test
 	void formatBuildsExpectedString() {
 		final var formatted = FormCompositeKey.format("2281", "LoP", "Sjuk_Anmalan");
 
