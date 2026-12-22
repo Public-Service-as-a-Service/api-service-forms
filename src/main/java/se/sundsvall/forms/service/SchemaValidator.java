@@ -53,8 +53,8 @@ public class SchemaValidator {
 
 	public void validateAndThrow(final String jsonSchema, final String answer) {
 		final var violations = validate(jsonSchema, answer).stream()
-				.map(error -> new Violation(error.field(), error.message()))
-				.toList();
+			.map(error -> new Violation(error.field(), error.message()))
+			.toList();
 
 		if (!violations.isEmpty()) {
 			throw new ConstraintViolationProblem(BAD_REQUEST, violations);
@@ -77,8 +77,5 @@ public class SchemaValidator {
 			.orElseGet(() -> error.getInstanceLocation().toString());
 
 		return new Violation(field, error.getMessage());
-	}
-
-	public record ValidationError(String field, String message) {
 	}
 }
