@@ -49,8 +49,7 @@ When the application is running, the API documentation is available through Swag
 
 ### API Endpoints
 
-- `/{municipalityId}/forms/published` <-- Fetch all published forms.
-- `/{municipalityId}/forms/published/{formId}` <-- Fetch a specific published form.
+- **Swagger UI:** http://localhost:8080/api-docs
 
 ### Example Request
 
