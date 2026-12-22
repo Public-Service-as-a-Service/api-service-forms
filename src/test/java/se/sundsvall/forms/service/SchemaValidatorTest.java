@@ -5,10 +5,13 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 import se.sundsvall.dept44.problem.Problem;
-import se.sundsvall.forms.service.SchemaValidator.ValidationError;
+import se.sundsvall.dept44.problem.violations.ConstraintViolationProblem;
+import se.sundsvall.dept44.problem.violations.Violation;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR;
 import static se.sundsvall.forms.service.SchemaValidator.INVALID_ANSWER;
 import static se.sundsvall.forms.service.SchemaValidator.INVALID_SCHEMA;
@@ -65,14 +68,14 @@ class SchemaValidatorTest {
 			""";
 
 		assertThat(SCHEMA_VALIDATOR.validate(SCHEMA, answer))
-			.extracting(ValidationError::field)
+			.extracting(Violation::field)
 			.containsExactly("/firstSickDay");
 	}
 
 	@Test
 	void validate_requiredFieldMissing() {
 		assertThat(SCHEMA_VALIDATOR.validate(SCHEMA, "{}"))
-			.extracting(ValidationError::field)
+			.extracting(Violation::field)
 			.containsExactly("/employmentType");
 	}
 
@@ -83,7 +86,7 @@ class SchemaValidatorTest {
 			""";
 
 		assertThat(SCHEMA_VALIDATOR.validate(SCHEMA, answer))
-			.extracting(ValidationError::field)
+			.extracting(Violation::field)
 			.containsExactly("/firstSickDay");
 	}
 
@@ -92,7 +95,7 @@ class SchemaValidatorTest {
 	@ValueSource(strings = "{ not json")
 	void validate_invalidAnswer(final String answer) {
 		assertThat(SCHEMA_VALIDATOR.validate(SCHEMA, answer))
-			.containsExactly(new ValidationError(ROOT, INVALID_ANSWER));
+			.containsExactly(new Violation(ROOT, INVALID_ANSWER));
 	}
 
 	@ParameterizedTest
@@ -115,5 +118,42 @@ class SchemaValidatorTest {
 			.isInstanceOf(Problem.class)
 			.hasFieldOrPropertyWithValue("status", INTERNAL_SERVER_ERROR)
 			.hasMessageContaining(INVALID_SCHEMA);
+	}
+
+	@Test
+	void validateAndThrow_valid() {
+		final var answer = """
+			{ "employmentType": "MONTHLY", "firstSickDay": "2026-12-01" }
+			""";
+
+		assertThatNoException().isThrownBy(() -> SCHEMA_VALIDATOR.validateAndThrow(SCHEMA, answer));
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = {
+		"""
+			{ "firstname": "", "lastname": "" }
+			""",
+		"{}"
+	})
+	void validateAndThrow_multipleProblems(final String answer) {
+		final String jsonSchema = """
+			{
+				"$schema": "https://json-schema.org/draft/2020-12/schema",
+				"type": "object",
+				"properties": {
+					"firstname": { "type": "string", "minLength": 1 },
+					"lastname": { "type": "string", "minLength": 1 }
+				},
+				"required": ["firstname", "lastname"]
+			}
+			""";
+		assertThatThrownBy(() -> SCHEMA_VALIDATOR.validateAndThrow(jsonSchema, answer))
+			.isInstanceOfSatisfying(ConstraintViolationProblem.class, problem -> {
+				assertThat(problem.getStatus()).isEqualTo(BAD_REQUEST);
+				assertThat(problem.getViolations())
+					.extracting(Violation::field)
+					.containsExactlyInAnyOrder("/firstname", "/lastname");
+			});
 	}
 }
