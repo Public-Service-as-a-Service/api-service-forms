@@ -24,6 +24,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static se.sundsvall.forms.integration.db.model.enums.FormVersionStatus.PUBLISHED;
 
@@ -193,12 +194,12 @@ class FormServiceTest {
 	}
 
 	@Test
-	void getPublishedFormByUqKey_municipalityMismatch_throwsNotFound() {
+	void getPublishedFormByUqKey_municipalityMismatch_throwsBadRequest() {
 		final var formId = "2260_lop_sjukfranvaro";
 
 		assertThatThrownBy(() -> service.getPublishedFormByUqKey(MUNICIPALITY_ID, formId))
 			.isInstanceOf(Problem.class)
-			.hasFieldOrPropertyWithValue("status", NOT_FOUND)
+			.hasFieldOrPropertyWithValue("status", BAD_REQUEST)
 			.hasMessageContaining("Provided municipality id '2281' does not match the composite key: '2260'");
 
 		verifyNoInteractions(repositoryMock, mapperMock, formVersionServiceMock);
