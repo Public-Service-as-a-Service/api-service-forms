@@ -17,11 +17,11 @@ import static org.hamcrest.CoreMatchers.allOf;
 
 class FormResponseTest {
 
-	private static final String ID = "id";
+	private static final String ID = "2281_lop_sjukfranvaro";
 	private static final String FORM_KEY = "sjukfranvaro";
 	private static final String NAME = "Anmälan om sjukfrånvaro";
 	private static final String DESCRIPTION = "Form for reporting sick leave";
-	private static final String OWNER = "Lön och pension";
+	private static final String OWNER = "LoP";
 	private static final String TARGET_ROLE = "EMPLOYEE";
 	private static final String TARGET_NAMESPACE = "LOP";
 	private static final String TARGET_CASE_TYPE = "SICK_LEAVE";
