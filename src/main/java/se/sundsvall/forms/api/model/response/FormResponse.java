@@ -9,7 +9,7 @@ import static io.swagger.v3.oas.annotations.media.Schema.AccessMode.READ_ONLY;
 @Schema(description = "Form model", accessMode = READ_ONLY)
 public class FormResponse {
 
-	@Schema(description = "Form ID", examples = "7d3f6e1a-1b2c-4d5e-8f90-123456789001", accessMode = READ_ONLY)
+	@Schema(description = "Readable form ID on the format {municipalityId}_{owner}_{formKey}", examples = "2281_lop_sjukfranvaro", accessMode = READ_ONLY)
 	private String id;
 
 	@Schema(description = "Unique key of the form within the municipality", examples = "sjukfranvaro", accessMode = READ_ONLY)
@@ -21,7 +21,7 @@ public class FormResponse {
 	@Schema(description = "Description of the form purpose", examples = "Form for reporting sick leave", accessMode = READ_ONLY)
 	private String description;
 
-	@Schema(description = "Owner of the form", examples = "Lön och pension", accessMode = READ_ONLY)
+	@Schema(description = "Owner of the form", examples = "LoP", accessMode = READ_ONLY)
 	private String owner;
 
 	@Schema(description = "User role the form belongs to", examples = "MANAGER", accessMode = READ_ONLY)

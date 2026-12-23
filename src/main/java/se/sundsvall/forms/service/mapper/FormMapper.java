@@ -10,6 +10,7 @@ import se.sundsvall.forms.api.model.response.FormWithVersionResponse;
 import se.sundsvall.forms.api.model.response.ListFormsResponse;
 import se.sundsvall.forms.integration.db.model.FormEntity;
 import se.sundsvall.forms.integration.db.model.enums.FormTargetRole;
+import se.sundsvall.forms.service.util.FormCompositeKey;
 
 import static java.util.Collections.emptyList;
 import static java.util.Optional.ofNullable;
@@ -28,7 +29,7 @@ public class FormMapper {
 
 		return ofNullable(formEntity)
 			.map(entity -> FormResponse.create()
-				.withId(formEntity.getId())
+				.withId(toReadableId(formEntity))
 				.withFormKey(formEntity.getFormKey())
 				.withName(formEntity.getName())
 				.withDescription(formEntity.getDescription())
@@ -50,7 +51,7 @@ public class FormMapper {
 	public FormWithVersionResponse toFormWithVersionResponse(final FormEntity formEntity, final FormVersionResponse formVersionResponse) {
 		return ofNullable(formEntity)
 			.map(entity -> FormWithVersionResponse.create()
-				.withId(formEntity.getId())
+				.withId(toReadableId(formEntity))
 				.withFormKey(formEntity.getFormKey())
 				.withName(formEntity.getName())
 				.withDescription(formEntity.getDescription())
@@ -79,5 +80,12 @@ public class FormMapper {
 					.map(FormTargetRole::valueOf)
 					.orElse(null)))
 			.orElse(null);
+	}
+
+	private static String toReadableId(final FormEntity formEntity) {
+		if (formEntity.getMunicipalityId() == null || formEntity.getOwner() == null || formEntity.getFormKey() == null) {
+			return null;
+		}
+		return FormCompositeKey.format(formEntity.getMunicipalityId(), formEntity.getOwner(), formEntity.getFormKey());
 	}
 }

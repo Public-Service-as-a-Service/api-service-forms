@@ -3,9 +3,11 @@ package se.sundsvall.forms.service.mapper;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.MethodSource;
 import se.sundsvall.forms.api.model.request.FormRequest;
 import se.sundsvall.forms.api.model.response.FormVersionResponse;
 import se.sundsvall.forms.integration.db.model.FormEntity;
@@ -22,20 +24,40 @@ class FormMapperTest {
 	@Test
 	void toFormResponse() {
 
-		final var formEntity = createFormEntity("id");
+		final var formEntity = createFormEntity("sjukfranvaro");
 
 		final var result = FORM_MAPPER.toFormResponse(formEntity);
 
 		assertThat(result).isNotNull();
-		assertThat(result.getId()).isEqualTo("id");
+		assertThat(result.getId()).isEqualTo("2281_lop_sjukfranvaro");
 		assertThat(result.getFormKey()).isEqualTo("sjukfranvaro");
 		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		assertThat(result.getDescription()).isEqualTo("description");
-		assertThat(result.getOwner()).isEqualTo("Lön och pension");
+		assertThat(result.getOwner()).isEqualTo("LoP");
 		assertThat(result.getTargetRole()).isEqualTo(FormTargetRole.MANAGER.name());
 		assertThat(result.getTargetNamespace()).isEqualTo("LOP");
 		assertThat(result.getTargetCaseType()).isEqualTo("SICK_LEAVE");
 		assertThat(result.getCreatedAt()).isEqualTo(FIXED_CREATED);
+	}
+
+	@Test
+	void toFormResponseIdIsLowercase() {
+
+		final var formEntity = createFormEntity("SjukFranvaro");
+
+		final var result = FORM_MAPPER.toFormResponse(formEntity);
+
+		assertThat(result.getId()).isEqualTo("2281_lop_sjukfranvaro");
+	}
+
+	@ParameterizedTest
+	@MethodSource("formEntitiesWithMissingIdPart")
+	void toFormResponseIdIsNullWhenPartIsMissing(final FormEntity formEntity) {
+
+		final var result = FORM_MAPPER.toFormResponse(formEntity);
+
+		assertThat(result).isNotNull();
+		assertThat(result.getId()).isNull();
 	}
 
 	@Test
@@ -46,13 +68,13 @@ class FormMapperTest {
 	@Test
 	void toFormResponseList() {
 
-		final var formEntities = List.of(createFormEntity("id1"), createFormEntity("id2"));
+		final var formEntities = List.of(createFormEntity("sjukfranvaro"), createFormEntity("semester"));
 
 		final var result = FORM_MAPPER.toFormResponseList(formEntities);
 
 		assertThat(result).hasSize(2);
-		assertThat(result.getFirst().getId()).isEqualTo("id1");
-		assertThat(result.getLast().getId()).isEqualTo("id2");
+		assertThat(result.getFirst().getId()).isEqualTo("2281_lop_sjukfranvaro");
+		assertThat(result.getLast().getId()).isEqualTo("2281_lop_semester");
 	}
 
 	@Test
@@ -65,7 +87,7 @@ class FormMapperTest {
 	void toFormResponseListFiltersNullElements() {
 
 		final var formEntities = new ArrayList<FormEntity>();
-		formEntities.add(createFormEntity("id"));
+		formEntities.add(createFormEntity("sjukfranvaro"));
 		formEntities.add(null);
 
 		final var result = FORM_MAPPER.toFormResponseList(formEntities);
@@ -79,7 +101,7 @@ class FormMapperTest {
 			.withFormKey("sjukfranvaro")
 			.withName("Anmälan om sjukfrånvaro")
 			.withDescription("description")
-			.withOwner("Lön och pension")
+			.withOwner("LoP")
 			.withTargetRole(FormTargetRole.MANAGER.name())
 			.withTargetNamespace("LOP")
 			.withTargetCaseType("SICK_LEAVE");
@@ -92,7 +114,7 @@ class FormMapperTest {
 		assertThat(result.getFormKey()).isEqualTo("sjukfranvaro");
 		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		assertThat(result.getDescription()).isEqualTo("description");
-		assertThat(result.getOwner()).isEqualTo("Lön och pension");
+		assertThat(result.getOwner()).isEqualTo("LoP");
 		assertThat(result.getTargetRole()).isEqualTo(FormTargetRole.MANAGER);
 		assertThat(result.getTargetNamespace()).isEqualTo("LOP");
 		assertThat(result.getTargetCaseType()).isEqualTo("SICK_LEAVE");
@@ -101,22 +123,42 @@ class FormMapperTest {
 
 	@Test
 	void toFormWithVersionResponse() {
-		final var formEntity = createFormEntity("id");
+		final var formEntity = createFormEntity("sjukfranvaro");
 		final var version = FormVersionResponse.create().withId("versionId");
 
 		final var result = FORM_MAPPER.toFormWithVersionResponse(formEntity, version);
 
 		assertThat(result).isNotNull();
-		assertThat(result.getId()).isEqualTo("id");
+		assertThat(result.getId()).isEqualTo("2281_lop_sjukfranvaro");
 		assertThat(result.getFormKey()).isEqualTo("sjukfranvaro");
 		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		assertThat(result.getDescription()).isEqualTo("description");
-		assertThat(result.getOwner()).isEqualTo("Lön och pension");
+		assertThat(result.getOwner()).isEqualTo("LoP");
 		assertThat(result.getTargetRole()).isEqualTo(FormTargetRole.MANAGER.name());
 		assertThat(result.getTargetNamespace()).isEqualTo("LOP");
 		assertThat(result.getTargetCaseType()).isEqualTo("SICK_LEAVE");
 		assertThat(result.getCreatedAt()).isEqualTo(FIXED_CREATED);
 		assertThat(result.getVersion()).isEqualTo(version);
+	}
+
+	@ParameterizedTest
+	@MethodSource("formEntitiesWithMissingIdPart")
+	void toFormWithVersionResponseIdIsNullWhenPartIsMissing(final FormEntity formEntity) {
+
+		final var result = FORM_MAPPER.toFormWithVersionResponse(formEntity, FormVersionResponse.create());
+
+		assertThat(result).isNotNull();
+		assertThat(result.getId()).isNull();
+	}
+
+	@Test
+	void toFormWithVersionResponseWhenNull() {
+		assertThat(FORM_MAPPER.toFormWithVersionResponse(null, FormVersionResponse.create())).isNull();
+	}
+
+	@Test
+	void toFormEntityWhenNull() {
+		assertThat(FORM_MAPPER.toFormEntity(null, "2281")).isNull();
 	}
 
 	@ParameterizedTest
@@ -138,16 +180,6 @@ class FormMapperTest {
 		assertThat(result.getTargetRole()).isNull();
 	}
 
-	@Test
-	void toFormWithVersionResponseWhenNull() {
-		assertThat(FORM_MAPPER.toFormWithVersionResponse(null, FormVersionResponse.create())).isNull();
-	}
-
-	@Test
-	void toFormEntityWhenNull() {
-		assertThat(FORM_MAPPER.toFormEntity(null, "2281")).isNull();
-	}
-
 	@ParameterizedTest
 	@EnumSource(FormTargetRole.class)
 	void toFormResponseMapsTargetRole(final FormTargetRole targetRole) {
@@ -167,28 +199,12 @@ class FormMapperTest {
 		assertThat(result.getTargetRole()).isNull();
 	}
 
-	private static FormEntity createFormEntity(final String id) {
-		return FormEntity.create()
-			.withId(id)
-			.withMunicipalityId("2281")
-			.withFormKey("sjukfranvaro")
-			.withName("Anmälan om sjukfrånvaro")
-			.withDescription("description")
-			.withOwner("Lön och pension")
-			.withTargetRole(FormTargetRole.MANAGER)
-			.withTargetNamespace("LOP")
-			.withTargetCaseType("SICK_LEAVE")
-			.withCreatedAt(FIXED_CREATED);
-	}
-
 	@Test
 	void toListFormsResponse() {
-		final var entity = FormEntity.create().withId("id").withName("Anmälan om sjukfrånvaro");
-
-		final var result = FORM_MAPPER.toListFormsResponse(List.of(entity));
+		final var result = FORM_MAPPER.toListFormsResponse(List.of(createFormEntity("sjukfranvaro")));
 
 		assertThat(result.getForms()).hasSize(1).first().satisfies(form -> {
-			assertThat(form.getId()).isEqualTo("id");
+			assertThat(form.getId()).isEqualTo("2281_lop_sjukfranvaro");
 			assertThat(form.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		});
 	}
@@ -196,5 +212,26 @@ class FormMapperTest {
 	@Test
 	void toListFormsResponseWhenNull() {
 		assertThat(FORM_MAPPER.toListFormsResponse(null).getForms()).isEmpty();
+	}
+
+	private static Stream<FormEntity> formEntitiesWithMissingIdPart() {
+		return Stream.of(
+			createFormEntity("sjukfranvaro").withMunicipalityId(null),
+			createFormEntity("sjukfranvaro").withOwner(null),
+			createFormEntity("sjukfranvaro").withFormKey(null));
+	}
+
+	private static FormEntity createFormEntity(final String formKey) {
+		return FormEntity.create()
+			.withId("id")
+			.withMunicipalityId("2281")
+			.withFormKey(formKey)
+			.withName("Anmälan om sjukfrånvaro")
+			.withDescription("description")
+			.withOwner("LoP")
+			.withTargetRole(FormTargetRole.MANAGER)
+			.withTargetNamespace("LOP")
+			.withTargetCaseType("SICK_LEAVE")
+			.withCreatedAt(FIXED_CREATED);
 	}
 }
