@@ -80,11 +80,11 @@ class FormCompositeKeyTest {
 
 	@ParameterizedTest
 	@ValueSource(strings = {
-			"2281_LoP_sjuk",
-			"2281_LoP_sjuk-anmalan",
-			"2281_LoP_sjuk_anmalan",
-			"2281_LoP_123-sjuk_456-test",
-			"2281_LoP_A"
+		"2281_LoP_sjuk",
+		"2281_LoP_sjuk-anmalan",
+		"2281_LoP_sjuk_anmalan",
+		"2281_LoP_123-sjuk_456-test",
+		"2281_LoP_A"
 	})
 	void parseValidFormKey_normalizesToLowerCase(final String rawId) {
 		final var result = FormCompositeKey.parse(rawId);
@@ -96,15 +96,15 @@ class FormCompositeKeyTest {
 
 	@ParameterizedTest
 	@ValueSource(strings = {
-			"2281_LoP__sjuk",
-			"2281_LoP_sjuk_",
-			"2281_LoP_sjuk__anmalan",
-			"2281_LoP_sjuk_anmalan_",
+		"2281_LoP__sjuk",
+		"2281_LoP_sjuk_",
+		"2281_LoP_sjuk__anmalan",
+		"2281_LoP_sjuk_anmalan_",
 	})
 	void parseInvalidFormKeyBoundariesOrConsecutiveSeparators_throwsBadRequest(final String rawId) {
 		assertThatThrownBy(() -> FormCompositeKey.parse(rawId))
-				.isInstanceOf(ThrowableProblem.class)
-				.hasFieldOrPropertyWithValue("status", BAD_REQUEST);
+			.isInstanceOf(ThrowableProblem.class)
+			.hasFieldOrPropertyWithValue("status", BAD_REQUEST);
 	}
 
 	@Test
@@ -122,36 +122,34 @@ class FormCompositeKeyTest {
 		final var rawId = "2281_LoP_" + "a".repeat(30_000) + "_";
 
 		assertThatThrownBy(() -> FormCompositeKey.parse(rawId))
-				.isInstanceOf(ThrowableProblem.class)
-				.hasFieldOrPropertyWithValue("status", BAD_REQUEST);
+			.isInstanceOf(ThrowableProblem.class)
+			.hasFieldOrPropertyWithValue("status", BAD_REQUEST);
 	}
 
 	@ParameterizedTest
 	@ValueSource(strings = {
-			"_sjuk",
-			"sjuk_",
-			"sjuk__anmalan",
+		"_sjuk",
+		"sjuk_",
+		"sjuk__anmalan",
 	})
 	void formatWithInvalidFormKey_throwsBadRequest(final String invalidFormKey) {
 		assertThatThrownBy(() -> FormCompositeKey.format("2281", "LoP", invalidFormKey))
-				.isInstanceOf(ThrowableProblem.class)
-				.hasFieldOrPropertyWithValue("status", BAD_REQUEST);
+			.isInstanceOf(ThrowableProblem.class)
+			.hasFieldOrPropertyWithValue("status", BAD_REQUEST);
 	}
 
 	@ParameterizedTest
 	@ValueSource(strings = {
-			"2281_LoP_sjukanmälan",
-			"2281_LoP_frånvaro",
-			"2281_LoP_lön",
-			"2281_LoP_ÅÄÖ"
+		"2281_LoP_sjukanmälan",
+		"2281_LoP_frånvaro",
+		"2281_LoP_lön",
+		"2281_LoP_ÅÄÖ"
 	})
 	void parseFormKeyWithSwedishCharacters_throwsBadRequest(final String rawId) {
 		assertThatThrownBy(() -> FormCompositeKey.parse(rawId))
-				.isInstanceOf(ThrowableProblem.class)
-				.hasFieldOrPropertyWithValue("status", BAD_REQUEST)
-				.hasMessageContaining("invalid characters");
+			.isInstanceOf(ThrowableProblem.class)
+			.hasFieldOrPropertyWithValue("status", BAD_REQUEST)
+			.hasMessageContaining("invalid characters");
 	}
-
-
 
 }

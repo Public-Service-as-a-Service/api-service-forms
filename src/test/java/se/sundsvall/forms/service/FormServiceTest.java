@@ -24,6 +24,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static se.sundsvall.forms.integration.db.model.enums.FormVersionStatus.PUBLISHED;
 
@@ -79,6 +80,7 @@ class FormServiceTest {
 		verifyNoInteractions(formVersionServiceMock);
 	}
 
+	// To be removed. Replaced by getPublishedFormByUqKey.
 	@Test
 	void getForm() {
 		final var formId = UUID.randomUUID().toString();
@@ -105,6 +107,7 @@ class FormServiceTest {
 		verify(mapperMock).toFormWithVersionResponse(entity, version);
 	}
 
+	// To be removed. Replaced by getPublishedFormByUqKey_whenFormNotFound_throwsNotFound().
 	@Test
 	void getFormWhenFormNotFound() {
 		final var formId = UUID.randomUUID().toString();
@@ -120,6 +123,7 @@ class FormServiceTest {
 		verifyNoInteractions(mapperMock, formVersionServiceMock);
 	}
 
+	// To be removed. Replaced by getPublishedFormByUqKey_whenNoPublishedVersion().
 	@Test
 	void getFormWhenNoPublishedVersion() {
 		final var formId = UUID.randomUUID().toString();
@@ -148,6 +152,95 @@ class FormServiceTest {
 			.withTargetNamespace("LOP")
 			.withTargetCaseType("SICK_LEAVE")
 			.withCreatedAt(FIXED_TIMESTAMP);
+	}
+
+	// Replaces getForm().
+	@Test
+	void getPublishedFormByUqKey() {
+		final var formId = "2281_LoP_sjukfranvaro";
+		final var entityId = UUID.randomUUID().toString();
+		final var entity = createFormEntity(entityId);
+		final var version = FormVersionResponse.create()
+			.withId(UUID.randomUUID().toString())
+			.withVersion(1)
+			.withStatus(PUBLISHED)
+			.withJsonSchema("{\"type\":\"object\"}")
+			.withUiSchema("{\"ui:order\":[]}");
+
+		when(repositoryMock.findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro"))
+			.thenReturn(Optional.of(entity));
+		when(formVersionServiceMock.getPublishedFormVersion(MUNICIPALITY_ID, entityId))
+			.thenReturn(version);
+
+		final var result = service.getPublishedFormByUqKey(MUNICIPALITY_ID, formId);
+
+		assertThat(result).isNotNull();
+		assertThat(result.getId()).isEqualTo(entityId);
+		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
+		assertThat(result.getVersion()).isEqualTo(version);
+
+		verify(repositoryMock).findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro");
+		verify(formVersionServiceMock).getPublishedFormVersion(MUNICIPALITY_ID, entityId);
+		verify(mapperMock).toFormWithVersionResponse(entity, version);
+	}
+
+	@Test
+	void getPublishedFormByUqKey_invalidCompositeKey_throwsBadRequest() {
+		assertThatThrownBy(() -> service.getPublishedFormByUqKey(MUNICIPALITY_ID, "invalid-id"))
+			.isInstanceOf(Problem.class)
+			.hasFieldOrPropertyWithValue("status", org.springframework.http.HttpStatus.BAD_REQUEST);
+
+		verifyNoInteractions(repositoryMock, mapperMock, formVersionServiceMock);
+	}
+
+	@Test
+	void getPublishedFormByUqKey_municipalityMismatch_throwsBadRequest() {
+		final var formId = "2260_lop_sjukfranvaro";
+
+		assertThatThrownBy(() -> service.getPublishedFormByUqKey(MUNICIPALITY_ID, formId))
+			.isInstanceOf(Problem.class)
+			.hasFieldOrPropertyWithValue("status", BAD_REQUEST)
+			.hasMessageContaining("Provided municipality id '2281' does not match the composite key: '2260'");
+
+		verifyNoInteractions(repositoryMock, mapperMock, formVersionServiceMock);
+	}
+
+	// Replaces getFormWhenFormNotFound.
+	@Test
+	void getPublishedFormByUqKey_whenFormNotFound_throwsNotFound() {
+		final var formId = "2281_lop_sjukfranvaro";
+
+		when(repositoryMock.findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro"))
+			.thenReturn(Optional.empty());
+
+		assertThatThrownBy(() -> service.getPublishedFormByUqKey(MUNICIPALITY_ID, formId))
+			.isInstanceOf(Problem.class)
+			.hasFieldOrPropertyWithValue("status", NOT_FOUND)
+			.hasMessageContaining("Form with id '%s' not found".formatted(formId));
+
+		verify(repositoryMock).findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro");
+		verifyNoInteractions(mapperMock, formVersionServiceMock);
+	}
+
+	// Replaces getFormWhenNoPublishedVersion.
+	@Test
+	void getPublishedFormByUqKey_whenNoPublishedVersion() {
+		final var formId = "2281_lop_sjukfranvaro";
+		final var entityId = UUID.randomUUID().toString();
+		final var entity = createFormEntity(entityId);
+		final var problem = Problem.valueOf(NOT_FOUND, "No published version found");
+
+		when(repositoryMock.findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro"))
+			.thenReturn(Optional.of(entity));
+		when(formVersionServiceMock.getPublishedFormVersion(MUNICIPALITY_ID, entityId))
+			.thenThrow(problem);
+
+		assertThatThrownBy(() -> service.getPublishedFormByUqKey(MUNICIPALITY_ID, formId))
+			.isSameAs(problem);
+
+		verify(repositoryMock).findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro");
+		verify(formVersionServiceMock).getPublishedFormVersion(MUNICIPALITY_ID, entityId);
+		verifyNoInteractions(mapperMock);
 	}
 
 }
