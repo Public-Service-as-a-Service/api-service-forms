@@ -98,7 +98,7 @@ class FormResourceTest {
 				.withId(FORM_VERSION_ID)
 				.withJsonSchema("{\"type\":\"object\"}")
 				.withUiSchema("{\"ui:order\":[]}"));
-		when(formServiceMock.getPublishedFormByUqKey(MUNICIPALITY_ID, FORM_COMP_KEY)).thenReturn(form);
+		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY)).thenReturn(form);
 
 		final var response = webTestClient.get()
 			.uri(PATH + "/{formCompKey}", MUNICIPALITY_ID, FORM_COMP_KEY)
@@ -113,13 +113,13 @@ class FormResourceTest {
 		assertThat(response.getVersion().getId()).isEqualTo(FORM_VERSION_ID);
 		assertThat(response.getVersion().getJsonSchema()).isEqualTo("{\"type\":\"object\"}");
 		assertThat(response.getVersion().getUiSchema()).isEqualTo("{\"ui:order\":[]}");
-		verify(formServiceMock).getPublishedFormByUqKey(MUNICIPALITY_ID, FORM_COMP_KEY);
+		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY);
 	}
 
 	@Test
 	void getPublishedFormWhenMunicipalityIdMismatch() {
 		final var detail = "Provided municipality id '%s' does not match the composite key: '1984'".formatted(MUNICIPALITY_ID);
-		when(formServiceMock.getPublishedFormByUqKey(MUNICIPALITY_ID, "1984_lop_sjukanmalan"))
+		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, "1984_lop_sjukanmalan"))
 			.thenThrow(Problem.valueOf(BAD_REQUEST, detail));
 
 		webTestClient.get()
@@ -130,13 +130,13 @@ class FormResourceTest {
 			.jsonPath("$.status").isEqualTo(400)
 			.jsonPath("$.detail").isEqualTo(detail);
 
-		verify(formServiceMock).getPublishedFormByUqKey(MUNICIPALITY_ID, "1984_lop_sjukanmalan");
+		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, "1984_lop_sjukanmalan");
 	}
 
 	@Test
 	void getPublishedFormWhenFormNotFound() {
 		final var detail = "Form with id '%s' not found".formatted(FORM_COMP_KEY);
-		when(formServiceMock.getPublishedFormByUqKey(MUNICIPALITY_ID, FORM_COMP_KEY))
+		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY))
 			.thenThrow(Problem.valueOf(NOT_FOUND, detail));
 
 		webTestClient.get()
@@ -147,13 +147,13 @@ class FormResourceTest {
 			.jsonPath("$.status").isEqualTo(404)
 			.jsonPath("$.detail").isEqualTo(detail);
 
-		verify(formServiceMock).getPublishedFormByUqKey(MUNICIPALITY_ID, FORM_COMP_KEY);
+		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY);
 	}
 
 	@Test
 	void getPublishedFormWhenNoPublishedVersion() {
 		final var detail = "No published version found for form with id '%s' and municipalityId '%s'".formatted(FORM_ID, MUNICIPALITY_ID);
-		when(formServiceMock.getPublishedFormByUqKey(MUNICIPALITY_ID, FORM_COMP_KEY))
+		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY))
 			.thenThrow(Problem.valueOf(NOT_FOUND, detail));
 
 		webTestClient.get()
@@ -164,14 +164,14 @@ class FormResourceTest {
 			.jsonPath("$.status").isEqualTo(404)
 			.jsonPath("$.detail").isEqualTo(detail);
 
-		verify(formServiceMock).getPublishedFormByUqKey(MUNICIPALITY_ID, FORM_COMP_KEY);
+		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY);
 	}
 
 	@Test
 	void getPublishedFormWhenInvalidFormat() {
 		final var invalidKey = "invalid-key";
 		final var detail = "Invalid composite key format: '%s'".formatted(invalidKey);
-		when(formServiceMock.getPublishedFormByUqKey(MUNICIPALITY_ID, invalidKey))
+		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, invalidKey))
 			.thenThrow(Problem.valueOf(BAD_REQUEST, detail));
 
 		webTestClient.get()
@@ -182,6 +182,6 @@ class FormResourceTest {
 			.jsonPath("$.status").isEqualTo(400)
 			.jsonPath("$.detail").isEqualTo(detail);
 
-		verify(formServiceMock).getPublishedFormByUqKey(MUNICIPALITY_ID, invalidKey);
+		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, invalidKey);
 	}
 }

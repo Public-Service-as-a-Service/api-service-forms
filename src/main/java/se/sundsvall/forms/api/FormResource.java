@@ -59,6 +59,6 @@ class FormResource {
 		@Parameter(name = "municipalityId", description = "Municipality ID", example = "2281") @ValidMunicipalityId @PathVariable final String municipalityId,
 		@Parameter(name = "formCompKey", description = "Form Composite Key", example = "2281_lop_sjukanmalan") @PathVariable final String formCompKey) {
 
-		return ok(formService.getPublishedFormByUqKey(municipalityId, formCompKey));
+		return ok(formService.getPublishedForm(municipalityId, formCompKey));
 	}
 }

@@ -33,17 +33,7 @@ public class FormService {
 	}
 
 	@Transactional(readOnly = true)
-	public FormWithVersionResponse getPublishedForm(final String municipalityId, final String formId) {
-
-		final var entity = repository.findByIdAndMunicipalityId(formId, municipalityId)
-			.orElseThrow(() -> Problem.valueOf(NOT_FOUND,
-				"No form found with id '%s' and municipalityId '%s'".formatted(formId, municipalityId)));
-
-		return mapper.toFormWithVersionResponse(entity, formVersionService.getPublishedFormVersion(municipalityId, formId));
-	}
-
-	@Transactional(readOnly = true)
-	public FormWithVersionResponse getPublishedFormByUqKey(final String municipalityId, final String formCompKey) {
+	public FormWithVersionResponse getPublishedForm(final String municipalityId, final String formCompKey) {
 		final var compositeKey = FormCompositeKey.parse(formCompKey);
 
 		if (!Objects.equals(municipalityId, compositeKey.municipalityId())) {
