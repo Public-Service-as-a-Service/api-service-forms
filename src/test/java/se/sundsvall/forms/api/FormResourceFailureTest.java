@@ -17,17 +17,15 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
- * Tests for {@link FormResource} with invalid municipality ID and form ID.
+ * Tests for {@link FormResource} with invalid municipality ID.
  */
-
 @SpringBootTest(classes = Application.class, webEnvironment = RANDOM_PORT)
 @ActiveProfiles("junit")
 @AutoConfigureWebTestClient
 class FormResourceFailureTest {
 
-	private static final String MUNICIPALITY_ID = "2281";
 	private static final String INVALID_MUNICIPALITY_ID = "invalid";
-	private static final String INVALID_FORM_ID = "invalid";
+	private static final String FORM_COMP_KEY = "2281_lop_sjukanmalan";
 	private static final String PATH = "/{municipalityId}/forms/published";
 
 	@MockitoBean
@@ -59,9 +57,9 @@ class FormResourceFailureTest {
 	}
 
 	@Test
-	void getFormWithInvalidFormId() {
+	void getPublishedFormWithInvalidMunicipalityId() {
 		final var response = webTestClient.get()
-			.uri(PATH + "/{formId}", MUNICIPALITY_ID, INVALID_FORM_ID)
+			.uri(PATH + "/{formCompKey}", INVALID_MUNICIPALITY_ID, FORM_COMP_KEY)
 			.exchange()
 			.expectStatus().isBadRequest()
 			.expectBody(ConstraintViolationProblem.class)
@@ -70,30 +68,8 @@ class FormResourceFailureTest {
 
 		assertThat(response).isNotNull();
 		assertThat(response.getViolations()).hasSize(1).satisfiesExactly(violation -> {
-			assertThat(violation.field()).isEqualTo("getPublishedForm.formId");
-			assertThat(violation.message()).isEqualTo("not a valid UUID");
+			assertThat(violation.field()).isEqualTo("getPublishedForm.municipalityId");
+			assertThat(violation.message()).isEqualTo("not a valid municipality ID");
 		});
-	}
-
-	@Test
-	void getFormWithInvalidMunicipalityIdAndFormId() {
-		final var response = webTestClient.get()
-			.uri(PATH + "/{formId}", INVALID_MUNICIPALITY_ID, INVALID_FORM_ID)
-			.exchange()
-			.expectStatus().isBadRequest()
-			.expectBody(ConstraintViolationProblem.class)
-			.returnResult()
-			.getResponseBody();
-
-		assertThat(response).isNotNull();
-		assertThat(response.getViolations()).hasSize(2).satisfiesExactlyInAnyOrder(
-			violation -> {
-				assertThat(violation.field()).isEqualTo("getPublishedForm.municipalityId");
-				assertThat(violation.message()).isEqualTo("not a valid municipality ID");
-			},
-			violation -> {
-				assertThat(violation.field()).isEqualTo("getPublishedForm.formId");
-				assertThat(violation.message()).isEqualTo("not a valid UUID");
-			});
 	}
 }

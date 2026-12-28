@@ -22,10 +22,11 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 /**
- * Tests for {@link FormResource} with successful calls and not found responses.
+ * Tests for {@link FormResource} with successful calls, bad request and not found responses.
  */
 @SpringBootTest(classes = Application.class, webEnvironment = RANDOM_PORT)
 @ActiveProfiles("junit")
@@ -34,6 +35,7 @@ class FormResourceTest {
 
 	private static final String MUNICIPALITY_ID = "2281";
 	private static final String FORM_ID = "7d3f6e1a-1b2c-4d5e-8f90-123456789001";
+	private static final String FORM_COMP_KEY = "2281_lop_sjukanmalan";
 	private static final String FORM_VERSION_ID = "1c8f38a6-b492-4037-b7dc-de5bc6c629f0";
 	private static final String PATH = "/{municipalityId}/forms/published";
 
@@ -96,10 +98,10 @@ class FormResourceTest {
 				.withId(FORM_VERSION_ID)
 				.withJsonSchema("{\"type\":\"object\"}")
 				.withUiSchema("{\"ui:order\":[]}"));
-		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, FORM_ID)).thenReturn(form);
+		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY)).thenReturn(form);
 
 		final var response = webTestClient.get()
-			.uri(PATH + "/{formId}", MUNICIPALITY_ID, FORM_ID)
+			.uri(PATH + "/{formCompKey}", MUNICIPALITY_ID, FORM_COMP_KEY)
 			.exchange()
 			.expectStatus().isOk()
 			.expectBody(FormWithVersionResponse.class)
@@ -111,38 +113,75 @@ class FormResourceTest {
 		assertThat(response.getVersion().getId()).isEqualTo(FORM_VERSION_ID);
 		assertThat(response.getVersion().getJsonSchema()).isEqualTo("{\"type\":\"object\"}");
 		assertThat(response.getVersion().getUiSchema()).isEqualTo("{\"ui:order\":[]}");
-		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, FORM_ID);
+		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY);
+	}
+
+	@Test
+	void getPublishedFormWhenMunicipalityIdMismatch() {
+		final var detail = "Provided municipality id '%s' does not match the composite key: '1984'".formatted(MUNICIPALITY_ID);
+		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, "1984_lop_sjukanmalan"))
+			.thenThrow(Problem.valueOf(BAD_REQUEST, detail));
+
+		webTestClient.get()
+			.uri(PATH + "/{formCompKey}", MUNICIPALITY_ID, "1984_lop_sjukanmalan")
+			.exchange()
+			.expectStatus().isBadRequest()
+			.expectBody()
+			.jsonPath("$.status").isEqualTo(400)
+			.jsonPath("$.detail").isEqualTo(detail);
+
+		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, "1984_lop_sjukanmalan");
 	}
 
 	@Test
 	void getPublishedFormWhenFormNotFound() {
-		final var detail = "No form found with id '%s' and municipalityId '%s'".formatted(FORM_ID, MUNICIPALITY_ID);
-		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, FORM_ID)).thenThrow(Problem.valueOf(NOT_FOUND, detail));
+		final var detail = "Form with id '%s' not found".formatted(FORM_COMP_KEY);
+		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY))
+			.thenThrow(Problem.valueOf(NOT_FOUND, detail));
 
 		webTestClient.get()
-			.uri(PATH + "/{formId}", MUNICIPALITY_ID, FORM_ID)
+			.uri(PATH + "/{formCompKey}", MUNICIPALITY_ID, FORM_COMP_KEY)
 			.exchange()
 			.expectStatus().isNotFound()
 			.expectBody()
 			.jsonPath("$.status").isEqualTo(404)
 			.jsonPath("$.detail").isEqualTo(detail);
 
-		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, FORM_ID);
+		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY);
 	}
 
 	@Test
 	void getPublishedFormWhenNoPublishedVersion() {
 		final var detail = "No published version found for form with id '%s' and municipalityId '%s'".formatted(FORM_ID, MUNICIPALITY_ID);
-		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, FORM_ID)).thenThrow(Problem.valueOf(NOT_FOUND, detail));
+		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY))
+			.thenThrow(Problem.valueOf(NOT_FOUND, detail));
 
 		webTestClient.get()
-			.uri(PATH + "/{formId}", MUNICIPALITY_ID, FORM_ID)
+			.uri(PATH + "/{formCompKey}", MUNICIPALITY_ID, FORM_COMP_KEY)
 			.exchange()
 			.expectStatus().isNotFound()
 			.expectBody()
 			.jsonPath("$.status").isEqualTo(404)
 			.jsonPath("$.detail").isEqualTo(detail);
 
-		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, FORM_ID);
+		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, FORM_COMP_KEY);
+	}
+
+	@Test
+	void getPublishedFormWhenInvalidFormat() {
+		final var invalidKey = "invalid-key";
+		final var detail = "Invalid composite key format: '%s'".formatted(invalidKey);
+		when(formServiceMock.getPublishedForm(MUNICIPALITY_ID, invalidKey))
+			.thenThrow(Problem.valueOf(BAD_REQUEST, detail));
+
+		webTestClient.get()
+			.uri(PATH + "/{formCompKey}", MUNICIPALITY_ID, invalidKey)
+			.exchange()
+			.expectStatus().isBadRequest()
+			.expectBody()
+			.jsonPath("$.status").isEqualTo(400)
+			.jsonPath("$.detail").isEqualTo(detail);
+
+		verify(formServiceMock).getPublishedForm(MUNICIPALITY_ID, invalidKey);
 	}
 }

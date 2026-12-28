@@ -33,18 +33,8 @@ public class FormService {
 	}
 
 	@Transactional(readOnly = true)
-	public FormWithVersionResponse getPublishedForm(final String municipalityId, final String formId) {
-
-		final var entity = repository.findByIdAndMunicipalityId(formId, municipalityId)
-			.orElseThrow(() -> Problem.valueOf(NOT_FOUND,
-				"No form found with id '%s' and municipalityId '%s'".formatted(formId, municipalityId)));
-
-		return mapper.toFormWithVersionResponse(entity, formVersionService.getPublishedFormVersion(municipalityId, formId));
-	}
-
-	@Transactional(readOnly = true)
-	public FormWithVersionResponse getPublishedFormByUqKey(final String municipalityId, final String formId) {
-		final var compositeKey = FormCompositeKey.parse(formId);
+	public FormWithVersionResponse getPublishedForm(final String municipalityId, final String formCompKey) {
+		final var compositeKey = FormCompositeKey.parse(formCompKey);
 
 		if (!Objects.equals(municipalityId, compositeKey.municipalityId())) {
 			throw Problem.valueOf(BAD_REQUEST, "Provided municipality id '%s' does not match the composite key: '%s'".formatted(municipalityId, compositeKey.municipalityId()));
@@ -54,9 +44,11 @@ public class FormService {
 			compositeKey.municipalityId(),
 			compositeKey.owner(),
 			compositeKey.formKey())
-			.orElseThrow(() -> Problem.valueOf(NOT_FOUND, "Form with id '%s' not found".formatted(formId)));
+			.orElseThrow(() -> Problem.valueOf(NOT_FOUND, "Form with Composite Key '%s' not found".formatted(formCompKey)));
 
-		final var publishedVer = formVersionService.getPublishedFormVersion(municipalityId, entity.getId());
+		final var publishedVer = formVersionService.getPublishedFormVersion(municipalityId, entity.getId())
+			.orElseThrow(() -> Problem.valueOf(NOT_FOUND,
+				"No published version found for form with key '%s'".formatted(formCompKey)));
 		return mapper.toFormWithVersionResponse(entity, publishedVer);
 	}
 }

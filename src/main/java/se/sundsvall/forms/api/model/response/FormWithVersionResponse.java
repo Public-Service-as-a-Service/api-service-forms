@@ -21,7 +21,7 @@ public class FormWithVersionResponse {
 	@Schema(description = "Description of the form purpose", examples = "Form for reporting sick leave", accessMode = READ_ONLY)
 	private String description;
 
-	@Schema(description = "Owner of the form", examples = "Lön och pension", accessMode = READ_ONLY)
+	@Schema(description = "Owner of the form", examples = "lop", accessMode = READ_ONLY)
 	private String owner;
 
 	@Schema(description = "User role the form belongs to", examples = "MANAGER", accessMode = READ_ONLY)
