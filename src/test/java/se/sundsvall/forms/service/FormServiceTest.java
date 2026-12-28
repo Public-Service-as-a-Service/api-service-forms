@@ -216,7 +216,7 @@ class FormServiceTest {
 		assertThatThrownBy(() -> service.getPublishedFormByUqKey(MUNICIPALITY_ID, formId))
 			.isInstanceOf(Problem.class)
 			.hasFieldOrPropertyWithValue("status", NOT_FOUND)
-			.hasMessageContaining("Form with id '%s' not found".formatted(formId));
+			.hasMessageContaining("Form with Composite Key '%s' not found".formatted(formId));
 
 		verify(repositoryMock).findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro");
 		verifyNoInteractions(mapperMock, formVersionServiceMock);

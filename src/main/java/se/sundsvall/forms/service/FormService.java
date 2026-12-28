@@ -43,8 +43,8 @@ public class FormService {
 	}
 
 	@Transactional(readOnly = true)
-	public FormWithVersionResponse getPublishedFormByUqKey(final String municipalityId, final String formId) {
-		final var compositeKey = FormCompositeKey.parse(formId);
+	public FormWithVersionResponse getPublishedFormByUqKey(final String municipalityId, final String formCompKey) {
+		final var compositeKey = FormCompositeKey.parse(formCompKey);
 
 		if (!Objects.equals(municipalityId, compositeKey.municipalityId())) {
 			throw Problem.valueOf(BAD_REQUEST, "Provided municipality id '%s' does not match the composite key: '%s'".formatted(municipalityId, compositeKey.municipalityId()));
@@ -54,7 +54,7 @@ public class FormService {
 			compositeKey.municipalityId(),
 			compositeKey.owner(),
 			compositeKey.formKey())
-			.orElseThrow(() -> Problem.valueOf(NOT_FOUND, "Form with id '%s' not found".formatted(formId)));
+			.orElseThrow(() -> Problem.valueOf(NOT_FOUND, "Form with Composite Key '%s' not found".formatted(formCompKey)));
 
 		final var publishedVer = formVersionService.getPublishedFormVersion(municipalityId, entity.getId());
 		return mapper.toFormWithVersionResponse(entity, publishedVer);

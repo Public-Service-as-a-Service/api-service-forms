@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import se.sundsvall.dept44.common.validators.annotation.ValidMunicipalityId;
-import se.sundsvall.dept44.common.validators.annotation.ValidUuid;
 import se.sundsvall.dept44.problem.Problem;
 import se.sundsvall.dept44.problem.violations.ConstraintViolationProblem;
 import se.sundsvall.forms.api.model.response.FormWithVersionResponse;
@@ -55,11 +54,11 @@ class FormResource {
 	@Operation(summary = "Get published form", description = "Returns a form with its published version, including JSON schema and UI schema", responses = {
 		@ApiResponse(responseCode = "404", description = "Form not found, or form has no published version", content = @Content(mediaType = APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = Problem.class)))
 	})
-	@GetMapping(value = "/published/{formId}", produces = APPLICATION_JSON_VALUE)
+	@GetMapping(value = "/published/{formCompKey}", produces = APPLICATION_JSON_VALUE)
 	ResponseEntity<FormWithVersionResponse> getPublishedForm(
 		@Parameter(name = "municipalityId", description = "Municipality ID", example = "2281") @ValidMunicipalityId @PathVariable final String municipalityId,
-		@Parameter(name = "formId", description = "Form ID", example = "7d3f6e1a-1b2c-4d5e-8f90-123456789001") @ValidUuid @PathVariable final String formId) {
+		@Parameter(name = "formCompKey", description = "Form Composite Key", example = "2281_lop_sjukanmalan") @PathVariable final String formCompKey) {
 
-		return ok(formService.getPublishedForm(municipalityId, formId));
+		return ok(formService.getPublishedFormByUqKey(municipalityId, formCompKey));
 	}
 }

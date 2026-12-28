@@ -36,18 +36,18 @@ public record FormCompositeKey(String municipalityId, String owner, String formK
 	/**
 	 * Parses a raw form key string on the format {@code {municipalityId}_{owner}_{formKey}}.
 	 *
-	 * @param  rawId            the raw composite key string to parse
+	 * @param  rawCompKey       the raw composite key string to parse
 	 * @return                  a validated and normalized {@link FormCompositeKey}
 	 * @throws ThrowableProblem with status {@code 400 Bad Request} if the format or any part is invalid
 	 */
-	public static FormCompositeKey parse(final String rawId) {
-		if (rawId == null || rawId.isBlank()) {
-			throw invalidId("FormId must not be blank");
+	public static FormCompositeKey parse(final String rawCompKey) {
+		if (rawCompKey == null || rawCompKey.isBlank()) {
+			throw invalidId("Form Composite Key must not be blank");
 		}
 
-		final var parts = rawId.split(SEPARATOR, 3);
+		final var parts = rawCompKey.split(SEPARATOR, 3);
 		if (parts.length != 3) {
-			throw invalidId("Form id '%s' must follow the format {municipalityId}_{owner}_{formKey}".formatted(rawId));
+			throw invalidId("Form id '%s' must follow the format {municipalityId}_{owner}_{formKey}".formatted(rawCompKey));
 		}
 
 		return new FormCompositeKey(parts[0], parts[1], parts[2]);
