@@ -11,15 +11,15 @@ SET
   "required": ["fornamn", "efternamn"],
   "properties": {
     "fornamn":     { "type": "string", "title": "Förnamn", "minLength": 1 },
-    "efternamn":   { "type": "string", "title": "Efternamn", "minLength": 1 }
+    "efternamn":   { "type": "string", "title": "Efternamn", "minLength": 1 },
     "intygande":   { "type": "boolean", "title": "Jag intygar att uppgifterna stämmer" }
   }
 }';
 SET
 @ui_schema = '{
-  "ui:order": ["fornamn", "efternamn", "intygande"],
-  "epost": { "ui:placeholder": "namn@exempel.se" },
-  "beskrivning": { "ui:widget": "textarea" }
+  "ui:order": ["fornamn", "efternamn", "intygande", "*"],
+  "fornamn": { "ui:placeholder": "Förnamn" },
+  "efternamn": { "ui:placeholder": "Efternamn" }
 }';
 SET
 @json_schema_draft = '{
@@ -55,10 +55,10 @@ INSERT
     VALUES(
         '5eed0000-0000-4000-8000-000000000001',
         @municipality_id,
-        'test-lop-publicerad',
+        'test_publicerad',
         'LoP testformulär',
         'Fall 1: en publicerad version',
-        'testdata',
+        'lop',
         'EMPLOYEE',
         'LOP',
         'TEST',
@@ -67,10 +67,10 @@ INSERT
     (
         '5eed0000-0000-4000-8000-000000000002',
         @municipality_id,
-        'test-lop-publicerad-och-utkast',
-        'LoP testformulär med utkast',
+        'test_publicerad_och_utkast',
+        'LoP testformulär med ett utkast',
         'Fall 2: publicerad version + utkast',
-        'testdata',
+        'lop',
         'MANAGER',
         'LOP',
         'TEST',
@@ -79,21 +79,32 @@ INSERT
     (
         '5eed0000-0000-4000-8000-000000000003',
         @municipality_id,
-        'test-lop-bara-utkast',
+        'test_bara_utkast',
         'LoP testformulär bara utkast',
         'Fall 3: bara utkast, ska ge 404',
-        'testdata',
+        'lop',
         'EMPLOYEE',
         'LOP',
         'TEST',
         NOW(6)
     ) ON
     DUPLICATE KEY UPDATE
-        name =
-    VALUES(name),
-    description =
+        municipality_id =
+    VALUES(municipality_id),
+    form_key =
+VALUES(form_key),
+name =
+VALUES(name),
+description =
 VALUES(description),
-target_role = VALUE(target_role);
+owner =
+VALUES(owner),
+target_role =
+VALUES(target_role),
+target_namespace =
+VALUES(target_namespace),
+target_case_type =
+VALUES(target_case_type);
 
 -- ------------------
 -- FORM VERSIONS ---
@@ -151,9 +162,13 @@ INSERT
         NULL
     ) ON
     DUPLICATE KEY UPDATE
-        status =
-    VALUES(status),
-    json_schema =
+        form_id =
+    VALUES(form_id),
+    version =
+VALUES(version),
+status =
+VALUES(status),
+json_schema =
 VALUES(json_schema),
 ui_schema =
 VALUES(ui_schema),
