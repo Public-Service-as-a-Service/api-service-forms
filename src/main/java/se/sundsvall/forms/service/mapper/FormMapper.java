@@ -29,7 +29,7 @@ public class FormMapper {
 
 		return ofNullable(formEntity)
 			.map(entity -> FormResponse.create()
-				.withId(toReadableId(formEntity))
+				.withId(toFormCompositeKey(formEntity))
 				.withFormKey(formEntity.getFormKey())
 				.withName(formEntity.getName())
 				.withDescription(formEntity.getDescription())
@@ -51,7 +51,7 @@ public class FormMapper {
 	public FormWithVersionResponse toFormWithVersionResponse(final FormEntity formEntity, final FormVersionResponse formVersionResponse) {
 		return ofNullable(formEntity)
 			.map(entity -> FormWithVersionResponse.create()
-				.withId(toReadableId(formEntity))
+				.withId(toFormCompositeKey(formEntity))
 				.withFormKey(formEntity.getFormKey())
 				.withName(formEntity.getName())
 				.withDescription(formEntity.getDescription())
@@ -82,7 +82,7 @@ public class FormMapper {
 			.orElse(null);
 	}
 
-	private static String toReadableId(final FormEntity formEntity) {
+	private static String toFormCompositeKey(final FormEntity formEntity) {
 		if (formEntity.getMunicipalityId() == null || formEntity.getOwner() == null || formEntity.getFormKey() == null) {
 			return null;
 		}
