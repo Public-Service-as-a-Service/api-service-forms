@@ -29,7 +29,7 @@ class FormMapperTest {
 		final var result = FORM_MAPPER.toFormResponse(formEntity);
 
 		assertThat(result).isNotNull();
-		assertThat(result.getId()).isEqualTo("2281_lop_sjukfranvaro");
+		assertThat(result.getFormCompKey()).isEqualTo("2281_lop_sjukfranvaro");
 		assertThat(result.getFormKey()).isEqualTo("sjukfranvaro");
 		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		assertThat(result.getDescription()).isEqualTo("description");
@@ -47,7 +47,7 @@ class FormMapperTest {
 
 		final var result = FORM_MAPPER.toFormResponse(formEntity);
 
-		assertThat(result.getId()).isEqualTo("2281_lop_sjukfranvaro");
+		assertThat(result.getFormCompKey()).isEqualTo("2281_lop_sjukfranvaro");
 	}
 
 	@ParameterizedTest
@@ -57,7 +57,7 @@ class FormMapperTest {
 		final var result = FORM_MAPPER.toFormResponse(formEntity);
 
 		assertThat(result).isNotNull();
-		assertThat(result.getId()).isNull();
+		assertThat(result.getFormCompKey()).isNull();
 	}
 
 	@Test
@@ -73,8 +73,8 @@ class FormMapperTest {
 		final var result = FORM_MAPPER.toFormResponseList(formEntities);
 
 		assertThat(result).hasSize(2);
-		assertThat(result.getFirst().getId()).isEqualTo("2281_lop_sjukfranvaro");
-		assertThat(result.getLast().getId()).isEqualTo("2281_lop_semester");
+		assertThat(result.getFirst().getFormCompKey()).isEqualTo("2281_lop_sjukfranvaro");
+		assertThat(result.getLast().getFormCompKey()).isEqualTo("2281_lop_semester");
 	}
 
 	@Test
@@ -129,7 +129,7 @@ class FormMapperTest {
 		final var result = FORM_MAPPER.toFormWithVersionResponse(formEntity, version);
 
 		assertThat(result).isNotNull();
-		assertThat(result.getId()).isEqualTo("2281_lop_sjukfranvaro");
+		assertThat(result.getFormCompKey()).isEqualTo("2281_lop_sjukfranvaro");
 		assertThat(result.getFormKey()).isEqualTo("sjukfranvaro");
 		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		assertThat(result.getDescription()).isEqualTo("description");
@@ -148,7 +148,7 @@ class FormMapperTest {
 		final var result = FORM_MAPPER.toFormWithVersionResponse(formEntity, FormVersionResponse.create());
 
 		assertThat(result).isNotNull();
-		assertThat(result.getId()).isNull();
+		assertThat(result.getFormCompKey()).isNull();
 	}
 
 	@Test
@@ -204,7 +204,7 @@ class FormMapperTest {
 		final var result = FORM_MAPPER.toListFormsResponse(List.of(createFormEntity("sjukfranvaro")));
 
 		assertThat(result.getForms()).hasSize(1).first().satisfies(form -> {
-			assertThat(form.getId()).isEqualTo("2281_lop_sjukfranvaro");
+			assertThat(form.getFormCompKey()).isEqualTo("2281_lop_sjukfranvaro");
 			assertThat(form.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		});
 	}

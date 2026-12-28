@@ -46,7 +46,7 @@ class FormResponseTest {
 	@Test
 	void builderPattern() {
 		final var response = FormResponse.create()
-			.withId(ID)
+			.withFormCompKey(ID)
 			.withFormKey(FORM_KEY)
 			.withName(NAME)
 			.withDescription(DESCRIPTION)
@@ -62,7 +62,7 @@ class FormResponseTest {
 	@Test
 	void settersAndGetters() {
 		final var response = new FormResponse();
-		response.setId(ID);
+		response.setFormCompKey(ID);
 		response.setFormKey(FORM_KEY);
 		response.setName(NAME);
 		response.setDescription(DESCRIPTION);
@@ -76,7 +76,7 @@ class FormResponseTest {
 	}
 
 	private static void assertFormResponse(final FormResponse response) {
-		assertThat(response.getId()).isEqualTo(ID);
+		assertThat(response.getFormCompKey()).isEqualTo(ID);
 		assertThat(response.getFormKey()).isEqualTo(FORM_KEY);
 		assertThat(response.getName()).isEqualTo(NAME);
 		assertThat(response.getDescription()).isEqualTo(DESCRIPTION);

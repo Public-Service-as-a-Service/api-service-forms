@@ -47,7 +47,7 @@ class FormWithVersionResponseTest {
 	@Test
 	void builderPattern() {
 		final var response = FormWithVersionResponse.create()
-			.withId(ID)
+			.withFormCompKey(ID)
 			.withFormKey(FORM_KEY)
 			.withName(NAME)
 			.withDescription(DESCRIPTION)
@@ -64,7 +64,7 @@ class FormWithVersionResponseTest {
 	@Test
 	void settersAndGetters() {
 		final var response = new FormWithVersionResponse();
-		response.setId(ID);
+		response.setFormCompKey(ID);
 		response.setFormKey(FORM_KEY);
 		response.setName(NAME);
 		response.setDescription(DESCRIPTION);
@@ -79,7 +79,7 @@ class FormWithVersionResponseTest {
 	}
 
 	private static void assertFormWithVersionResponse(final FormWithVersionResponse response) {
-		assertThat(response.getId()).isEqualTo(ID);
+		assertThat(response.getFormCompKey()).isEqualTo(ID);
 		assertThat(response.getFormKey()).isEqualTo(FORM_KEY);
 		assertThat(response.getName()).isEqualTo(NAME);
 		assertThat(response.getDescription()).isEqualTo(DESCRIPTION);

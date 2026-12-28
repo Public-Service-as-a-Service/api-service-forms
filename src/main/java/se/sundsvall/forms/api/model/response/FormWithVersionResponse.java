@@ -9,8 +9,8 @@ import static io.swagger.v3.oas.annotations.media.Schema.AccessMode.READ_ONLY;
 @Schema(description = "Form model with its published version", accessMode = READ_ONLY)
 public class FormWithVersionResponse {
 
-	@Schema(description = "Unique composite key of the form, on the format {municipalityId}_{owner}_{formKey}", examples = "2281_lop_sjukfranvaro", accessMode = READ_ONLY)
-	private String id;
+	@Schema(description = "Form composite key on the format {municipalityId}_{owner}_{formKey}", examples = "2281_lop_sjukfranvaro", accessMode = READ_ONLY)
+	private String formCompKey;
 
 	@Schema(description = "Unique key of the form within the municipality", examples = "sjukfranvaro", accessMode = READ_ONLY)
 	private String formKey;
@@ -43,16 +43,16 @@ public class FormWithVersionResponse {
 		return new FormWithVersionResponse();
 	}
 
-	public String getId() {
-		return id;
+	public String getFormCompKey() {
+		return formCompKey;
 	}
 
-	public void setId(String id) {
-		this.id = id;
+	public void setFormCompKey(String formCompKey) {
+		this.formCompKey = formCompKey;
 	}
 
-	public FormWithVersionResponse withId(String id) {
-		this.id = id;
+	public FormWithVersionResponse withFormCompKey(String formCompKey) {
+		this.formCompKey = formCompKey;
 		return this;
 	}
 
@@ -176,7 +176,7 @@ public class FormWithVersionResponse {
 	@Override
 	public String toString() {
 		return "FormWithVersionResponse{" +
-			"id='" + id + '\'' +
+			"formCompKey='" + formCompKey + '\'' +
 			", formKey='" + formKey + '\'' +
 			", name='" + name + '\'' +
 			", description='" + description + '\'' +
@@ -194,14 +194,14 @@ public class FormWithVersionResponse {
 		if (o == null || getClass() != o.getClass())
 			return false;
 		FormWithVersionResponse that = (FormWithVersionResponse) o;
-		return Objects.equals(id, that.id) && Objects.equals(formKey, that.formKey) && Objects.equals(name, that.name) && Objects.equals(description, that.description) && Objects.equals(owner, that.owner)
+		return Objects.equals(formCompKey, that.formCompKey) && Objects.equals(formKey, that.formKey) && Objects.equals(name, that.name) && Objects.equals(description, that.description) && Objects.equals(owner, that.owner)
 			&& Objects.equals(targetRole, that.targetRole) && Objects.equals(targetNamespace, that.targetNamespace) && Objects.equals(targetCaseType, that.targetCaseType)
 			&& Objects.equals(createdAt, that.createdAt) && Objects.equals(version, that.version);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, formKey, name, description, owner, targetRole, targetNamespace, targetCaseType, createdAt, version);
+		return Objects.hash(formCompKey, formKey, name, description, owner, targetRole, targetNamespace, targetCaseType, createdAt, version);
 	}
 
 }

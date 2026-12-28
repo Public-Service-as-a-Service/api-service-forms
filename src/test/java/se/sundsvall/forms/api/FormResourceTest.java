@@ -53,7 +53,7 @@ class FormResourceTest {
 	@Test
 	void getPublishedListForms() {
 		final var form = FormResponse.create()
-			.withId(FORM_ID)
+			.withFormCompKey(FORM_COMP_KEY)
 			.withName("Anmälan om sjukfrånvaro");
 		when(formServiceMock.getPublishedListForms(MUNICIPALITY_ID)).thenReturn(ListFormsResponse.create().withForms(List.of(form)));
 
@@ -67,7 +67,7 @@ class FormResourceTest {
 
 		assertThat(response).isNotNull();
 		assertThat(response.getForms()).hasSize(1).first().satisfies(result -> {
-			assertThat(result.getId()).isEqualTo(FORM_ID);
+			assertThat(result.getFormCompKey()).isEqualTo(FORM_COMP_KEY);
 			assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		});
 		verify(formServiceMock).getPublishedListForms(MUNICIPALITY_ID);
@@ -93,7 +93,7 @@ class FormResourceTest {
 	@Test
 	void getPublishedForm() {
 		final var form = FormWithVersionResponse.create()
-			.withId(FORM_ID)
+			.withFormCompKey(FORM_COMP_KEY)
 			.withVersion(FormVersionResponse.create()
 				.withId(FORM_VERSION_ID)
 				.withJsonSchema("{\"type\":\"object\"}")
@@ -109,7 +109,7 @@ class FormResourceTest {
 			.getResponseBody();
 
 		assertThat(response).isNotNull();
-		assertThat(response.getId()).isEqualTo(FORM_ID);
+		assertThat(response.getFormCompKey()).isEqualTo(FORM_COMP_KEY);
 		assertThat(response.getVersion().getId()).isEqualTo(FORM_VERSION_ID);
 		assertThat(response.getVersion().getJsonSchema()).isEqualTo("{\"type\":\"object\"}");
 		assertThat(response.getVersion().getUiSchema()).isEqualTo("{\"ui:order\":[]}");

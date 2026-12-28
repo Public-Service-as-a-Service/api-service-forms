@@ -82,15 +82,15 @@ class FormServiceTest {
 
 	private static FormEntity createFormEntity(final String id) {
 		return FormEntity.create()
-				.withId(id)
-				.withMunicipalityId(MUNICIPALITY_ID)
-				.withFormKey("sjukfranvaro")
-				.withName("Anmälan om sjukfrånvaro")
-				.withDescription("description")
-				.withOwner("LoP")
-				.withTargetNamespace("LOP")
-				.withTargetCaseType("SICK_LEAVE")
-				.withCreatedAt(FIXED_TIMESTAMP);
+			.withId(id)
+			.withMunicipalityId(MUNICIPALITY_ID)
+			.withFormKey("sjukfranvaro")
+			.withName("Anmälan om sjukfrånvaro")
+			.withDescription("description")
+			.withOwner("LoP")
+			.withTargetNamespace("LOP")
+			.withTargetCaseType("SICK_LEAVE")
+			.withCreatedAt(FIXED_TIMESTAMP);
 	}
 
 	@Test
@@ -99,21 +99,21 @@ class FormServiceTest {
 		final var entityId = UUID.randomUUID().toString();
 		final var entity = createFormEntity(entityId);
 		final var version = FormVersionResponse.create()
-				.withId(UUID.randomUUID().toString())
-				.withVersion(1)
-				.withStatus(PUBLISHED)
-				.withJsonSchema("{\"type\":\"object\"}")
-				.withUiSchema("{\"ui:order\":[]}");
+			.withId(UUID.randomUUID().toString())
+			.withVersion(1)
+			.withStatus(PUBLISHED)
+			.withJsonSchema("{\"type\":\"object\"}")
+			.withUiSchema("{\"ui:order\":[]}");
 
 		when(repositoryMock.findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro"))
-				.thenReturn(Optional.of(entity));
+			.thenReturn(Optional.of(entity));
 		when(formVersionServiceMock.getPublishedFormVersion(MUNICIPALITY_ID, entityId))
-				.thenReturn(Optional.of(version));
+			.thenReturn(Optional.of(version));
 
 		final var result = service.getPublishedForm(MUNICIPALITY_ID, formId);
 
 		assertThat(result).isNotNull();
-		assertThat(result.getId()).isEqualTo("2281_lop_sjukfranvaro");
+		assertThat(result.getFormCompKey()).isEqualTo("2281_lop_sjukfranvaro");
 		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		assertThat(result.getVersion()).isEqualTo(version);
 
@@ -125,8 +125,8 @@ class FormServiceTest {
 	@Test
 	void getPublishedForm_whenInvalidCompositeKeyFormat_throwsBadRequest() {
 		assertThatThrownBy(() -> service.getPublishedForm(MUNICIPALITY_ID, "invalid-id"))
-				.isInstanceOf(Problem.class)
-				.hasFieldOrPropertyWithValue("status", BAD_REQUEST);
+			.isInstanceOf(Problem.class)
+			.hasFieldOrPropertyWithValue("status", BAD_REQUEST);
 
 		verifyNoInteractions(repositoryMock, mapperMock, formVersionServiceMock);
 	}
@@ -136,9 +136,9 @@ class FormServiceTest {
 		final var formId = "2260_lop_sjukfranvaro";
 
 		assertThatThrownBy(() -> service.getPublishedForm(MUNICIPALITY_ID, formId))
-				.isInstanceOf(Problem.class)
-				.hasFieldOrPropertyWithValue("status", BAD_REQUEST)
-				.hasMessageContaining("Provided municipality id '2281' does not match the composite key: '2260'");
+			.isInstanceOf(Problem.class)
+			.hasFieldOrPropertyWithValue("status", BAD_REQUEST)
+			.hasMessageContaining("Provided municipality id '2281' does not match the composite key: '2260'");
 
 		verifyNoInteractions(repositoryMock, mapperMock, formVersionServiceMock);
 	}
@@ -148,12 +148,12 @@ class FormServiceTest {
 		final var formId = "2281_lop_sjukfranvaro";
 
 		when(repositoryMock.findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro"))
-				.thenReturn(Optional.empty());
+			.thenReturn(Optional.empty());
 
 		assertThatThrownBy(() -> service.getPublishedForm(MUNICIPALITY_ID, formId))
-				.isInstanceOf(Problem.class)
-				.hasFieldOrPropertyWithValue("status", NOT_FOUND)
-				.hasMessageContaining("Form with Composite Key '%s' not found".formatted(formId));
+			.isInstanceOf(Problem.class)
+			.hasFieldOrPropertyWithValue("status", NOT_FOUND)
+			.hasMessageContaining("Form with Composite Key '%s' not found".formatted(formId));
 
 		verify(repositoryMock).findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro");
 		verifyNoInteractions(mapperMock, formVersionServiceMock);
@@ -167,12 +167,12 @@ class FormServiceTest {
 		final var problem = Problem.valueOf(NOT_FOUND, "No published version found");
 
 		when(repositoryMock.findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro"))
-				.thenReturn(Optional.of(entity));
+			.thenReturn(Optional.of(entity));
 		when(formVersionServiceMock.getPublishedFormVersion(MUNICIPALITY_ID, entityId))
-				.thenThrow(problem);
+			.thenThrow(problem);
 
 		assertThatThrownBy(() -> service.getPublishedForm(MUNICIPALITY_ID, formId))
-				.isSameAs(problem);
+			.isSameAs(problem);
 
 		verify(repositoryMock).findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro");
 		verify(formVersionServiceMock).getPublishedFormVersion(MUNICIPALITY_ID, entityId);

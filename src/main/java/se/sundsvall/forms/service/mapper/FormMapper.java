@@ -29,7 +29,7 @@ public class FormMapper {
 
 		return ofNullable(formEntity)
 			.map(entity -> FormResponse.create()
-				.withId(toFormCompositeKey(formEntity))
+				.withFormCompKey(toFormCompositeKey(formEntity))
 				.withFormKey(formEntity.getFormKey())
 				.withName(formEntity.getName())
 				.withDescription(formEntity.getDescription())
@@ -51,7 +51,7 @@ public class FormMapper {
 	public FormWithVersionResponse toFormWithVersionResponse(final FormEntity formEntity, final FormVersionResponse formVersionResponse) {
 		return ofNullable(formEntity)
 			.map(entity -> FormWithVersionResponse.create()
-				.withId(toFormCompositeKey(formEntity))
+				.withFormCompKey(toFormCompositeKey(formEntity))
 				.withFormKey(formEntity.getFormKey())
 				.withName(formEntity.getName())
 				.withDescription(formEntity.getDescription())
