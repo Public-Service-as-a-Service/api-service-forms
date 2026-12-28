@@ -10,7 +10,6 @@ import org.mockito.Answers;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import se.sundsvall.dept44.problem.Problem;
 import se.sundsvall.forms.integration.db.model.FormEntity;
 import se.sundsvall.forms.integration.db.model.FormVersionEntity;
 import se.sundsvall.forms.integration.db.repository.FormVersionRepository;
@@ -18,9 +17,7 @@ import se.sundsvall.forms.service.mapper.FormVersionMapper;
 
 import static java.time.ZoneOffset.UTC;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.mockito.Mockito.*;
-import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static se.sundsvall.forms.integration.db.model.enums.FormVersionStatus.PUBLISHED;
 
 @ExtendWith(MockitoExtension.class)
@@ -65,7 +62,7 @@ public class FormVersionServiceTest {
 
 		final var result = service.getPublishedFormVersion(MUNICIPALITY_ID, formId);
 
-		assertThat(result).isNotNull().satisfies(response -> {
+		assertThat(result).isPresent().get().satisfies(response -> {
 			assertThat(response.getId()).isEqualTo(versionId);
 			assertThat(response.getVersion()).isEqualTo(1);
 			assertThat(response.getStatus()).isEqualTo(PUBLISHED);
@@ -86,10 +83,9 @@ public class FormVersionServiceTest {
 		when(repositoryMock.findByFormIdAndFormMunicipalityIdAndStatus(formId, MUNICIPALITY_ID, PUBLISHED))
 			.thenReturn(Optional.empty());
 
-		assertThatThrownBy(() -> service.getPublishedFormVersion(MUNICIPALITY_ID, formId))
-			.isInstanceOf(Problem.class)
-			.hasFieldOrPropertyWithValue("status", NOT_FOUND)
-			.hasMessageContaining("Not Found: No published version found for form with id '%s' and municipalityId '%s'".formatted(formId, MUNICIPALITY_ID));
+		final var result = service.getPublishedFormVersion(MUNICIPALITY_ID, formId);
+
+		assertThat(result).isEmpty();
 
 		verify(repositoryMock).findByFormIdAndFormMunicipalityIdAndStatus(formId, MUNICIPALITY_ID, PUBLISHED);
 		verifyNoInteractions(mapperMock);

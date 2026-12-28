@@ -93,7 +93,6 @@ class FormServiceTest {
 			.withCreatedAt(FIXED_TIMESTAMP);
 	}
 
-	// Replaces getForm().
 	@Test
 	void getPublishedForm() {
 		final var formId = "2281_LoP_sjukfranvaro";
@@ -109,7 +108,7 @@ class FormServiceTest {
 		when(repositoryMock.findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro"))
 			.thenReturn(Optional.of(entity));
 		when(formVersionServiceMock.getPublishedFormVersion(MUNICIPALITY_ID, entityId))
-			.thenReturn(version);
+			.thenReturn(Optional.of(version));
 
 		final var result = service.getPublishedForm(MUNICIPALITY_ID, formId);
 
@@ -124,10 +123,10 @@ class FormServiceTest {
 	}
 
 	@Test
-	void getPublishedForm_throwsBadRequest() {
+	void getPublishedForm_whenInvalidCompositeKeyFormat_throwsBadRequest() {
 		assertThatThrownBy(() -> service.getPublishedForm(MUNICIPALITY_ID, "invalid-id"))
 			.isInstanceOf(Problem.class)
-			.hasFieldOrPropertyWithValue("status", org.springframework.http.HttpStatus.BAD_REQUEST);
+			.hasFieldOrPropertyWithValue("status", BAD_REQUEST);
 
 		verifyNoInteractions(repositoryMock, mapperMock, formVersionServiceMock);
 	}
@@ -144,9 +143,8 @@ class FormServiceTest {
 		verifyNoInteractions(repositoryMock, mapperMock, formVersionServiceMock);
 	}
 
-	// Replaces getFormWhenFormNotFound.
 	@Test
-	void getPublishedFormByUqKey_whenFormNotFound_throwsNotFound() {
+	void getPublishedForm_whenFormNotFound_throwsNotFound() {
 		final var formId = "2281_lop_sjukfranvaro";
 
 		when(repositoryMock.findByMunicipalityIdAndOwnerAndFormKey(MUNICIPALITY_ID, "lop", "sjukfranvaro"))
@@ -161,9 +159,8 @@ class FormServiceTest {
 		verifyNoInteractions(mapperMock, formVersionServiceMock);
 	}
 
-	// Replaces getFormWhenNoPublishedVersion.
 	@Test
-	void getPublishedFormByUqKey_whenNoPublishedVersion() {
+	void getPublishedForm_whenNoPublishedVersion() {
 		final var formId = "2281_lop_sjukfranvaro";
 		final var entityId = UUID.randomUUID().toString();
 		final var entity = createFormEntity(entityId);

@@ -46,7 +46,9 @@ public class FormService {
 			compositeKey.formKey())
 			.orElseThrow(() -> Problem.valueOf(NOT_FOUND, "Form with Composite Key '%s' not found".formatted(formCompKey)));
 
-		final var publishedVer = formVersionService.getPublishedFormVersion(municipalityId, entity.getId());
+		final var publishedVer = formVersionService.getPublishedFormVersion(municipalityId, entity.getId())
+			.orElseThrow(() -> Problem.valueOf(NOT_FOUND,
+				"No published version found for form with key '%s'".formatted(formCompKey)));
 		return mapper.toFormWithVersionResponse(entity, publishedVer);
 	}
 }
