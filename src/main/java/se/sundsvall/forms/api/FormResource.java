@@ -57,7 +57,7 @@ class FormResource {
 	@GetMapping(value = "/published/{formCompKey}", produces = APPLICATION_JSON_VALUE)
 	ResponseEntity<FormWithVersionResponse> getPublishedForm(
 		@Parameter(name = "municipalityId", description = "Municipality ID", example = "2281") @ValidMunicipalityId @PathVariable final String municipalityId,
-		@Parameter(name = "formCompKey", description = "Form Composite Key ({municipalityId_{owner}_{formKey}", example = "2281_lop_sjukanmalan") @PathVariable final String formCompKey) {
+		@Parameter(name = "formCompKey", description = "Form Composite Key ({municipalityId}_{owner}_{formKey}", example = "2281_lop_sjukanmalan") @PathVariable final String formCompKey) {
 
 		return ok(formService.getPublishedForm(municipalityId, formCompKey));
 	}
