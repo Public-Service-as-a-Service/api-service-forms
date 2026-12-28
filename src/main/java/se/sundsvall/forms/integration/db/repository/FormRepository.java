@@ -15,7 +15,7 @@ import se.sundsvall.forms.integration.db.model.enums.FormVersionStatus;
 @Repository
 public interface FormRepository extends JpaRepository<FormEntity, String> {
 
-	Optional<FormEntity> findByMunicipalityIdAndFormKey(String municipalityId, String formKey);
+	Optional<FormEntity> findByMunicipalityIdAndOwnerAndFormKey(String municipalityId, String owner, String formKey);
 
 	Optional<FormEntity> findByIdAndMunicipalityId(String id, String municipalityId);
 
