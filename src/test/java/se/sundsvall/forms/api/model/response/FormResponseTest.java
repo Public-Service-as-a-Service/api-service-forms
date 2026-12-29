@@ -17,11 +17,11 @@ import static org.hamcrest.CoreMatchers.allOf;
 
 class FormResponseTest {
 
-	private static final String ID = "id";
+	private static final String ID = "2281_lop_sjukfranvaro";
 	private static final String FORM_KEY = "sjukfranvaro";
 	private static final String NAME = "Anmälan om sjukfrånvaro";
 	private static final String DESCRIPTION = "Form for reporting sick leave";
-	private static final String OWNER = "Lön och pension";
+	private static final String OWNER = "LoP";
 	private static final String TARGET_ROLE = "EMPLOYEE";
 	private static final String TARGET_NAMESPACE = "LOP";
 	private static final String TARGET_CASE_TYPE = "SICK_LEAVE";
@@ -46,7 +46,7 @@ class FormResponseTest {
 	@Test
 	void builderPattern() {
 		final var response = FormResponse.create()
-			.withId(ID)
+			.withFormCompKey(ID)
 			.withFormKey(FORM_KEY)
 			.withName(NAME)
 			.withDescription(DESCRIPTION)
@@ -62,7 +62,7 @@ class FormResponseTest {
 	@Test
 	void settersAndGetters() {
 		final var response = new FormResponse();
-		response.setId(ID);
+		response.setFormCompKey(ID);
 		response.setFormKey(FORM_KEY);
 		response.setName(NAME);
 		response.setDescription(DESCRIPTION);
@@ -76,7 +76,7 @@ class FormResponseTest {
 	}
 
 	private static void assertFormResponse(final FormResponse response) {
-		assertThat(response.getId()).isEqualTo(ID);
+		assertThat(response.getFormCompKey()).isEqualTo(ID);
 		assertThat(response.getFormKey()).isEqualTo(FORM_KEY);
 		assertThat(response.getName()).isEqualTo(NAME);
 		assertThat(response.getDescription()).isEqualTo(DESCRIPTION);

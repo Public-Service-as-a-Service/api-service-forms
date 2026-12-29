@@ -16,7 +16,7 @@ import static org.hamcrest.CoreMatchers.allOf;
  */
 class ListFormsResponseTest {
 
-	private static final List<FormResponse> FORMS = List.of(FormResponse.create().withId("id"));
+	private static final List<FormResponse> FORMS = List.of(FormResponse.create().withFormCompKey("id"));
 
 	@Test
 	void testBean() {

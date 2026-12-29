@@ -87,7 +87,7 @@ class FormServiceTest {
 			.withFormKey("sjukfranvaro")
 			.withName("Anmälan om sjukfrånvaro")
 			.withDescription("description")
-			.withOwner("Lön och pension")
+			.withOwner("LoP")
 			.withTargetNamespace("LOP")
 			.withTargetCaseType("SICK_LEAVE")
 			.withCreatedAt(FIXED_TIMESTAMP);
@@ -113,7 +113,7 @@ class FormServiceTest {
 		final var result = service.getPublishedForm(MUNICIPALITY_ID, formId);
 
 		assertThat(result).isNotNull();
-		assertThat(result.getId()).isEqualTo(entityId);
+		assertThat(result.getFormCompKey()).isEqualTo("2281_lop_sjukfranvaro");
 		assertThat(result.getName()).isEqualTo("Anmälan om sjukfrånvaro");
 		assertThat(result.getVersion()).isEqualTo(version);
 
